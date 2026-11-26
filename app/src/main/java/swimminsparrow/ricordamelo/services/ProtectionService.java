@@ -9,6 +9,8 @@ import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
+import android.hardware.TriggerEvent;
+import android.hardware.TriggerEventListener;
 import android.os.Build;
 import android.os.IBinder;
 
@@ -42,6 +44,14 @@ public class ProtectionService extends Service implements SensorEventListener {
     private SensorManager sensorManager;
     private Sensor accelerometer;
     private boolean isSensorRegistered = false;
+    private static final int SENSOR_BATCH_LATENCY_US = 50_000; // 50ms hardware FIFO batching to allow CPU sleep
+    private Sensor significantMotionSensor;
+    private TriggerEventListener sigMotionListener;
+    private boolean isStationaryMode = false;
+    private long lastMovementTimestamp = 0L;
+    private static final long STATIONARY_TIMEOUT_MS = 5 * 60 * 1000L; // 5 minutes of stillness before switching to SignificantMotion
+    private static final double MOVEMENT_THRESHOLD_DELTA_G = 0.15; // Deviation from 1.0G considered movement
+    private static final double GRAVITY_EARTH = SensorManager.GRAVITY_EARTH;
 
     private FallDetector fallDetector;
 
@@ -89,6 +99,21 @@ public class ProtectionService extends Service implements SensorEventListener {
         sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
         if (sensorManager != null) {
             accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+                significantMotionSensor = sensorManager.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION);
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+            sigMotionListener = new TriggerEventListener() {
+                @Override
+                public void onTrigger(TriggerEvent event) {
+                    SpockLogger.info(TAG, "Significant motion detected! Resuming continuous fall detection accelerometer.");
+                    isStationaryMode = false;
+                    lastMovementTimestamp = System.currentTimeMillis();
+                    resumeAccelerometer();
+                }
+            };
         }
 
         // Start immediate foreground notification to avoid ForegroundServiceDidNotStartInTimeException
@@ -176,16 +201,61 @@ public class ProtectionService extends Service implements SensorEventListener {
         }
 
         if (shouldBeActive && !isSensorRegistered && sensorManager != null && accelerometer != null) {
-            sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_GAME);
-            isSensorRegistered = true;
-            SpockLogger.info(TAG, "Fall detection sensor registered at SENSOR_DELAY_GAME (~50Hz)");
-        } else if (!shouldBeActive && isSensorRegistered && sensorManager != null) {
-            sensorManager.unregisterListener(this);
-            isSensorRegistered = false;
+            resumeAccelerometer();
+            lastMovementTimestamp = System.currentTimeMillis();
+            isStationaryMode = false;
+        } else if (!shouldBeActive && (isSensorRegistered || isStationaryMode) && sensorManager != null) {
+            pauseAccelerometer();
+            cancelSignificantMotionTrigger();
+            isStationaryMode = false;
             if (fallDetector != null) {
                 fallDetector.reset();
             }
-            SpockLogger.info(TAG, "Fall detection sensor unregistered");
+            SpockLogger.info(TAG, "Fall detection sensor completely unregistered");
+        }
+    }
+
+    private void resumeAccelerometer() {
+        if (!isSensorRegistered && sensorManager != null && accelerometer != null) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_GAME, SENSOR_BATCH_LATENCY_US);
+            } else {
+                sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_GAME);
+            }
+            isSensorRegistered = true;
+            SpockLogger.info(TAG, "Fall detection sensor registered (batch latency: " + SENSOR_BATCH_LATENCY_US + "us)");
+        }
+    }
+
+    private void pauseAccelerometer() {
+        if (isSensorRegistered && sensorManager != null) {
+            sensorManager.unregisterListener(this);
+            isSensorRegistered = false;
+        }
+    }
+
+    private void switchToStationaryMode() {
+        if (isStationaryMode || !isSensorRegistered) return;
+        if (significantMotionSensor == null || sigMotionListener == null) return;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN_MR2) return;
+
+        pauseAccelerometer();
+        boolean armed = sensorManager.requestTriggerSensor(sigMotionListener, significantMotionSensor);
+        if (armed) {
+            isStationaryMode = true;
+            SpockLogger.info(TAG, "Device stationary for 5 min: switched accelerometer OFF, armed SignificantMotion sensor.");
+        } else {
+            // If requestTriggerSensor failed, remain on accelerometer
+            resumeAccelerometer();
+        }
+    }
+
+    private void cancelSignificantMotionTrigger() {
+        if (isStationaryMode && sensorManager != null && significantMotionSensor != null && sigMotionListener != null) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+                sensorManager.cancelTriggerSensor(sigMotionListener, significantMotionSensor);
+            }
+            isStationaryMode = false;
         }
     }
 
@@ -255,7 +325,25 @@ public class ProtectionService extends Service implements SensorEventListener {
         if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER && fallDetector != null) {
             double impactThreshold = SettingsDB.getInstance(this).getFallDetectionImpactThreshold();
             fallDetector.setImpactThreshold(impactThreshold);
-            fallDetector.processSample(event.values[0], event.values[1], event.values[2], System.currentTimeMillis());
+            long now = System.currentTimeMillis();
+            fallDetector.processSample(event.values[0], event.values[1], event.values[2], now);
+
+            // Track stillness vs active movement to switch to SignificantMotion when stationary
+            if (significantMotionSensor != null) {
+                double ax = event.values[0] / GRAVITY_EARTH;
+                double ay = event.values[1] / GRAVITY_EARTH;
+                double az = event.values[2] / GRAVITY_EARTH;
+                double totalG = Math.sqrt(ax * ax + ay * ay + az * az);
+
+                if (Math.abs(totalG - 1.0) > MOVEMENT_THRESHOLD_DELTA_G) {
+                    lastMovementTimestamp = now;
+                } else if (lastMovementTimestamp > 0 && (now - lastMovementTimestamp) > STATIONARY_TIMEOUT_MS) {
+                    // Only transition to stationary if fallDetector is currently in IDLE
+                    if (fallDetector.getState() == FallDetector.State.IDLE) {
+                        switchToStationaryMode();
+                    }
+                }
+            }
         }
     }
 

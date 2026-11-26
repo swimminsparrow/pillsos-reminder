@@ -77,8 +77,26 @@ public class NtfyManager {
         isReceivingActive = true;
 
         receiveThread = new Thread(() -> {
+            long reconnectDelayMs = 5000L;
+            final long MAX_RECONNECT_DELAY_MS = 60000L;
+
             while (isReceivingActive) {
+                // If device is completely offline, wait until connectivity is restored instead of burning battery on failed requests
+                if (context != null && !NetworkUtils.isNetworkAvailable(context)) {
+                    Log.d(TAG, "No internet connection available. Pausing Ntfy stream reconnect for topic: " + topic);
+                    while (isReceivingActive && context != null && !NetworkUtils.isNetworkAvailable(context)) {
+                        try {
+                            Thread.sleep(10000);
+                        } catch (InterruptedException e) {
+                            if (!isReceivingActive) break;
+                        }
+                    }
+                    if (!isReceivingActive) break;
+                    reconnectDelayMs = 5000L; // Reset delay when network comes back online
+                }
+
                 HttpURLConnection conn = null;
+                boolean connectionEstablished = false;
                 try {
                     String lastId = getLastMessageId(topic);
                     String endpoint = (lastId != null && !lastId.trim().isEmpty())
@@ -96,17 +114,22 @@ public class NtfyManager {
 
                     int responseCode = conn.getResponseCode();
                     if (responseCode == 429) {
-                        Log.w(TAG, "Ntfy rate limited (429) for endpoint " + endpoint + ", backing off 20s.");
+                        Log.w(TAG, "Ntfy rate limited (429) for endpoint " + endpoint + ", backing off 30s.");
                         if (conn != null) conn.disconnect();
-                        try { Thread.sleep(20000); } catch (InterruptedException ignored) {}
+                        try { Thread.sleep(30000); } catch (InterruptedException ignored) {}
                         continue;
                     }
                     if (responseCode != 200) {
-                        Log.w(TAG, "Ntfy response code " + responseCode + " for endpoint " + endpoint);
+                        Log.w(TAG, "Ntfy response code " + responseCode + " for endpoint " + endpoint + ", backing off " + (reconnectDelayMs / 1000) + "s");
                         if (conn != null) conn.disconnect();
-                        try { Thread.sleep(5000); } catch (InterruptedException ignored) {}
+                        try { Thread.sleep(reconnectDelayMs); } catch (InterruptedException ignored) {}
+                        reconnectDelayMs = Math.min(reconnectDelayMs * 2, MAX_RECONNECT_DELAY_MS);
                         continue;
                     }
+
+                    // Reset exponential backoff on successful HTTP 200 connection
+                    reconnectDelayMs = 5000L;
+                    connectionEstablished = true;
 
                     try (InputStream in = conn.getInputStream();
                          BufferedReader reader = new BufferedReader(new InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))) {
@@ -142,7 +165,7 @@ public class NtfyManager {
                     if (!isReceivingActive) {
                         Log.d(TAG, "Ntfy stream closed cleanly for topic: " + topic);
                     } else if (e instanceof java.net.SocketException || e instanceof java.io.IOException) {
-                        Log.w(TAG, "Ntfy stream disconnected (" + e.getMessage() + ") for topic: " + topic + ", reconnecting in 5s");
+                        Log.w(TAG, "Ntfy stream disconnected (" + e.getMessage() + ") for topic: " + topic + ", reconnecting in " + (reconnectDelayMs / 1000) + "s");
                     } else {
                         Log.e(TAG, "Ntfy Receive Error for topic: " + topic, e);
                     }
@@ -153,11 +176,14 @@ public class NtfyManager {
                     }
                 }
 
-                // If still active but stream closed, reconnect after a delay
+                // If still active but stream closed, reconnect with exponential backoff if failed to establish
                 if (isReceivingActive) {
                     try {
-                        Thread.sleep(5000);
+                        Thread.sleep(reconnectDelayMs);
                     } catch (InterruptedException ignored) { }
+                    if (!connectionEstablished) {
+                        reconnectDelayMs = Math.min(reconnectDelayMs * 2, MAX_RECONNECT_DELAY_MS);
+                    }
                 }
             }
         });
