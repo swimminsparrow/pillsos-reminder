@@ -14,6 +14,7 @@ import swimminsparrow.ricordamelo.config.Constants;
 import swimminsparrow.ricordamelo.core.data.SettingsDB;
 import swimminsparrow.ricordamelo.core.data.dao.FarmacoDao;
 import swimminsparrow.ricordamelo.core.data.models.Farmaco;
+import swimminsparrow.ricordamelo.core.data.models.ReminderTime;
 import swimminsparrow.ricordamelo.core.utils.SpockLogger;
 
 public class ReminderScheduler {
@@ -46,24 +47,72 @@ public class ReminderScheduler {
         whenToFinish.set(Calendar.SECOND, 59);
         whenToFinish.set(Calendar.MILLISECOND, 999);
 
-        for (int j = 0; j < farmaco.getHourSize(); j++) {
-            int hour    = Integer.parseInt(farmaco.getHour(j));
-            int minutes = Integer.parseInt(farmaco.getMinute(j));
+        for (int j = 0; j < farmaco.getTimesCount(); j++) {
+            ReminderTime rt = farmaco.getTime(j);
+            int hour = rt.getHour();
+            int minutes = rt.getMinute();
 
-            if (farmaco.isEveryDayAlarm()) {
-                alarmCount = scheduleDailyAlarm(context, alarmManager, farmaco, j, hour, minutes, now, whenToFinish, alarmCount);
+            if (farmaco.getScheduleType() == Farmaco.SCHEDULE_TYPE_INTERVAL
+                    || farmaco.getScheduleType() == Farmaco.SCHEDULE_TYPE_CYCLE) {
+                alarmCount = scheduleIntervalOrCycleAlarm(context, alarmManager, farmaco, rt, now, whenToFinish, alarmCount);
+            } else if (farmaco.isEveryDayAlarm()) {
+                alarmCount = scheduleDailyAlarm(context, alarmManager, farmaco, rt, now, whenToFinish, alarmCount);
             } else {
-                alarmCount = scheduleWeeklyAlarms(context, alarmManager, farmaco, j, hour, minutes, now, whenToFinish, alarmCount);
+                alarmCount = scheduleWeeklyAlarms(context, alarmManager, farmaco, rt, now, whenToFinish, alarmCount);
+            }
+        }
+        return alarmCount;
+    }
+
+    private static int scheduleIntervalOrCycleAlarm(Context context, AlarmManager alarmManager,
+                                                    Farmaco farmaco, ReminderTime rt,
+                                                    GregorianCalendar now,
+                                                    GregorianCalendar whenToFinish, int alarmCount) {
+        int hour = rt.getHour();
+        int minutes = rt.getMinute();
+        GregorianCalendar searchStart = (GregorianCalendar) now.clone();
+        long startDate = farmaco.getStartDate();
+        if (startDate > 0 && Farmaco.getCalendarDayDiff(now.getTimeInMillis(), startDate) > 0) {
+            searchStart.setTimeInMillis(startDate);
+        }
+
+        int maxLookaheadDays = Math.max(365, Math.max(farmaco.getIntervalDays(), farmaco.getCycleOn() + farmaco.getCycleOff()) + 7);
+        for (int dayOffset = 0; dayOffset <= maxLookaheadDays; dayOffset++) {
+            GregorianCalendar candidate = (GregorianCalendar) searchStart.clone();
+            candidate.add(Calendar.DAY_OF_YEAR, dayOffset);
+            candidate.set(Calendar.HOUR_OF_DAY, hour);
+            candidate.set(Calendar.MINUTE, minutes);
+            candidate.set(Calendar.SECOND, 0);
+            candidate.set(Calendar.MILLISECOND, 0);
+
+            // Skip if already in the past or within grace period from now
+            if (candidate.getTimeInMillis() <= now.getTimeInMillis() + Constants.ALARM_TRIGGER_GRACE_PERIOD_MS) {
+                continue;
+            }
+
+            // Stop if beyond finish date (and not forever)
+            if (!farmaco.isForever() && candidate.after(whenToFinish)) {
+                break;
+            }
+
+            if (farmaco.isDateActive(candidate)) {
+                addAlarm(context, alarmManager, farmaco.getId(), farmaco.getNome(),
+                        rt.getHourFormatted(), rt.getMinuteFormatted(),
+                        candidate.getTimeInMillis(), alarmCount,
+                        whenToFinish);
+                alarmCount++;
+                break;
             }
         }
         return alarmCount;
     }
 
     private static int scheduleDailyAlarm(Context context, AlarmManager alarmManager,
-                                          Farmaco farmaco, int timeIndex,
-                                          int hour, int minutes,
+                                          Farmaco farmaco, ReminderTime rt,
                                           GregorianCalendar now,
                                           GregorianCalendar whenToFinish, int alarmCount) {
+        int hour = rt.getHour();
+        int minutes = rt.getMinute();
         GregorianCalendar beginTime = (GregorianCalendar) now.clone();
         beginTime.set(Calendar.HOUR_OF_DAY, hour);
         beginTime.set(Calendar.MINUTE, minutes);
@@ -75,9 +124,16 @@ public class ReminderScheduler {
         if (beginTime.getTimeInMillis() <= now.getTimeInMillis() + Constants.ALARM_TRIGGER_GRACE_PERIOD_MS)
             beginTime.add(Calendar.DAY_OF_YEAR, 1);
 
+        if (farmaco.getStartDate() > 0) {
+            long daysBeforeStart = -Farmaco.getCalendarDayDiff(farmaco.getStartDate(), beginTime.getTimeInMillis());
+            if (daysBeforeStart > 0) {
+                beginTime.add(Calendar.DAY_OF_YEAR, (int) daysBeforeStart);
+            }
+        }
+
         if (farmaco.isForever() || whenToFinish.after(beginTime)) {
             addAlarm(context, alarmManager, farmaco.getId(), farmaco.getNome(),
-                    farmaco.getHour(timeIndex), farmaco.getMinute(timeIndex),
+                    rt.getHourFormatted(), rt.getMinuteFormatted(),
                     beginTime.getTimeInMillis(), alarmCount,
                     whenToFinish);
             alarmCount++;
@@ -86,10 +142,11 @@ public class ReminderScheduler {
     }
 
     private static int scheduleWeeklyAlarms(Context context, AlarmManager alarmManager,
-                                           Farmaco farmaco, int timeIndex,
-                                           int hour, int minutes,
+                                           Farmaco farmaco, ReminderTime rt,
                                            GregorianCalendar now,
                                            GregorianCalendar whenToFinish, int alarmCount) {
+        int hour = rt.getHour();
+        int minutes = rt.getMinute();
         for (int dayIndex = 0; dayIndex < 7; dayIndex++) {
             if (farmaco.getDay(dayIndex) != 1) continue;
 
@@ -107,9 +164,17 @@ public class ReminderScheduler {
             if (beginTime.getTimeInMillis() <= now.getTimeInMillis() + Constants.ALARM_TRIGGER_GRACE_PERIOD_MS)
                 beginTime.add(Calendar.DAY_OF_YEAR, 7);
 
+            if (farmaco.getStartDate() > 0) {
+                long daysBeforeStart = -Farmaco.getCalendarDayDiff(farmaco.getStartDate(), beginTime.getTimeInMillis());
+                if (daysBeforeStart > 0) {
+                    long weeksToAdd = (daysBeforeStart + 6) / 7;
+                    beginTime.add(Calendar.DAY_OF_YEAR, (int) (weeksToAdd * 7));
+                }
+            }
+
             if (farmaco.isForever() || whenToFinish.after(beginTime)) {
                 addAlarm(context, alarmManager, farmaco.getId(), farmaco.getNome(),
-                        farmaco.getHour(timeIndex), farmaco.getMinute(timeIndex),
+                        rt.getHourFormatted(), rt.getMinuteFormatted(),
                         beginTime.getTimeInMillis(), alarmCount,
                         whenToFinish);
                 alarmCount++;

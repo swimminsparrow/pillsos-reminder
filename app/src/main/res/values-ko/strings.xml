@@ -17,6 +17,7 @@
     <string name="modifica">수정</string>
     <string name="cancella">삭제</string>
     <string name="countdown">카운트다운</string>
+    <string name="giorni">일</string>
     <string name="ore">시간</string>
     <string name="sec">초</string>
     <string name="min">분</string>
@@ -36,7 +37,7 @@
     <string name="rateme__dialog_first_title">PillSOS를 평가해주세요!</string>
     <string name="rateme__email_subject">%1$s 피드백</string>
     <string name="primoAvvio_sub1">이름이 무엇인가요?</string>
-    <string name="sub2_1">요일 선택</string>
+    <string name="sub2_1">복용 빈도</string>
     <string name="sub2_2">복용 기간</string>
     <string name="allarmescaduto">알람 만료</string>
     <string name="attenzione">주의!</string>
@@ -330,4 +331,6 @@ PillSOS는 복약 관리와 소중한 사람들의 안전을 지키는 든든한
     <string name="onboarding_warning_dialog_fix">설정 완료</string>
     <string name="onboarding_warning_dialog_skip">계속 진행</string>
     <string name="onboarding_overlay_desc">낙상 감지 시 전체 화면 긴급 알림을 표시합니다</string>
+    <string name="treatment_start_date">시작일</string>
+    <string name="treatment_duration_1day">1일</string>
 </resources>

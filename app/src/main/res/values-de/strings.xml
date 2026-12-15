@@ -17,6 +17,7 @@
     <string name="modifica">Bearbeiten</string>
     <string name="cancella">Löschen</string>
     <string name="countdown">Countdown</string>
+    <string name="giorni">Tage</string>
     <string name="ore">Std.</string>
     <string name="sec">Sek.</string>
     <string name="min">Min.</string>
@@ -36,7 +37,7 @@
     <string name="rateme__dialog_first_title">Bewerte PillSOS!</string>
     <string name="rateme__email_subject">Feedback für %1$s</string>
     <string name="primoAvvio_sub1">Wie heißt du?</string>
-    <string name="sub2_1">Wochentage</string>
+    <string name="sub2_1">Häufigkeit</string>
     <string name="sub2_2">Dauer der Behandlung</string>
     <string name="allarmescaduto">Alarm abgelaufen</string>
     <string name="attenzione">Achtung!</string>
@@ -330,4 +331,6 @@ PillSOS ist Ihr verlässlicher Begleiter für die Medikamenteneinnahme und gegen
     <string name="onboarding_warning_dialog_fix">Einrichtung abschließen</string>
     <string name="onboarding_warning_dialog_skip">Trotzdem fortfahren</string>
     <string name="onboarding_overlay_desc">Vollbild-Notfallalarm bei Sturzerkennung</string>
+    <string name="treatment_start_date">Startdatum</string>
+    <string name="treatment_duration_1day">1 Tag</string>
 </resources>

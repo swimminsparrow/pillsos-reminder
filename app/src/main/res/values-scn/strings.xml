@@ -17,6 +17,7 @@
     <string name="modifica">Cancia</string>
     <string name="cancella">Scancella</string>
     <string name="countdown">Contu a la riversa</string>
+    <string name="giorni">Jorna</string>
     <string name="ore">Uora</string>
     <string name="sec">Sic</string>
     <string name="min">Min</string>
@@ -36,7 +37,7 @@
     <string name="rateme__dialog_first_title">Vota PillSOS!</string>
     <string name="rateme__email_subject">Cunsigghi pi %1$s</string>
     <string name="primoAvvio_sub1">Comu ti chiami?</string>
-    <string name="sub2_1">Jorna da Simana</string>
+    <string name="sub2_1">Friquenza</string>
     <string name="sub2_2">Quantu dura a Cura</string>
     <string name="allarmescaduto">Allarmi Scadutu</string>
     <string name="attenzione">Attinzioni!</string>
@@ -330,4 +331,6 @@ PillSOS è l'alleatu tò di tutti i jorna p'arricurdari i midicini e prutèggiri
     <string name="onboarding_warning_dialog_fix">Cumpreta cunfigurazzioni</string>
     <string name="onboarding_warning_dialog_skip">Cuntinua u stissu</string>
     <string name="onboarding_overlay_desc">Mustra l\'allarma a schermu sanu si cari</string>
+    <string name="treatment_start_date">Data di partuta</string>
+    <string name="treatment_duration_1day">1 jornu</string>
 </resources>

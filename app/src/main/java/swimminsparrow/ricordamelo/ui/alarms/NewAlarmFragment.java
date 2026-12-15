@@ -25,6 +25,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import androidx.transition.ChangeBounds;
 import androidx.transition.Fade;
@@ -45,8 +46,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.List;
 import java.util.Locale;
 
 import swimminsparrow.ricordamelo.ui.common.Dialogs.DialogBuilder;
@@ -54,6 +57,7 @@ import swimminsparrow.ricordamelo.R;
 import swimminsparrow.ricordamelo.config.Constants;
 import swimminsparrow.ricordamelo.core.data.dao.FarmacoDao;
 import swimminsparrow.ricordamelo.core.data.models.Farmaco;
+import swimminsparrow.ricordamelo.core.data.models.ReminderTime;
 import swimminsparrow.ricordamelo.core.utils.AppExecutors;
 import swimminsparrow.ricordamelo.core.utils.SpockLogger;
 
@@ -80,23 +84,56 @@ public class NewAlarmFragment extends Fragment {
     private TextView tvDurationForever;
     private TextView tvDurationUntil;
     private View containerDurationUntil;
+    private View rowStartDatePicker;
+    private TextView tvTreatmentStartDate;
     private TextView tvDurationRemaining;
 
-    // Days Segmented UI
-    private View toggleDaysEveryday;
-    private View toggleDaysCustom;
-    private ImageView ivDaysEveryday;
-    private ImageView ivDaysCustom;
-    private TextView tvDaysEveryday;
-    private TextView tvDaysCustom;
+    // Schedule Modes
+    public static final int SCHEDULE_MODE_EVERYDAY = 0;
+    public static final int SCHEDULE_MODE_WEEKDAYS = 1;
+    public static final int SCHEDULE_MODE_INTERVAL = 2;
+    public static final int SCHEDULE_MODE_CYCLE    = 3;
+
+    private View cardModeEveryday;
+    private ImageView ivCheckEveryday;
+
+    private View cardModeWeekdays;
+    private View headerModeWeekdays;
+    private ImageView ivCheckWeekdays;
     private LinearLayout layoutDaysContainer;
 
+    private View cardModeInterval;
+    private View headerModeInterval;
+    private ImageView ivCheckInterval;
+    private View containerModeInterval;
+    private View btnIntervalMinus;
+    private View btnIntervalPlus;
+    private TextView tvIntervalValue;
+
+    private View cardModeCycle;
+    private View headerModeCycle;
+    private ImageView ivCheckCycle;
+    private View containerModeCycle;
+    private View btnCycleOnMinus;
+    private View btnCycleOnPlus;
+    private TextView tvCycleOnValue;
+    private View btnCycleOffMinus;
+    private View btnCycleOffPlus;
+    private TextView tvCycleOffValue;
+
+    private swimminsparrow.ricordamelo.ui.common.TherapyCalendarView therapyCalendarView;
+
     // State
+    private int currentScheduleMode = SCHEDULE_MODE_EVERYDAY;
+    private int intervalDays = 2;
+    private int cycleOnDays = 10;
+    private int cycleOffDays = 5;
+    private GregorianCalendar startDate;
+
     private boolean isEditMode = false;
     private boolean isDirty = false;
     private OnBackPressedCallback backPressedCallback;
-    private final ArrayList<String> ore = new ArrayList<>();
-    private final ArrayList<String> minuti = new ArrayList<>();
+    private final ArrayList<ReminderTime> reminderTimes = new ArrayList<>();
     private final ArrayList<Integer> days = new ArrayList<>(Arrays.asList(1, 1, 1, 1, 1, 1, 1));
     private GregorianCalendar whenToFinish;
 
@@ -204,22 +241,51 @@ public class NewAlarmFragment extends Fragment {
         tvDurationForever = rootView.findViewById(R.id.tv_duration_forever);
         tvDurationUntil = rootView.findViewById(R.id.tv_duration_until);
         containerDurationUntil = rootView.findViewById(R.id.container_duration_until);
+        rowStartDatePicker = rootView.findViewById(R.id.row_start_date_picker);
+        tvTreatmentStartDate = rootView.findViewById(R.id.tvTreatmentStartDate);
         tvDurationRemaining = rootView.findViewById(R.id.tvDurationRemaining);
         buttonEmptyAddTime = rootView.findViewById(R.id.button_empty_add_time);
         if (buttonEmptyAddTime != null) {
             buttonEmptyAddTime.setOnClickListener(v -> showTimePicker());
         }
 
-        toggleDaysEveryday = rootView.findViewById(R.id.toggle_days_everyday);
-        toggleDaysCustom = rootView.findViewById(R.id.toggle_days_custom);
-        ivDaysEveryday = rootView.findViewById(R.id.iv_days_everyday);
-        ivDaysCustom = rootView.findViewById(R.id.iv_days_custom);
-        tvDaysEveryday = rootView.findViewById(R.id.tv_days_everyday);
-        tvDaysCustom = rootView.findViewById(R.id.tv_days_custom);
+        cardModeEveryday = rootView.findViewById(R.id.card_mode_everyday);
+        ivCheckEveryday = rootView.findViewById(R.id.iv_check_everyday);
+
+        cardModeWeekdays = rootView.findViewById(R.id.card_mode_weekdays);
+        headerModeWeekdays = rootView.findViewById(R.id.header_mode_weekdays);
+        ivCheckWeekdays = rootView.findViewById(R.id.iv_check_weekdays);
         layoutDaysContainer = rootView.findViewById(R.id.layout_days_container);
+
+        cardModeInterval = rootView.findViewById(R.id.card_mode_interval);
+        headerModeInterval = rootView.findViewById(R.id.header_mode_interval);
+        ivCheckInterval = rootView.findViewById(R.id.iv_check_interval);
+        containerModeInterval = rootView.findViewById(R.id.container_mode_interval);
+        btnIntervalMinus = rootView.findViewById(R.id.btn_interval_minus);
+        btnIntervalPlus = rootView.findViewById(R.id.btn_interval_plus);
+        tvIntervalValue = rootView.findViewById(R.id.tv_interval_value);
+
+        cardModeCycle = rootView.findViewById(R.id.card_mode_cycle);
+        headerModeCycle = rootView.findViewById(R.id.header_mode_cycle);
+        ivCheckCycle = rootView.findViewById(R.id.iv_check_cycle);
+        containerModeCycle = rootView.findViewById(R.id.container_mode_cycle);
+        btnCycleOnMinus = rootView.findViewById(R.id.btn_cycle_on_minus);
+        btnCycleOnPlus = rootView.findViewById(R.id.btn_cycle_on_plus);
+        tvCycleOnValue = rootView.findViewById(R.id.tv_cycle_on_value);
+        btnCycleOffMinus = rootView.findViewById(R.id.btn_cycle_off_minus);
+        btnCycleOffPlus = rootView.findViewById(R.id.btn_cycle_off_plus);
+        tvCycleOffValue = rootView.findViewById(R.id.tv_cycle_off_value);
+
+        therapyCalendarView = rootView.findViewById(R.id.therapy_calendar_view);
     }
 
     private void setupInitialState() {
+        startDate = (GregorianCalendar) GregorianCalendar.getInstance();
+        startDate.set(Calendar.HOUR_OF_DAY, 0);
+        startDate.set(Calendar.MINUTE, 0);
+        startDate.set(Calendar.SECOND, 0);
+        startDate.set(Calendar.MILLISECOND, 0);
+
         whenToFinish = (GregorianCalendar) GregorianCalendar.getInstance();
         whenToFinish.add(Calendar.DAY_OF_YEAR, 7);
         whenToFinish.set(Calendar.HOUR_OF_DAY, 23);
@@ -235,6 +301,7 @@ public class NewAlarmFragment extends Fragment {
             toggleDurationForever.setOnClickListener(v -> {
                 if (mForever != null)
                     mForever.setChecked(true);
+                resetStartAndEndDatesToDefault();
                 updateDurationUI(true);
                 isDirty = true;
             });
@@ -248,16 +315,16 @@ public class NewAlarmFragment extends Fragment {
             });
         }
 
-        if (toggleDaysEveryday != null) {
-            toggleDaysEveryday.setOnClickListener(v -> {
-                updateDaysModeUI(true, true);
+        if (cardModeEveryday != null) {
+            cardModeEveryday.setOnClickListener(v -> {
+                updateScheduleModeUI(SCHEDULE_MODE_EVERYDAY, true);
                 isDirty = true;
             });
         }
-        if (toggleDaysCustom != null) {
-            toggleDaysCustom.setOnClickListener(v -> {
+        if (headerModeWeekdays != null) {
+            headerModeWeekdays.setOnClickListener(v -> {
                 boolean wasEveryday = !days.contains(0);
-                updateDaysModeUI(false, true);
+                updateScheduleModeUI(SCHEDULE_MODE_WEEKDAYS, true);
                 if (wasEveryday) {
                     for (int i = 0; i < 7; i++) {
                         days.set(i, 0);
@@ -267,6 +334,20 @@ public class NewAlarmFragment extends Fragment {
                 isDirty = true;
             });
         }
+        if (headerModeInterval != null) {
+            headerModeInterval.setOnClickListener(v -> {
+                updateScheduleModeUI(SCHEDULE_MODE_INTERVAL, true);
+                isDirty = true;
+            });
+        }
+        if (headerModeCycle != null) {
+            headerModeCycle.setOnClickListener(v -> {
+                updateScheduleModeUI(SCHEDULE_MODE_CYCLE, true);
+                isDirty = true;
+            });
+        }
+
+        setupScheduleControlsListeners();
 
         mNome.addTextChangedListener(new TextWatcher() {
             @Override
@@ -285,7 +366,7 @@ public class NewAlarmFragment extends Fragment {
 
         renderTimeChips();
         setupDaysUI();
-        updateDaysModeUI(true);
+        updateScheduleModeUI(SCHEDULE_MODE_EVERYDAY, false);
         isDirty = false;
     }
 
@@ -300,6 +381,8 @@ public class NewAlarmFragment extends Fragment {
                 showTimePicker();
             else if (viewId == R.id.row_date_picker)
                 showDatePickerDialog();
+            else if (viewId == R.id.row_start_date_picker)
+                showStartDatePickerDialog();
             else if (viewId == R.id.mFoto || viewId == R.id.editPhotoText || viewId == R.id.photo_container)
                 pickPhoto();
             else if (viewId == R.id.mLunedi)
@@ -320,7 +403,7 @@ public class NewAlarmFragment extends Fragment {
 
         int[] buttonIds = {
                 R.id.button_save, R.id.button_cancella, R.id.button_orario,
-                R.id.row_date_picker, R.id.mFoto, R.id.editPhotoText,
+                R.id.row_date_picker, R.id.row_start_date_picker, R.id.mFoto, R.id.editPhotoText,
                 R.id.photo_container,
                 R.id.mLunedi, R.id.mMartedi, R.id.mMercoledi, R.id.mGiovedi,
                 R.id.mVenerdi, R.id.mSabato, R.id.mDomenica
@@ -351,17 +434,35 @@ public class NewAlarmFragment extends Fragment {
             }
         }
 
-        for (int i = 0; i < this.farmaco.getHourSize(); i++) {
-            addOrario(this.farmaco.getHour(i),
-                    this.farmaco.getMinute(i));
+        for (ReminderTime rt : this.farmaco.getTimes()) {
+            addOrario(rt.getHour(), rt.getMinute());
         }
 
-        for (int i = 0; i < 7; i++) {
-            days.set(i, this.farmaco.getDay(i));
-            colorizeButton(i);
+        if (this.farmaco.getStartDate() > 0) {
+            startDate.setTimeInMillis(this.farmaco.getStartDate());
+            startDate.set(Calendar.HOUR_OF_DAY, 0);
+            startDate.set(Calendar.MINUTE, 0);
+            startDate.set(Calendar.SECOND, 0);
+            startDate.set(Calendar.MILLISECOND, 0);
         }
-        boolean isEveryday = !days.contains(0);
-        updateDaysModeUI(isEveryday);
+
+        if (this.farmaco.getScheduleType() == Farmaco.SCHEDULE_TYPE_INTERVAL) {
+            intervalDays = Math.max(2, this.farmaco.getIntervalDays());
+            updateScheduleModeUI(SCHEDULE_MODE_INTERVAL, false);
+            updateIntervalValuesUI();
+        } else if (this.farmaco.getScheduleType() == Farmaco.SCHEDULE_TYPE_CYCLE) {
+            cycleOnDays = Math.max(1, this.farmaco.getCycleOn());
+            cycleOffDays = Math.max(1, this.farmaco.getCycleOff());
+            updateScheduleModeUI(SCHEDULE_MODE_CYCLE, false);
+            updateCycleValuesUI();
+        } else {
+            for (int i = 0; i < 7; i++) {
+                days.set(i, this.farmaco.getDay(i));
+                colorizeButton(i);
+            }
+            boolean isEveryday = !days.contains(0);
+            updateScheduleModeUI(isEveryday ? SCHEDULE_MODE_EVERYDAY : SCHEDULE_MODE_WEEKDAYS, false);
+        }
 
         boolean forever = this.farmaco.isForever();
         if (mForever != null) {
@@ -385,11 +486,7 @@ public class NewAlarmFragment extends Fragment {
                 now.get(Calendar.HOUR_OF_DAY),
                 now.get(Calendar.MINUTE)
         );
-        picker.setOnTimeSetListener((hourOfDay, minute) -> {
-            String hour = hourOfDay < 10 ? "0" + hourOfDay : String.valueOf(hourOfDay);
-            String mins = minute < 10 ? "0" + minute : String.valueOf(minute);
-            addOrario(hour, mins);
-        });
+        picker.setOnTimeSetListener(this::addOrario);
         picker.show(getParentFragmentManager(), "wheel_time_picker");
     }
 
@@ -435,7 +532,7 @@ public class NewAlarmFragment extends Fragment {
             DialogBuilder.errorDialog(requireContext(), getString(R.string.attenzione), getString(R.string.message14));
         } else if (mEditOrari.getText().toString().isEmpty()) {
             DialogBuilder.errorDialog(requireContext(), getString(R.string.attenzione), getString(R.string.message16));
-        } else if (!days.contains(1)) {
+        } else if (currentScheduleMode == SCHEDULE_MODE_WEEKDAYS && !days.contains(1)) {
             DialogBuilder.errorDialog(requireContext(), getString(R.string.attenzione),
                     getString(R.string.no_day_selected));
         } else {
@@ -443,9 +540,36 @@ public class NewAlarmFragment extends Fragment {
             final int forever = mForever.isChecked() ? 1 : 0;
             final long finishMillis = whenToFinish.getTimeInMillis();
             final String imgPath = farmaco != null ? farmaco.getImagePath() : null;
-            final ArrayList<String> oreCopy = new ArrayList<>(ore);
-            final ArrayList<String> minutiCopy = new ArrayList<>(minuti);
+            final ArrayList<ReminderTime> timesCopy = new ArrayList<>(reminderTimes);
             final ArrayList<Integer> daysCopy = new ArrayList<>(days);
+
+            final int scheduleTypeToSave;
+            final int intervalDaysToSave;
+            final int cycleOnToSave;
+            final int cycleOffToSave;
+            final long startDateToSave = (startDate != null) ? startDate.getTimeInMillis() : System.currentTimeMillis();
+
+            if (currentScheduleMode == SCHEDULE_MODE_INTERVAL) {
+                scheduleTypeToSave = Farmaco.SCHEDULE_TYPE_INTERVAL;
+                intervalDaysToSave = intervalDays;
+                cycleOnToSave = 0;
+                cycleOffToSave = 0;
+                for (int i = 0; i < 7; i++) daysCopy.set(i, 1);
+            } else if (currentScheduleMode == SCHEDULE_MODE_CYCLE) {
+                scheduleTypeToSave = Farmaco.SCHEDULE_TYPE_CYCLE;
+                intervalDaysToSave = 1;
+                cycleOnToSave = cycleOnDays;
+                cycleOffToSave = cycleOffDays;
+                for (int i = 0; i < 7; i++) daysCopy.set(i, 1);
+            } else {
+                scheduleTypeToSave = Farmaco.SCHEDULE_TYPE_WEEKLY;
+                intervalDaysToSave = 1;
+                cycleOnToSave = 1;
+                cycleOffToSave = 0;
+                if (currentScheduleMode == SCHEDULE_MODE_EVERYDAY) {
+                    for (int i = 0; i < 7; i++) daysCopy.set(i, 1);
+                }
+            }
 
             AppExecutors.getInstance().diskIO().execute(() -> {
                 if (FarmacoDao.getInstance(appContext).existsByName(nome) && !isEditMode) {
@@ -457,14 +581,26 @@ public class NewAlarmFragment extends Fragment {
                     return;
                 }
 
+                Farmaco.Builder builder = new Farmaco.Builder()
+                        .nome(nome)
+                        .times(timesCopy)
+                        .imagePath(imgPath)
+                        .days(daysCopy)
+                        .whenToFinish(finishMillis)
+                        .forever(forever)
+                        .scheduleType(scheduleTypeToSave)
+                        .intervalDays(intervalDaysToSave)
+                        .cycleOn(cycleOnToSave)
+                        .cycleOff(cycleOffToSave)
+                        .startDate(startDateToSave);
+
                 if (isEditMode) {
-                    Farmaco f = new Farmaco(farmaco.getId(), nome, oreCopy, minutiCopy, imgPath, daysCopy,
-                            finishMillis, forever);
+                    builder.id(farmaco.getId());
+                    Farmaco f = builder.build();
                     f.ordinaOrari();
                     FarmacoDao.getInstance(appContext).update(farmaco.getId(), f);
                 } else {
-                    Farmaco f = new Farmaco(nome, oreCopy, minutiCopy, imgPath, daysCopy,
-                            finishMillis, forever);
+                    Farmaco f = builder.build();
                     f.ordinaOrari();
                     FarmacoDao.getInstance(appContext).insert(f);
                 }
@@ -494,6 +630,7 @@ public class NewAlarmFragment extends Fragment {
     private void selectDay(int daySelected) {
         days.set(daySelected, days.get(daySelected) == 0 ? 1 : 0);
         colorizeButton(daySelected);
+        updateTherapyCalendarPreview();
         isDirty = true;
     }
 
@@ -528,55 +665,222 @@ public class NewAlarmFragment extends Fragment {
         btn.setChecked(days.get(dayIndex) == 1);
     }
 
-    private void updateDaysModeUI(boolean everyday) {
-        updateDaysModeUI(everyday, false);
+    private void updateScheduleModeUI(int mode) {
+        updateScheduleModeUI(mode, false);
     }
 
-    private void updateDaysModeUI(boolean everyday, boolean animate) {
+    private void updateScheduleModeUI(int mode, boolean animate) {
         if (!isAdded() || getContext() == null) return;
+        currentScheduleMode = mode;
 
-        if (animate && layoutDaysContainer != null && layoutDaysContainer.getParent() instanceof ViewGroup) {
+        if (animate && rootView instanceof ViewGroup) {
             ChangeBounds transition = new ChangeBounds();
             transition.setDuration(220);
             transition.setInterpolator(new FastOutSlowInInterpolator());
-            TransitionManager.beginDelayedTransition((ViewGroup) layoutDaysContainer.getParent(), transition);
+            TransitionManager.beginDelayedTransition((ViewGroup) rootView, transition);
         }
 
-        int colorDefault = androidx.core.content.ContextCompat.getColor(requireContext(), R.color.defaultColor);
-        int colorPrimaryText = androidx.core.content.ContextCompat.getColor(requireContext(), R.color.primary_text);
+        boolean isEveryday = (mode == SCHEDULE_MODE_EVERYDAY);
+        boolean isWeekdays = (mode == SCHEDULE_MODE_WEEKDAYS);
+        boolean isInterval = (mode == SCHEDULE_MODE_INTERVAL);
+        boolean isCycle    = (mode == SCHEDULE_MODE_CYCLE);
 
-        if (toggleDaysEveryday != null) {
-            toggleDaysEveryday.setBackgroundResource(
-                    everyday ? R.drawable.bg_segmented_item_active : R.drawable.bg_segmented_item_inactive);
+        if (cardModeEveryday != null) {
+            cardModeEveryday.setBackgroundResource(isEveryday ? R.drawable.bg_schedule_card_selected : R.drawable.bg_schedule_card_unselected);
         }
-        if (ivDaysEveryday != null) {
-            ivDaysEveryday.setImageTintList(android.content.res.ColorStateList.valueOf(everyday ? Color.WHITE : colorDefault));
-        }
-        if (tvDaysEveryday != null) {
-            tvDaysEveryday.setTextColor(everyday ? Color.WHITE : colorPrimaryText);
+        if (ivCheckEveryday != null) {
+            ivCheckEveryday.setImageResource(isEveryday ? R.drawable.ic_radio_checked : R.drawable.ic_radio_unchecked);
         }
 
-        if (toggleDaysCustom != null) {
-            toggleDaysCustom.setBackgroundResource(
-                    !everyday ? R.drawable.bg_segmented_item_active : R.drawable.bg_segmented_item_inactive);
+        if (cardModeWeekdays != null) {
+            cardModeWeekdays.setBackgroundResource(isWeekdays ? R.drawable.bg_schedule_card_selected : R.drawable.bg_schedule_card_unselected);
         }
-        if (ivDaysCustom != null) {
-            ivDaysCustom.setImageTintList(android.content.res.ColorStateList.valueOf(!everyday ? Color.WHITE : colorDefault));
+        if (ivCheckWeekdays != null) {
+            ivCheckWeekdays.setImageResource(isWeekdays ? R.drawable.ic_radio_checked : R.drawable.ic_radio_unchecked);
         }
-        if (tvDaysCustom != null) {
-            tvDaysCustom.setTextColor(!everyday ? Color.WHITE : colorPrimaryText);
-        }
-
-
         if (layoutDaysContainer != null) {
-            layoutDaysContainer.setVisibility(everyday ? View.GONE : View.VISIBLE);
+            layoutDaysContainer.setVisibility(isWeekdays ? View.VISIBLE : View.GONE);
         }
 
-        if (everyday) {
+        if (cardModeInterval != null) {
+            cardModeInterval.setBackgroundResource(isInterval ? R.drawable.bg_schedule_card_selected : R.drawable.bg_schedule_card_unselected);
+        }
+        if (ivCheckInterval != null) {
+            ivCheckInterval.setImageResource(isInterval ? R.drawable.ic_radio_checked : R.drawable.ic_radio_unchecked);
+        }
+        if (containerModeInterval != null) {
+            containerModeInterval.setVisibility(isInterval ? View.VISIBLE : View.GONE);
+        }
+
+        if (cardModeCycle != null) {
+            cardModeCycle.setBackgroundResource(isCycle ? R.drawable.bg_schedule_card_selected : R.drawable.bg_schedule_card_unselected);
+        }
+        if (ivCheckCycle != null) {
+            ivCheckCycle.setImageResource(isCycle ? R.drawable.ic_radio_checked : R.drawable.ic_radio_unchecked);
+        }
+        if (containerModeCycle != null) {
+            containerModeCycle.setVisibility(isCycle ? View.VISIBLE : View.GONE);
+        }
+
+        if (isEveryday) {
             for (int i = 0; i < 7; i++) {
                 days.set(i, 1);
             }
+        } else if (isInterval) {
+            updateIntervalValuesUI();
+        } else if (isCycle) {
+            updateCycleValuesUI();
         }
+        updateTherapyCalendarPreview();
+    }
+
+    private void setupScheduleControlsListeners() {
+        // Interval Stepper
+        if (btnIntervalMinus != null) {
+            btnIntervalMinus.setOnClickListener(v -> {
+                if (intervalDays > 2) {
+                    intervalDays--;
+                    updateIntervalValuesUI();
+                    isDirty = true;
+                }
+            });
+        }
+        if (btnIntervalPlus != null) {
+            btnIntervalPlus.setOnClickListener(v -> {
+                if (intervalDays < 365) {
+                    intervalDays++;
+                    updateIntervalValuesUI();
+                    isDirty = true;
+                }
+            });
+        }
+
+        // Cycle Steppers
+        if (btnCycleOnMinus != null) {
+            btnCycleOnMinus.setOnClickListener(v -> {
+                if (cycleOnDays > 1) {
+                    cycleOnDays--;
+                    updateCycleValuesUI();
+                    isDirty = true;
+                }
+            });
+        }
+        if (btnCycleOnPlus != null) {
+            btnCycleOnPlus.setOnClickListener(v -> {
+                if (cycleOnDays < 365) {
+                    cycleOnDays++;
+                    updateCycleValuesUI();
+                    isDirty = true;
+                }
+            });
+        }
+
+        if (btnCycleOffMinus != null) {
+            btnCycleOffMinus.setOnClickListener(v -> {
+                if (cycleOffDays > 1) {
+                    cycleOffDays--;
+                    updateCycleValuesUI();
+                    isDirty = true;
+                }
+            });
+        }
+        if (btnCycleOffPlus != null) {
+            btnCycleOffPlus.setOnClickListener(v -> {
+                if (cycleOffDays < 365) {
+                    cycleOffDays++;
+                    updateCycleValuesUI();
+                    isDirty = true;
+                }
+            });
+        }
+    }
+
+    private void showStartDatePickerDialog() {
+        if (startDate == null) {
+            startDate = (GregorianCalendar) GregorianCalendar.getInstance();
+        }
+        DatePickerDialog picker = new DatePickerDialog(
+                requireContext(),
+                R.style.GreenTimePickerTheme,
+                (v, year, month, day) -> {
+                    startDate.set(Calendar.YEAR, year);
+                    startDate.set(Calendar.MONTH, month);
+                    startDate.set(Calendar.DAY_OF_MONTH, day);
+                    startDate.set(Calendar.HOUR_OF_DAY, 0);
+                    startDate.set(Calendar.MINUTE, 0);
+                    startDate.set(Calendar.SECOND, 0);
+                    startDate.set(Calendar.MILLISECOND, 0);
+                    // Ensure whenToFinish is after startDate (minimum duration: 1 day, i.e. tomorrow relative to start)
+                    if (whenToFinish != null && !whenToFinish.after(startDate)) {
+                        whenToFinish.setTimeInMillis(startDate.getTimeInMillis());
+                        whenToFinish.add(Calendar.DAY_OF_YEAR, 7);
+                        whenToFinish.set(Calendar.HOUR_OF_DAY, 23);
+                        whenToFinish.set(Calendar.MINUTE, 59);
+                        whenToFinish.set(Calendar.SECOND, 59);
+                        whenToFinish.set(Calendar.MILLISECOND, 999);
+                    }
+                    updateDateDisplay();
+                    updateTherapyCalendarPreview();
+                    isDirty = true;
+                },
+                startDate.get(Calendar.YEAR),
+                startDate.get(Calendar.MONTH),
+                startDate.get(Calendar.DAY_OF_MONTH)
+        );
+        picker.show();
+    }
+
+    private void updateIntervalValuesUI() {
+        if (!isAdded() || getContext() == null) return;
+        String daysUnit = getString(R.string.interval_days_unit);
+        if (tvIntervalValue != null) {
+            tvIntervalValue.setText(intervalDays + " " + daysUnit);
+        }
+        updateTherapyCalendarPreview();
+    }
+
+    private void updateCycleValuesUI() {
+        if (!isAdded() || getContext() == null) return;
+        String daysUnit = getString(R.string.interval_days_unit);
+        if (tvCycleOnValue != null) {
+            tvCycleOnValue.setText(cycleOnDays + " " + daysUnit);
+        }
+        if (tvCycleOffValue != null) {
+            tvCycleOffValue.setText(cycleOffDays + " " + daysUnit);
+        }
+        updateTherapyCalendarPreview();
+    }
+
+    private void updateTherapyCalendarPreview() {
+        if (therapyCalendarView == null || !isAdded() || getContext() == null) return;
+        Farmaco temp = new Farmaco();
+        boolean forever = (mForever != null && mForever.isChecked());
+        long finish = (whenToFinish != null) ? whenToFinish.getTimeInMillis() : 0;
+        Calendar now = Calendar.getInstance();
+        long start = (startDate != null) ? startDate.getTimeInMillis() : now.getTimeInMillis();
+
+        if (currentScheduleMode == SCHEDULE_MODE_INTERVAL) {
+            temp.setScheduleType(Farmaco.SCHEDULE_TYPE_INTERVAL);
+            temp.setIntervalDays(intervalDays);
+            temp.setStartDate(start);
+        } else if (currentScheduleMode == SCHEDULE_MODE_CYCLE) {
+            temp.setScheduleType(Farmaco.SCHEDULE_TYPE_CYCLE);
+            temp.setCycleOn(cycleOnDays);
+            temp.setIntervalDays(1);
+            temp.setCycleOff(cycleOffDays);
+            temp.setStartDate(start);
+        } else if (currentScheduleMode == SCHEDULE_MODE_EVERYDAY) {
+            temp.setScheduleType(Farmaco.SCHEDULE_TYPE_WEEKLY);
+            List<Integer> everyDayList = new ArrayList<>(Arrays.asList(1, 1, 1, 1, 1, 1, 1));
+            temp.setDays(everyDayList);
+            temp.setStartDate(start);
+        } else { // SCHEDULE_MODE_WEEKDAYS
+            temp.setScheduleType(Farmaco.SCHEDULE_TYPE_WEEKLY);
+            temp.setDays(new ArrayList<>(days));
+            temp.setStartDate(start);
+        }
+
+        therapyCalendarView.setTherapy(temp, forever, finish);
     }
 
     private void updateDurationUI(boolean forever) {
@@ -614,22 +918,57 @@ public class NewAlarmFragment extends Fragment {
         if (!forever) {
             updateDateDisplay();
         }
+        updateTherapyCalendarPreview();
+    }
+
+    private void resetStartAndEndDatesToDefault() {
+        if (startDate == null) {
+            startDate = (GregorianCalendar) GregorianCalendar.getInstance();
+        } else {
+            startDate.setTimeInMillis(System.currentTimeMillis());
+        }
+        startDate.set(Calendar.HOUR_OF_DAY, 0);
+        startDate.set(Calendar.MINUTE, 0);
+        startDate.set(Calendar.SECOND, 0);
+        startDate.set(Calendar.MILLISECOND, 0);
+
+        if (whenToFinish == null) {
+            whenToFinish = (GregorianCalendar) GregorianCalendar.getInstance();
+        } else {
+            whenToFinish.setTimeInMillis(System.currentTimeMillis());
+        }
+        whenToFinish.add(Calendar.DAY_OF_YEAR, 7);
+        whenToFinish.set(Calendar.HOUR_OF_DAY, 23);
+        whenToFinish.set(Calendar.MINUTE, 59);
+        whenToFinish.set(Calendar.SECOND, 59);
+        whenToFinish.set(Calendar.MILLISECOND, 999);
+
+        updateDateDisplay();
     }
 
     private void updateDateDisplay() {
+        if (tvTreatmentStartDate != null && startDate != null) {
+            SimpleDateFormat sdfStart = new SimpleDateFormat("EEE d MMM yyyy", Locale.getDefault());
+            String formattedStart = sdfStart.format(startDate.getTime());
+            if (formattedStart.length() > 0) {
+                formattedStart = formattedStart.substring(0, 1).toUpperCase(Locale.getDefault()) + formattedStart.substring(1);
+            }
+            tvTreatmentStartDate.setText(formattedStart);
+        }
+
         if (dataFine != null && whenToFinish != null) {
-            SimpleDateFormat sdf = new SimpleDateFormat("EEE d MMMM yyyy", Locale.getDefault());
+            SimpleDateFormat sdf = new SimpleDateFormat("EEE d MMM yyyy", Locale.getDefault());
             String formatted = sdf.format(whenToFinish.getTime());
             if (formatted.length() > 0) {
                 formatted = formatted.substring(0, 1).toUpperCase(Locale.getDefault()) + formatted.substring(1);
             }
             dataFine.setText(formatted);
 
-            Calendar today = Calendar.getInstance();
-            today.set(Calendar.HOUR_OF_DAY, 0);
-            today.set(Calendar.MINUTE, 0);
-            today.set(Calendar.SECOND, 0);
-            today.set(Calendar.MILLISECOND, 0);
+            Calendar startCal = (startDate != null) ? (Calendar) startDate.clone() : Calendar.getInstance();
+            startCal.set(Calendar.HOUR_OF_DAY, 0);
+            startCal.set(Calendar.MINUTE, 0);
+            startCal.set(Calendar.SECOND, 0);
+            startCal.set(Calendar.MILLISECOND, 0);
 
             Calendar target = (Calendar) whenToFinish.clone();
             target.set(Calendar.HOUR_OF_DAY, 0);
@@ -637,14 +976,14 @@ public class NewAlarmFragment extends Fragment {
             target.set(Calendar.SECOND, 0);
             target.set(Calendar.MILLISECOND, 0);
 
-            long diffMillis = target.getTimeInMillis() - today.getTimeInMillis();
+            long diffMillis = target.getTimeInMillis() - startCal.getTimeInMillis();
             long diffDays = Math.round((double) diffMillis / (24 * 60 * 60 * 1000));
 
             if (tvDurationRemaining != null) {
                 if (diffDays <= 0) {
-                    tvDurationRemaining.setText(R.string.treatment_duration_today);
+                    tvDurationRemaining.setText(R.string.treatment_duration_1day);
                 } else if (diffDays == 1) {
-                    tvDurationRemaining.setText(R.string.treatment_duration_tomorrow);
+                    tvDurationRemaining.setText(R.string.treatment_duration_1day);
                 } else {
                     tvDurationRemaining.setText(getString(R.string.treatment_duration_days, diffDays));
                 }
@@ -653,10 +992,10 @@ public class NewAlarmFragment extends Fragment {
     }
 
     private void showDatePickerDialog() {
-        Calendar minDate = Calendar.getInstance();
+        Calendar minDate = (startDate != null) ? (Calendar) startDate.clone() : Calendar.getInstance();
         minDate.add(Calendar.DAY_OF_YEAR, 1);
-        Calendar maxDate = Calendar.getInstance();
-        maxDate.add(Calendar.YEAR, 1);
+        Calendar maxDate = (startDate != null) ? (Calendar) startDate.clone() : Calendar.getInstance();
+        maxDate.add(Calendar.YEAR, 2);
 
         DatePickerDialog picker = new DatePickerDialog(
                 requireContext(),
@@ -670,6 +1009,7 @@ public class NewAlarmFragment extends Fragment {
                     whenToFinish.set(Calendar.SECOND, 59);
                     whenToFinish.set(Calendar.MILLISECOND, 999);
                     updateDateDisplay();
+                    updateTherapyCalendarPreview();
                     isDirty = true;
                 },
                 whenToFinish.get(Calendar.YEAR),
@@ -684,7 +1024,7 @@ public class NewAlarmFragment extends Fragment {
         if (chipGroupOrari == null)
             return;
         chipGroupOrari.removeAllViews();
-        if (ore.isEmpty()) {
+        if (reminderTimes.isEmpty()) {
             if (buttonEmptyAddTime != null)
                 buttonEmptyAddTime.setVisibility(View.VISIBLE);
             chipGroupOrari.setVisibility(View.GONE);
@@ -693,10 +1033,10 @@ public class NewAlarmFragment extends Fragment {
                 buttonEmptyAddTime.setVisibility(View.GONE);
             chipGroupOrari.setVisibility(View.VISIBLE);
             LayoutInflater inflater = LayoutInflater.from(requireContext());
-            for (int i = 0; i < ore.size(); i++) {
+            for (int i = 0; i < reminderTimes.size(); i++) {
                 final int index = i;
                 Chip chip = (Chip) inflater.inflate(R.layout.item_chip_alarm_time, chipGroupOrari, false);
-                chip.setText(ore.get(i) + ":" + minuti.get(i));
+                chip.setText(reminderTimes.get(i).getFormatted());
                 chip.setOnCloseIconClickListener(v -> removeOrarioAt(index));
                 chip.setOnClickListener(v -> showTimePickerToEdit(index));
                 chipGroupOrari.addView(chip);
@@ -709,28 +1049,27 @@ public class NewAlarmFragment extends Fragment {
 
     private void syncEditOrariText() {
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < ore.size(); i++) {
+        for (int i = 0; i < reminderTimes.size(); i++) {
             if (i > 0)
                 sb.append(";");
-            sb.append(ore.get(i)).append(":").append(minuti.get(i));
+            sb.append(reminderTimes.get(i).getFormatted());
         }
         if (mEditOrari != null) {
             mEditOrari.setText(sb.toString());
         }
     }
 
-    private void addOrario(String hour, String minute) {
-        ore.add(hour);
-        minuti.add(minute);
+    private void addOrario(int hour, int minute) {
+        reminderTimes.add(new ReminderTime(hour, minute));
+        Collections.sort(reminderTimes);
         syncEditOrariText();
         renderTimeChips();
         isDirty = true;
     }
 
     private void removeOrarioAt(int index) {
-        if (index >= 0 && index < ore.size()) {
-            ore.remove(index);
-            minuti.remove(index);
+        if (index >= 0 && index < reminderTimes.size()) {
+            reminderTimes.remove(index);
             syncEditOrariText();
             renderTimeChips();
             isDirty = true;
@@ -738,15 +1077,15 @@ public class NewAlarmFragment extends Fragment {
     }
 
     private void removeOrario() {
-        if (!ore.isEmpty()) {
-            removeOrarioAt(ore.size() - 1);
+        if (!reminderTimes.isEmpty()) {
+            removeOrarioAt(reminderTimes.size() - 1);
         }
     }
 
-    private void editOrarioAt(int index, String hour, String minute) {
-        if (index >= 0 && index < ore.size()) {
-            ore.set(index, hour);
-            minuti.set(index, minute);
+    private void editOrarioAt(int index, int hour, int minute) {
+        if (index >= 0 && index < reminderTimes.size()) {
+            reminderTimes.set(index, new ReminderTime(hour, minute));
+            Collections.sort(reminderTimes);
             syncEditOrariText();
             renderTimeChips();
             isDirty = true;
@@ -754,21 +1093,13 @@ public class NewAlarmFragment extends Fragment {
     }
 
     private void showTimePickerToEdit(int index) {
-        if (index < 0 || index >= ore.size())
+        if (index < 0 || index >= reminderTimes.size())
             return;
-        int initialHour = 8;
-        int initialMin = 0;
-        try {
-            initialHour = Integer.parseInt(ore.get(index));
-            initialMin = Integer.parseInt(minuti.get(index));
-        } catch (NumberFormatException ignored) {
-        }
-
-        WheelTimePickerBottomSheet picker = WheelTimePickerBottomSheet.newInstance(initialHour, initialMin);
+        ReminderTime current = reminderTimes.get(index);
+        WheelTimePickerBottomSheet picker = WheelTimePickerBottomSheet.newInstance(
+                current.getHour(), current.getMinute());
         picker.setOnTimeSetListener((hourOfDay, minute) -> {
-            String hour = hourOfDay < 10 ? "0" + hourOfDay : String.valueOf(hourOfDay);
-            String mins = minute < 10 ? "0" + minute : String.valueOf(minute);
-            editOrarioAt(index, hour, mins);
+            editOrarioAt(index, hourOfDay, minute);
         });
         picker.show(getParentFragmentManager(), "wheel_time_picker_edit");
     }

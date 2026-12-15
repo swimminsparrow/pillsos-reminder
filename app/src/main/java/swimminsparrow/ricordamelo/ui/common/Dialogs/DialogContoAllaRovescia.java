@@ -22,7 +22,8 @@ public class DialogContoAllaRovescia extends Dialog {
 
     private final Farmaco farmaco;
     private final Context context;
-    private CountdownWheelView wheelHours, wheelMinutes, wheelSeconds;
+    private android.view.View layoutWheelDays;
+    private CountdownWheelView wheelDays, wheelHours, wheelMinutes, wheelSeconds;
     private CountDownTimer countDownTimer;
     private final OnEditRequestedListener onEditRequested;
 
@@ -67,6 +68,8 @@ public class DialogContoAllaRovescia extends Dialog {
     }
 
     private void bindViews() {
+        layoutWheelDays = findViewById(R.id.layout_wheel_days);
+        wheelDays = findViewById(R.id.wheel_days);
         wheelHours = findViewById(R.id.wheel_hours);
         wheelMinutes = findViewById(R.id.wheel_minutes);
         wheelSeconds = findViewById(R.id.wheel_seconds);
@@ -94,9 +97,24 @@ public class DialogContoAllaRovescia extends Dialog {
             @Override
             public void onTick(long millisUntilFinished) {
                 long totalSeconds = millisUntilFinished / 1000;
-                int hours = (int) (totalSeconds / 3600) % 24;
-                int minutes = (int) (totalSeconds % 3600) / 60;
+                int days = (int) (totalSeconds / 86400);
+                int hours = (int) ((totalSeconds % 86400) / 3600);
+                int minutes = (int) ((totalSeconds % 3600) / 60);
                 int seconds = (int) (totalSeconds % 60);
+
+                if (days > 0) {
+                    if (layoutWheelDays != null && layoutWheelDays.getVisibility() != android.view.View.VISIBLE) {
+                        layoutWheelDays.setVisibility(android.view.View.VISIBLE);
+                    }
+                    if (wheelDays != null) {
+                        wheelDays.setLabel(String.format(java.util.Locale.getDefault(), "%02d", days));
+                        wheelDays.setProgress(Math.min(1f, days / 30f));
+                    }
+                } else {
+                    if (layoutWheelDays != null && layoutWheelDays.getVisibility() != android.view.View.GONE) {
+                        layoutWheelDays.setVisibility(android.view.View.GONE);
+                    }
+                }
 
                 wheelHours.setLabel(String.format(java.util.Locale.getDefault(), "%02d", hours));
                 wheelHours.setProgress(hours / 24f);
@@ -116,6 +134,13 @@ public class DialogContoAllaRovescia extends Dialog {
     }
 
     private void resetWheels() {
+        if (layoutWheelDays != null) {
+            layoutWheelDays.setVisibility(android.view.View.GONE);
+        }
+        if (wheelDays != null) {
+            wheelDays.setLabel("00");
+            wheelDays.setProgress(0);
+        }
         wheelHours.setLabel("00");
         wheelHours.setProgress(0);
         wheelMinutes.setLabel("00");

@@ -18,6 +18,7 @@
     <string name="modifica">Modifica</string>
     <string name="cancella">Elimina</string>
     <string name="countdown">Conto alla rovescia</string>
+    <string name="giorni">Giorni</string>
     <string name="ore">Ore</string>
     <string name="sec">Sec</string>
     <string name="min">Min</string>
@@ -38,7 +39,7 @@
     <string name="rateme__dialog_first_title">Vota PillSOS!</string>
     <string name="rateme__email_subject">Feedback per %1$s</string>
     <string name="primoAvvio_sub1">Come ti chiami?</string>
-    <string name="sub2_1">Giorni della Settimana</string>
+    <string name="sub2_1">Frequenza</string>
     <string name="sub2_2">Durata della Cura</string>
     <string name="allarmescaduto">Allarme Scaduto</string>
     <string name="attenzione">Attenzione!</string>
@@ -357,4 +358,43 @@ PillSOS è uno strumento di supporto personale, NON un dispositivo medico certif
     <string name="onboarding_warning_dialog_desc">Senza notifiche o con il risparmio energetico attivo, Android potrebbe non suonare o ritardare i promemoria dei farmaci.\n\nVuoi completare la configurazione o continuare comunque?</string>
     <string name="onboarding_warning_dialog_fix">Completa configurazione</string>
     <string name="onboarding_warning_dialog_skip">Continua comunque</string>
+
+    <!-- Calendar Patterns -->
+    <string name="days_mode_interval">Intervalli</string>
+    <string name="schedule_alternate_days">A giorni alterni</string>
+    <string name="schedule_every_x_days">Ogni %d giorni</string>
+    <string name="schedule_cycle_summary">%1$d gg assunzione, %2$d gg pausa</string>
+    <string name="schedule_mode_everyday">Tutti i giorni</string>
+    <string name="schedule_mode_everyday_desc">Assumi il farmaco ogni giorno</string>
+    <string name="schedule_mode_weekdays">Giorni della settimana</string>
+    <string name="schedule_mode_weekdays_desc">Scegli giorni specifici (es. Lun, Mer, Ven)</string>
+    <string name="schedule_mode_interval">Ogni X giorni</string>
+    <string name="schedule_mode_interval_desc">A giorni alterni, ogni 3 giorni, ecc.</string>
+    <string name="schedule_mode_cycle">Ciclo (Assunzione e pausa)</string>
+    <string name="schedule_mode_cycle_desc">es. 10 gg assunzione, 5 gg pausa o 21/7</string>
+    <string name="interval_mode_every_x">Ogni X giorni</string>
+    <string name="interval_mode_cycle">Ciclo assunzione / pausa</string>
+    <string name="interval_repeat_every">Ripeti ogni</string>
+    <string name="interval_days_unit">giorni</string>
+    <string name="cycle_intake_days">Giorni di assunzione</string>
+    <string name="cycle_pause_days">Giorni di pausa</string>
+    <string name="interval_start_date">Data di inizio</string>
+    <string name="schedule_preview_title">Prossime assunzioni:</string>
+    <string name="preset_alternate">A giorni alterni (2 gg)</string>
+    <string name="preset_3days">Ogni 3 giorni</string>
+    <string name="preset_10days">Ogni 10 giorni</string>
+    <string name="preset_14days">Ogni 14 giorni</string>
+    <string name="preset_cycle_10_5">10 Assunzione / 5 Pausa</string>
+    <string name="preset_cycle_21_7">21 Assunzione / 7 Pausa (Pillola)</string>
+    <string name="preset_cycle_14_7">14 Assunzione / 7 Pausa</string>
+
+    <!-- Therapy Preview Calendar -->
+    <string name="therapy_preview_title">Anteprima della terapia</string>
+    <string name="therapy_preview_dose_day">Dose</string>
+    <string name="therapy_preview_rest_day">Riposo</string>
+    <string name="therapy_preview_doses_this_month">%1$d giorni dose questo mese</string>
+    <string name="calendar_prev_month">Mese precedente</string>
+    <string name="calendar_next_month">Mese successivo</string>
+    <string name="treatment_start_date">Data di inizio</string>
+    <string name="treatment_duration_1day">1 giorno</string>
 </resources>

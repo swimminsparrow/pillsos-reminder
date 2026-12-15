@@ -17,6 +17,7 @@
     <string name="modifica">تعديل</string>
     <string name="cancella">حذف</string>
     <string name="countdown">العد التنازلي</string>
+    <string name="giorni">أيام</string>
     <string name="ore">ساعات</string>
     <string name="sec">ثوانٍ</string>
     <string name="min">دقائق</string>
@@ -36,7 +37,7 @@
     <string name="rateme__dialog_first_title">قيم PillSOS!</string>
     <string name="rateme__email_subject">ملاحظات حول %1$s</string>
     <string name="primoAvvio_sub1">ما اسمك؟</string>
-    <string name="sub2_1">أيام الأسبوع</string>
+    <string name="sub2_1">التكرار</string>
     <string name="sub2_2">مدة العلاج</string>
     <string name="allarmescaduto">انتهى المنبه</string>
     <string name="attenzione">تنبيه!</string>
@@ -330,4 +331,6 @@
     <string name="onboarding_warning_dialog_fix">إكمال الإعداد</string>
     <string name="onboarding_warning_dialog_skip">المتابعة على أي حال</string>
     <string name="onboarding_overlay_desc">تنبيه ملء الشاشة في حالة اكتشاف السقوط</string>
+    <string name="treatment_start_date">تاريخ البدء</string>
+    <string name="treatment_duration_1day">يوم واحد</string>
 </resources>

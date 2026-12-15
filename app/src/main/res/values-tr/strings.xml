@@ -17,6 +17,7 @@
     <string name="modifica">Düzenle</string>
     <string name="cancella">Sil</string>
     <string name="countdown">Geri Sayım</string>
+    <string name="giorni">Gün</string>
     <string name="ore">Saat</string>
     <string name="sec">Sn</string>
     <string name="min">Dk</string>
@@ -36,7 +37,7 @@
     <string name="rateme__dialog_first_title">PillSOS\'yi Puanlayın!</string>
     <string name="rateme__email_subject">%1$s için geri bildirim</string>
     <string name="primoAvvio_sub1">Adınız nedir?</string>
-    <string name="sub2_1">Haftanın Günleri</string>
+    <string name="sub2_1">Sıklık</string>
     <string name="sub2_2">Tedavi Süresi</string>
     <string name="allarmescaduto">Alarmın Süresi Doldu</string>
     <string name="attenzione">Dikkat!</string>
@@ -330,4 +331,6 @@ PillSOS, sevdiklerinizle ilaç takibi ve karşılıklı güvenlik için günlük
     <string name="onboarding_warning_dialog_fix">Kurulumu Tamamla</string>
     <string name="onboarding_warning_dialog_skip">Yine de Devam Et</string>
     <string name="onboarding_overlay_desc">Düşme durumunda tam ekran acil durum uyarısı</string>
+    <string name="treatment_start_date">Başlangıç tarihi</string>
+    <string name="treatment_duration_1day">1 gün</string>
 </resources>

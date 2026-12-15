@@ -17,6 +17,7 @@
     <string name="modifica">编辑</string>
     <string name="cancella">删除</string>
     <string name="countdown">倒计时</string>
+    <string name="giorni">天</string>
     <string name="ore">小时</string>
     <string name="sec">秒</string>
     <string name="min">分</string>
@@ -33,7 +34,7 @@
     <string name="rateme__dialog_first_title">评价您的体验</string>
     <string name="rateme__email_subject">%1$s 的反馈</string>
     <string name="primoAvvio_sub1">您的姓名：</string>
-    <string name="sub2_1">指定日期</string>
+    <string name="sub2_1">服药频率</string>
     <string name="sub2_2">疗程时间</string>
     <string name="allarmescaduto">闹钟已过期</string>
     <string name="attenzione">警告！</string>
@@ -332,4 +333,6 @@ PillSOS 是您日常服药管理以及与亲友守望相助的贴心守护者。
     <string name="onboarding_warning_dialog_fix">完成设置</string>
     <string name="onboarding_warning_dialog_skip">仍然继续</string>
     <string name="onboarding_overlay_desc">检测到跌倒时显示全屏紧急告警</string>
+    <string name="treatment_start_date">开始日期</string>
+    <string name="treatment_duration_1day">1 天</string>
 </resources>

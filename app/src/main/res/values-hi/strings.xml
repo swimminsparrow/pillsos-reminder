@@ -17,6 +17,7 @@
     <string name="modifica">संपादित करें</string>
     <string name="cancella">हटाएं</string>
     <string name="countdown">उलटी गिनती</string>
+    <string name="giorni">दिन</string>
     <string name="ore">घंटे</string>
     <string name="sec">सेकंड</string>
     <string name="min">मिनट</string>
@@ -36,7 +37,7 @@
     <string name="rateme__dialog_first_title">PillSOS को रेट करें!</string>
     <string name="rateme__email_subject">%1$s के लिए फीडबैक</string>
     <string name="primoAvvio_sub1">आपका नाम क्या है?</string>
-    <string name="sub2_1">सप्ताह के दिन</string>
+    <string name="sub2_1">आवृत्ति</string>
     <string name="sub2_2">उपचार की अवधि</string>
     <string name="allarmescaduto">अलार्म समाप्त हुआ</string>
     <string name="attenzione">चेतावनी!</string>
@@ -330,4 +331,6 @@ PillSOS आपकी दवा प्रबंधन और अपनों क�
     <string name="onboarding_warning_dialog_fix">सेटअप पूरा करें</string>
     <string name="onboarding_warning_dialog_skip">फिर भी जारी रखें</string>
     <string name="onboarding_overlay_desc">गिरने की स्थिति में पूर्ण स्क्रीन अलर्ट दिखाएं</string>
+    <string name="treatment_start_date">प्रारंभ तिथि</string>
+    <string name="treatment_duration_1day">1 दिन</string>
 </resources>

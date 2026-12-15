@@ -17,6 +17,7 @@
     <string name="modifica">Edytuj</string>
     <string name="cancella">Usuń</string>
     <string name="countdown">Odliczanie</string>
+    <string name="giorni">Dni</string>
     <string name="ore">Godz.</string>
     <string name="sec">Sek.</string>
     <string name="min">Min.</string>
@@ -33,7 +34,7 @@
     <string name="rateme__dialog_first_title">Oceń swoje wrażenia</string>
     <string name="rateme__email_subject">Opinia o %1$s</string>
     <string name="primoAvvio_sub1">Twoje imię:</string>
-    <string name="sub2_1">Określ dni</string>
+    <string name="sub2_1">Częstotliwość</string>
     <string name="sub2_2">Czas trwania leczenia</string>
     <string name="allarmescaduto">Alarm wygasł</string>
     <string name="attenzione">Uwaga!</string>
@@ -332,4 +333,6 @@ PillSOS to Twój codzienny asystent przyjmowania leków i wzajemnego bezpieczeń
     <string name="onboarding_warning_dialog_fix">Dokończ konfigurację</string>
     <string name="onboarding_warning_dialog_skip">Kontynuuj mimo to</string>
     <string name="onboarding_overlay_desc">Pełnoekranowy alert w razie upadku</string>
+    <string name="treatment_start_date">Data rozpoczęcia</string>
+    <string name="treatment_duration_1day">1 dzień</string>
 </resources>

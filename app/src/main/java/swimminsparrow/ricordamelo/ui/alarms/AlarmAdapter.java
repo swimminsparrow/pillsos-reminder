@@ -15,6 +15,7 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
@@ -111,9 +112,11 @@ public class AlarmAdapter extends BaseAdapter {
         NextAlarmInfo nextAlarmInfo = calculateNextAlarmInfo(farmaco);
         holder.textNextAlarm.setText(nextAlarmInfo.text);
 
-        // Apply expired styling if needed
+        // Apply expired, upcoming, or active styling
         if (nextAlarmInfo.isExpired) {
             applyExpiredStyle(holder);
+        } else if (nextAlarmInfo.isUpcoming) {
+            applyUpcomingStyle(holder);
         } else {
             applyActiveStyle(holder);
         }
@@ -123,18 +126,27 @@ public class AlarmAdapter extends BaseAdapter {
 
     private String formatTimes(Farmaco farmaco) {
         StringBuilder times = new StringBuilder();
-        for (int i = 0; i < farmaco.getHourSize(); i++) {
+        for (int i = 0; i < farmaco.getTimesCount(); i++) {
             if (i > 0) {
                 times.append(" • ");
             }
-            times.append(String.format(Locale.ITALY, "%02d:%02d",
-                    Integer.parseInt(farmaco.getHour(i)),
-                    Integer.parseInt(farmaco.getMinute(i))));
+            times.append(farmaco.getTime(i).getFormatted());
         }
         return times.toString();
     }
 
     private String formatDays(Farmaco farmaco) {
+        if (farmaco.getScheduleType() == Farmaco.SCHEDULE_TYPE_INTERVAL) {
+            int interval = farmaco.getIntervalDays();
+            if (interval == 2) {
+                return mContext.getString(R.string.schedule_alternate_days);
+            } else {
+                return mContext.getString(R.string.schedule_every_x_days, interval);
+            }
+        } else if (farmaco.getScheduleType() == Farmaco.SCHEDULE_TYPE_CYCLE) {
+            return mContext.getString(R.string.schedule_cycle_summary, farmaco.getCycleOn(), farmaco.getCycleOff());
+        }
+
         if (farmaco.isEveryDayAlarm()) {
             return mContext.getString(R.string.allDays);
         }
@@ -193,6 +205,7 @@ public class AlarmAdapter extends BaseAdapter {
         }
 
         info.isExpired = false;
+        info.isUpcoming = farmaco.isBeforeStartDate();
         GregorianCalendar actualTime = new GregorianCalendar();
         GregorianCalendar nextAlarm = new GregorianCalendar();
         nextAlarm.setTimeInMillis(nextAlarmMillis);
@@ -201,13 +214,14 @@ public class AlarmAdapter extends BaseAdapter {
         tomorrowTime.add(Calendar.DAY_OF_YEAR, 1);
 
         String dayLabel;
+        long dayDiff = Farmaco.getCalendarDayDiff(actualTime.getTimeInMillis(), nextAlarm.getTimeInMillis());
         if (actualTime.get(Calendar.DAY_OF_YEAR) == nextAlarm.get(Calendar.DAY_OF_YEAR)
                 && actualTime.get(Calendar.YEAR) == nextAlarm.get(Calendar.YEAR)) {
             dayLabel = mContext.getString(R.string.today);
         } else if (tomorrowTime.get(Calendar.DAY_OF_YEAR) == nextAlarm.get(Calendar.DAY_OF_YEAR)
                 && tomorrowTime.get(Calendar.YEAR) == nextAlarm.get(Calendar.YEAR)) {
             dayLabel = mContext.getString(R.string.tomorrow);
-        } else {
+        } else if (dayDiff >= 2 && dayDiff < 7) {
             String fullDayName = nextAlarm.getDisplayName(Calendar.DAY_OF_WEEK, Calendar.LONG, Locale.getDefault());
             if (fullDayName != null && !fullDayName.isEmpty()) {
                 dayLabel = Character.toUpperCase(fullDayName.charAt(0)) + fullDayName.substring(1);
@@ -215,6 +229,10 @@ public class AlarmAdapter extends BaseAdapter {
                 int giorno = nextAlarm.get(Calendar.DAY_OF_WEEK) - 1;
                 dayLabel = daysLabels[giorno];
             }
+        } else {
+            // For alarms more than a week ahead, show date format (e.g., "15 Dec" or "15/12")
+            SimpleDateFormat sdf = new SimpleDateFormat("d MMM", Locale.getDefault());
+            dayLabel = sdf.format(nextAlarm.getTime());
         }
 
         info.text = dayLabel + " " + farmaco.getNextTimeFormatted();
@@ -235,6 +253,22 @@ public class AlarmAdapter extends BaseAdapter {
         holder.alarmIcon.setColorFilter(ContextCompat.getColor(mContext, R.color.defaultColor));
     }
 
+    private void applyUpcomingStyle(ViewHolder holder) {
+        holder.cardElemento.setCardBackgroundColor(ContextCompat.getColor(mContext, android.R.color.white));
+        holder.cardElemento.setStrokeColor(android.graphics.Color.parseColor("#E8ECE9"));
+        holder.textnome.setTextColor(android.graphics.Color.parseColor("#111827"));
+        holder.mDays.setTextColor(android.graphics.Color.parseColor("#546E7A"));
+        holder.textorari.setTextColor(android.graphics.Color.parseColor("#78909C"));
+        if (holder.pillContainer != null) {
+            holder.pillContainer.setBackgroundResource(R.drawable.bg_next_alarm_pill_upcoming);
+        }
+        int upcomingAccent = android.graphics.Color.parseColor("#1D4ED8");
+        int upcomingTextDark = android.graphics.Color.parseColor("#1E3A8A");
+        holder.el_t4.setTextColor(upcomingAccent);
+        holder.textNextAlarm.setTextColor(upcomingTextDark);
+        holder.alarmIcon.setColorFilter(upcomingAccent);
+    }
+
     private void applyExpiredStyle(ViewHolder holder) {
         holder.cardElemento.setCardBackgroundColor(android.graphics.Color.parseColor("#FFFDFD"));
         holder.cardElemento.setStrokeColor(ContextCompat.getColor(mContext, R.color.red_elemento_griglia));
@@ -253,5 +287,6 @@ public class AlarmAdapter extends BaseAdapter {
     private static class NextAlarmInfo {
         String text;
         boolean isExpired;
+        boolean isUpcoming;
     }
 }

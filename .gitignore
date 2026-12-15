@@ -53,6 +53,7 @@ captures/
 .idea/modules.xml
 # Comment next line if keeping position of elements in Navigation Editor is relevant for you
 .idea/navEditor.xml
+.kilo
 
 # Keystore files
 *.jks
@@ -98,3 +99,6 @@ secrets/
 adb_multiple_deployer.sh
 adb_devices.local
 .antigravityignore
+
+# Agent config
+AGENTS.md

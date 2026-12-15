@@ -17,6 +17,7 @@
     <string name="modifica">Cangia</string>
     <string name="cancella">Leva</string>
     <string name="countdown">Cunto \'a rovescia</string>
+    <string name="giorni">Juorne</string>
     <string name="ore">Ore</string>
     <string name="sec">Sec</string>
     <string name="min">Min</string>
@@ -35,7 +36,7 @@
     <string name="rateme__dialog_first_title">Vota \'a sperienza toja</string>
     <string name="rateme__email_subject">Giudizio pe\' %1$s</string>
     <string name="primoAvvio_sub1">Comme te chiami?</string>
-    <string name="sub2_1">Giorne d\'\'a semmana</string>
+    <string name="sub2_1">Frequenza</string>
     <string name="sub2_2">Quanto dura \'a cura</string>
     <string name="allarmescaduto">Allarme Fernuto</string>
     <string name="attenzione">Atenzione!</string>
@@ -332,4 +333,6 @@ PillSOS è l'amico fidato pe' te ricurdà 'e mmedecine e pe' proteggere 'a famig
     <string name="onboarding_warning_dialog_fix">Accumpleta</string>
     <string name="onboarding_warning_dialog_skip">Continua o stesso</string>
     <string name="onboarding_overlay_desc">Mostra ll\'allarme a tutto schermo si cadi</string>
+    <string name="treatment_start_date">Data \'e parte</string>
+    <string name="treatment_duration_1day">1 juorno</string>
 </resources>

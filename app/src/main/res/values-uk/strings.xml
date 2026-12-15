@@ -17,6 +17,7 @@
     <string name="modifica">Редагувати</string>
     <string name="cancella">Видалити</string>
     <string name="countdown">Зворотний відлік</string>
+    <string name="giorni">Дні</string>
     <string name="ore">Год</string>
     <string name="sec">Сек</string>
     <string name="min">Хв</string>
@@ -36,7 +37,7 @@
     <string name="rateme__dialog_first_title">Оцініть PillSOS!</string>
     <string name="rateme__email_subject">Відгук про %1$s</string>
     <string name="primoAvvio_sub1">Як вас звати?</string>
-    <string name="sub2_1">Дні тижня</string>
+    <string name="sub2_1">Частота</string>
     <string name="sub2_2">Тривалість курсу</string>
     <string name="allarmescaduto">Час вийшов</string>
     <string name="attenzione">Увага!</string>
@@ -330,4 +331,6 @@ PillSOS — ваш щоденний помічник для прийому лі�
     <string name="onboarding_warning_dialog_fix">Завершити налаштування</string>
     <string name="onboarding_warning_dialog_skip">Продовжити</string>
     <string name="onboarding_overlay_desc">Повноекранне сповіщення при падінні</string>
+    <string name="treatment_start_date">Дата початку</string>
+    <string name="treatment_duration_1day">1 день</string>
 </resources>

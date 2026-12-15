@@ -238,231 +238,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Card 3: Days Selection -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                app:cardBackgroundColor="@android:color/white"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <!-- Header -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="14dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_date_range_white_24dp"
-                            app:tint="@color/defaultColor" />
-
-                        <TextView
-                            style="@style/TextAppearance.PillSOS.CardHeader"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:ellipsize="end"
-                            android:maxLines="1"
-                            android:singleLine="true"
-                            android:text="@string/sub2_1" />
-                    </LinearLayout>
-
-                    <!-- Segmented Pill Toggle for Days -->
-                    <LinearLayout
-                        android:id="@+id/toggle_container_days"
-                        android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:layout_marginBottom="12dp"
-                        android:background="@drawable/bg_segmented_track"
-                        android:orientation="horizontal"
-                        android:padding="4dp">
-
-                        <!-- Tab 1: Everyday -->
-                        <LinearLayout
-                            android:id="@+id/toggle_days_everyday"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_segmented_item_inactive"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:gravity="center"
-                            android:orientation="horizontal">
-
-                            <ImageView
-                                android:id="@+id/iv_days_everyday"
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:src="@drawable/baseline_done_24"
-                                app:tint="@color/defaultColor" />
-
-                            <TextView
-                                android:id="@+id/tv_days_everyday"
-                                style="@style/TextAppearance.PillSOS.PillLabel"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:text="@string/allDays"
-                                android:textColor="@color/primary_text" />
-                        </LinearLayout>
-
-                        <!-- Tab 2: Custom Days (Active by Default) -->
-                        <LinearLayout
-                            android:id="@+id/toggle_days_custom"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_segmented_item_active"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:gravity="center"
-                            android:orientation="horizontal">
-
-                            <ImageView
-                                android:id="@+id/iv_days_custom"
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:src="@drawable/ic_date_range_white_24dp"
-                                app:tint="@android:color/white" />
-
-                            <TextView
-                                android:id="@+id/tv_days_custom"
-                                style="@style/TextAppearance.PillSOS.PillLabel"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:text="@string/days_mode_custom"
-                                android:textColor="@android:color/white" />
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-
-                    <!-- State B: Week Days Capsule Buttons Container: 2-Column Balanced Grid -->
-                    <LinearLayout
-                        android:id="@+id/layout_days_container"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:visibility="visible"
-                        android:orientation="vertical">
-
-                        <!-- Row 1: Lunedì & Martedì -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
-                                android:id="@+id/mLunedi"
-                                style="@style/Widget.PillSOS.CapsuleDayButton"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
-                                android:layout_marginEnd="4dp"
-                                tools:text="Lunedì" />
-
-                            <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
-                                android:id="@+id/mMartedi"
-                                style="@style/Widget.PillSOS.CapsuleDayButton"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
-                                android:layout_marginStart="4dp"
-                                tools:text="Martedì" />
-                        </LinearLayout>
-
-                        <!-- Row 2: Mercoledì & Giovedì -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:orientation="horizontal">
-
-                            <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
-                                android:id="@+id/mMercoledi"
-                                style="@style/Widget.PillSOS.CapsuleDayButton"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
-                                android:layout_marginEnd="4dp"
-                                tools:text="Mercoledì" />
-
-                            <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
-                                android:id="@+id/mGiovedi"
-                                style="@style/Widget.PillSOS.CapsuleDayButton"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
-                                android:layout_marginStart="4dp"
-                                tools:text="Giovedì" />
-                        </LinearLayout>
-
-                        <!-- Row 3: Venerdì & Sabato -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:orientation="horizontal">
-
-                            <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
-                                android:id="@+id/mVenerdi"
-                                style="@style/Widget.PillSOS.CapsuleDayButton"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
-                                android:layout_marginEnd="4dp"
-                                tools:text="Venerdì" />
-
-                            <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
-                                android:id="@+id/mSabato"
-                                style="@style/Widget.PillSOS.CapsuleDayButton"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
-                                android:layout_marginStart="4dp"
-                                tools:text="Sabato" />
-                        </LinearLayout>
-
-                        <!-- Row 4: Domenica (Centered) -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:orientation="horizontal"
-                            android:weightSum="4">
-
-                            <Space
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                android:layout_weight="1" />
-
-                            <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
-                                android:id="@+id/mDomenica"
-                                style="@style/Widget.PillSOS.CapsuleDayButton"
-                                android:layout_width="0dp"
-                                android:layout_weight="2"
-                                android:layout_marginStart="4dp"
-                                android:layout_marginEnd="4dp"
-                                tools:text="Domenica" />
-
-                            <Space
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                android:layout_weight="1" />
-                        </LinearLayout>
-                    </LinearLayout>
-                    <!--END THIRD-->
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Card 4: Duration -->
+            <!-- Card 3: Duration -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -577,7 +353,63 @@
                         android:orientation="vertical"
                         android:visibility="gone">
 
-                        <!-- Interactive Date Field Row -->
+                        <!-- Start Date Row (From) -->
+                        <LinearLayout
+                            android:id="@+id/row_start_date_picker"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/bg_date_field"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?android:attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="10dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@drawable/ic_date_range_white_24dp"
+                                app:tint="@color/defaultColor" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/TextAppearance.PillSOS.Caption"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/treatment_start_date" />
+
+                                <TextView
+                                    android:id="@+id/tvTreatmentStartDate"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="1dp"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:textColor="@color/primary_text"
+                                    android:textSize="15sp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
+                                    android:text="25-11-2026" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_marginStart="8dp"
+                                android:src="@drawable/baseline_chevron_right_24"
+                                app:tint="@color/secondary_text" />
+                        </LinearLayout>
+
+                        <!-- End Date Row (Until) -->
                         <LinearLayout
                             android:id="@+id/row_date_picker"
                             android:layout_width="match_parent"
@@ -589,11 +421,11 @@
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:paddingHorizontal="14dp"
-                            android:paddingVertical="12dp">
+                            android:paddingVertical="10dp">
 
                             <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
                                 android:src="@drawable/ic_date_range_white_24dp"
                                 app:tint="@color/defaultColor" />
 
@@ -612,9 +444,15 @@
 
                                 <TextView
                                     android:id="@+id/dataFine"
-                                    style="@style/TextAppearance.PillSOS.ListItemTitle"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
+                                    android:layout_marginTop="1dp"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:textColor="@color/primary_text"
+                                    android:textSize="15sp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
                                     android:text="13-10-2026" />
                             </LinearLayout>
 
@@ -629,8 +467,8 @@
                                 android:text="7 giorni" />
 
                             <ImageView
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
                                 android:layout_marginStart="8dp"
                                 android:src="@drawable/baseline_chevron_right_24"
                                 app:tint="@color/secondary_text" />
@@ -644,6 +482,534 @@
                         android:layout_width="0dp"
                         android:layout_height="0dp"
                         android:visibility="gone" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card 4: Days Selection -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_date_range_white_24dp"
+                            app:tint="@color/defaultColor" />
+
+                        <TextView
+                            style="@style/TextAppearance.PillSOS.CardHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:text="@string/sub2_1" />
+                    </LinearLayout>
+
+                    <!-- Vertical Schedule Options Container -->
+                    <LinearLayout
+                        android:id="@+id/container_schedule_patterns"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <!-- OPTION 1: EVERY DAY -->
+                        <LinearLayout
+                            android:id="@+id/card_mode_everyday"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/bg_schedule_card_selected"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?android:attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="12dp">
+
+                            <ImageView
+                                android:id="@+id/iv_check_everyday"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@drawable/ic_radio_checked" />
+
+                            <TextView
+                                style="@style/TextAppearance.PillSOS.ListItemTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="@string/schedule_mode_everyday" />
+                        </LinearLayout>
+
+                        <!-- OPTION 2: DAYS OF THE WEEK -->
+                        <LinearLayout
+                            android:id="@+id/card_mode_weekdays"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/bg_schedule_card_unselected"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <LinearLayout
+                                android:id="@+id/header_mode_weekdays"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:foreground="?android:attr/selectableItemBackground"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:id="@+id/iv_check_weekdays"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
+                                    android:src="@drawable/ic_radio_unchecked" />
+
+                                <TextView
+                                    style="@style/TextAppearance.PillSOS.ListItemTitle"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/schedule_mode_weekdays" />
+                            </LinearLayout>
+
+                            <!-- State B: Week Days Capsule Buttons Container: 2-Column Balanced Grid -->
+                            <LinearLayout
+                                android:id="@+id/layout_days_container"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:visibility="gone"
+                                android:orientation="vertical">
+
+                                <!-- Row 1: Lunedì & Martedì -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+                                    <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
+                                        android:id="@+id/mLunedi"
+                                        style="@style/Widget.PillSOS.CapsuleDayButton"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginEnd="4dp"
+                                        tools:text="Lunedì" />
+
+                                    <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
+                                        android:id="@+id/mMartedi"
+                                        style="@style/Widget.PillSOS.CapsuleDayButton"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        tools:text="Martedì" />
+                                </LinearLayout>
+
+                                <!-- Row 2: Mercoledì & Giovedì -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:orientation="horizontal">
+
+                                    <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
+                                        android:id="@+id/mMercoledi"
+                                        style="@style/Widget.PillSOS.CapsuleDayButton"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginEnd="4dp"
+                                        tools:text="Mercoledì" />
+
+                                    <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
+                                        android:id="@+id/mGiovedi"
+                                        style="@style/Widget.PillSOS.CapsuleDayButton"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        tools:text="Giovedì" />
+                                </LinearLayout>
+
+                                <!-- Row 3: Venerdì & Sabato -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:orientation="horizontal">
+
+                                    <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
+                                        android:id="@+id/mVenerdi"
+                                        style="@style/Widget.PillSOS.CapsuleDayButton"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginEnd="4dp"
+                                        tools:text="Venerdì" />
+
+                                    <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
+                                        android:id="@+id/mSabato"
+                                        style="@style/Widget.PillSOS.CapsuleDayButton"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        tools:text="Sabato" />
+                                </LinearLayout>
+
+                                <!-- Row 4: Domenica (Centered) -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:orientation="horizontal"
+                                    android:weightSum="4">
+
+                                    <Space
+                                        android:layout_width="0dp"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="1" />
+
+                                    <swimminsparrow.ricordamelo.ui.common.CapsuleDayButton
+                                        android:id="@+id/mDomenica"
+                                        style="@style/Widget.PillSOS.CapsuleDayButton"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="2"
+                                        android:layout_marginStart="4dp"
+                                        android:layout_marginEnd="4dp"
+                                        tools:text="Domenica" />
+
+                                    <Space
+                                        android:layout_width="0dp"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="1" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- OPTION 3: EVERY X DAYS -->
+                        <LinearLayout
+                            android:id="@+id/card_mode_interval"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/bg_schedule_card_unselected"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <LinearLayout
+                                android:id="@+id/header_mode_interval"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:foreground="?android:attr/selectableItemBackground"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:id="@+id/iv_check_interval"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
+                                    android:src="@drawable/ic_radio_unchecked" />
+
+                                <TextView
+                                    style="@style/TextAppearance.PillSOS.ListItemTitle"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/schedule_mode_interval" />
+                            </LinearLayout>
+
+                            <!-- Interval expandable content -->
+                            <LinearLayout
+                                android:id="@+id/container_mode_interval"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:visibility="gone"
+                                android:orientation="vertical">
+
+                                <!-- Stepper Row -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bg_date_field"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingHorizontal="14dp"
+                                    android:paddingVertical="10dp">
+
+                                    <TextView
+                                        style="@style/TextAppearance.PillSOS.ListItemTitle"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:text="@string/interval_repeat_every" />
+
+                                    <com.google.android.material.button.MaterialButton
+                                        android:id="@+id/btn_interval_minus"
+                                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                        android:layout_width="40dp"
+                                        android:layout_height="40dp"
+                                        android:insetLeft="0dp"
+                                        android:insetTop="0dp"
+                                        android:insetRight="0dp"
+                                        android:insetBottom="0dp"
+                                        android:padding="0dp"
+                                        android:text="−"
+                                        android:textSize="18sp"
+                                        app:cornerRadius="20dp" />
+
+                                    <TextView
+                                        android:id="@+id/tv_interval_value"
+                                        style="@style/TextAppearance.PillSOS.ListItemTitle"
+                                        android:layout_width="56dp"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center"
+                                        android:text="2 gg" />
+
+                                    <com.google.android.material.button.MaterialButton
+                                        android:id="@+id/btn_interval_plus"
+                                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                        android:layout_width="40dp"
+                                        android:layout_height="40dp"
+                                        android:insetLeft="0dp"
+                                        android:insetTop="0dp"
+                                        android:insetRight="0dp"
+                                        android:insetBottom="0dp"
+                                        android:padding="0dp"
+                                        android:text="+"
+                                        android:textSize="18sp"
+                                        app:cornerRadius="20dp" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- OPTION 4: CYCLES (INTAKE & PAUSE) -->
+                        <LinearLayout
+                            android:id="@+id/card_mode_cycle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:background="@drawable/bg_schedule_card_unselected"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <LinearLayout
+                                android:id="@+id/header_mode_cycle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:foreground="?android:attr/selectableItemBackground"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:id="@+id/iv_check_cycle"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
+                                    android:src="@drawable/ic_radio_unchecked" />
+
+                                <TextView
+                                    style="@style/TextAppearance.PillSOS.ListItemTitle"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/schedule_mode_cycle" />
+                            </LinearLayout>
+
+                            <!-- Cycle expandable content -->
+                            <LinearLayout
+                                android:id="@+id/container_mode_cycle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:visibility="gone"
+                                android:orientation="vertical">
+
+                                <!-- Stepper 1: Active Days -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bg_date_field"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingHorizontal="14dp"
+                                    android:paddingVertical="10dp"
+                                    android:layout_marginBottom="6dp">
+
+                                    <TextView
+                                        style="@style/TextAppearance.PillSOS.ListItemTitle"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:text="@string/cycle_intake_days" />
+
+                                    <com.google.android.material.button.MaterialButton
+                                        android:id="@+id/btn_cycle_on_minus"
+                                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                        android:layout_width="40dp"
+                                        android:layout_height="40dp"
+                                        android:insetLeft="0dp"
+                                        android:insetTop="0dp"
+                                        android:insetRight="0dp"
+                                        android:insetBottom="0dp"
+                                        android:padding="0dp"
+                                        android:text="−"
+                                        android:textSize="18sp"
+                                        app:cornerRadius="20dp" />
+
+                                    <TextView
+                                        android:id="@+id/tv_cycle_on_value"
+                                        style="@style/TextAppearance.PillSOS.ListItemTitle"
+                                        android:layout_width="56dp"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center"
+                                        android:text="10 gg" />
+
+                                    <com.google.android.material.button.MaterialButton
+                                        android:id="@+id/btn_cycle_on_plus"
+                                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                        android:layout_width="40dp"
+                                        android:layout_height="40dp"
+                                        android:insetLeft="0dp"
+                                        android:insetTop="0dp"
+                                        android:insetRight="0dp"
+                                        android:insetBottom="0dp"
+                                        android:padding="0dp"
+                                        android:text="+"
+                                        android:textSize="18sp"
+                                        app:cornerRadius="20dp" />
+                                </LinearLayout>
+
+                                <!-- Stepper 2: Pause Days -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bg_date_field"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingHorizontal="14dp"
+                                    android:paddingVertical="10dp">
+
+                                    <TextView
+                                        style="@style/TextAppearance.PillSOS.ListItemTitle"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:text="@string/cycle_pause_days" />
+
+                                    <com.google.android.material.button.MaterialButton
+                                        android:id="@+id/btn_cycle_off_minus"
+                                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                        android:layout_width="40dp"
+                                        android:layout_height="40dp"
+                                        android:insetLeft="0dp"
+                                        android:insetTop="0dp"
+                                        android:insetRight="0dp"
+                                        android:insetBottom="0dp"
+                                        android:padding="0dp"
+                                        android:text="−"
+                                        android:textSize="18sp"
+                                        app:cornerRadius="20dp" />
+
+                                    <TextView
+                                        android:id="@+id/tv_cycle_off_value"
+                                        style="@style/TextAppearance.PillSOS.ListItemTitle"
+                                        android:layout_width="56dp"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center"
+                                        android:text="5 gg" />
+
+                                    <com.google.android.material.button.MaterialButton
+                                        android:id="@+id/btn_cycle_off_plus"
+                                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                        android:layout_width="40dp"
+                                        android:layout_height="40dp"
+                                        android:insetLeft="0dp"
+                                        android:insetTop="0dp"
+                                        android:insetRight="0dp"
+                                        android:insetBottom="0dp"
+                                        android:padding="0dp"
+                                        android:text="+"
+                                        android:textSize="18sp"
+                                        app:cornerRadius="20dp" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card 5: Therapy Preview Calendar -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_therapy_preview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_date_range_white_24dp"
+                            app:tint="@color/defaultColor" />
+
+                        <TextView
+                            style="@style/TextAppearance.PillSOS.CardHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:text="@string/therapy_preview_title" />
+                    </LinearLayout>
+
+                    <swimminsparrow.ricordamelo.ui.common.TherapyCalendarView
+                        android:id="@+id/therapy_calendar_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

@@ -17,6 +17,7 @@
     <string name="modifica">Ubah</string>
     <string name="cancella">Hapus</string>
     <string name="countdown">Hitung Mundur</string>
+    <string name="giorni">Hari</string>
     <string name="ore">Jam</string>
     <string name="sec">Det</string>
     <string name="min">Mnt</string>
@@ -36,7 +37,7 @@
     <string name="rateme__dialog_first_title">Beri Nilai PillSOS!</string>
     <string name="rateme__email_subject">Masukan untuk %1$s</string>
     <string name="primoAvvio_sub1">Siapa nama Anda?</string>
-    <string name="sub2_1">Hari dalam Seminggu</string>
+    <string name="sub2_1">Frekuensi</string>
     <string name="sub2_2">Durasi Pengobatan</string>
     <string name="allarmescaduto">Alarm Kedaluwarsa</string>
     <string name="attenzione">Perhatian!</string>
@@ -330,4 +331,6 @@ PillSOS adalah teman setia Anda untuk pengelolaan obat dan perlindungan bersama 
     <string name="onboarding_warning_dialog_fix">Selesaikan Pengaturan</string>
     <string name="onboarding_warning_dialog_skip">Tetap Lanjutkan</string>
     <string name="onboarding_overlay_desc">Tampilkan peringatan layar penuh saat terjatuh</string>
+    <string name="treatment_start_date">Tanggal mulai</string>
+    <string name="treatment_duration_1day">1 hari</string>
 </resources>

@@ -13,6 +13,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import swimminsparrow.ricordamelo.core.data.models.Farmaco;
+import swimminsparrow.ricordamelo.core.data.models.ReminderTime;
 
 import static org.junit.Assert.*;
 
@@ -35,11 +36,20 @@ public class FarmacoDaoTest {
 
     @Test
     public void testInsertAndGetById() {
-        List<String> hours = new ArrayList<>(Arrays.asList("08", "20"));
-        List<String> minutes = new ArrayList<>(Arrays.asList("30", "00"));
+        List<ReminderTime> times = new ArrayList<>(Arrays.asList(
+                new ReminderTime(8, 30),
+                new ReminderTime(20, 0)
+        ));
         List<Integer> days = new ArrayList<>(Arrays.asList(1, 1, 1, 1, 1, 0, 0));
 
-        Farmaco farmaco = new Farmaco("Ibuprofene", hours, minutes, "/img/path.jpg", days, 0, 1);
+        Farmaco farmaco = new Farmaco.Builder()
+                .nome("Ibuprofene")
+                .times(times)
+                .imagePath("/img/path.jpg")
+                .days(days)
+                .whenToFinish(0)
+                .forever(1)
+                .build();
         long newId = dao.insert(farmaco);
         assertTrue(newId > 0);
 
@@ -47,9 +57,9 @@ public class FarmacoDaoTest {
         assertNotNull(retrieved);
         assertEquals("Ibuprofene", retrieved.getNome());
         assertEquals("/img/path.jpg", retrieved.getImagePath());
-        assertEquals(2, retrieved.getHourSize());
-        assertEquals("08", retrieved.getHour(0));
-        assertEquals("30", retrieved.getMinute(0));
+        assertEquals(2, retrieved.getTimesCount());
+        assertEquals("08:30", retrieved.getTime(0).getFormatted());
+        assertEquals("20:00", retrieved.getTime(1).getFormatted());
         assertTrue(retrieved.isForever());
     }
 
@@ -57,12 +67,18 @@ public class FarmacoDaoTest {
     public void testGetAllAndCount() {
         assertEquals(0, dao.getAll().size());
 
-        List<String> hours = new ArrayList<>(Arrays.asList("10"));
-        List<String> minutes = new ArrayList<>(Arrays.asList("00"));
         List<Integer> days = new ArrayList<>(Arrays.asList(1, 1, 1, 1, 1, 1, 1));
 
-        Farmaco f1 = new Farmaco("Farmaco A", hours, minutes, "", days, 0, 1);
-        Farmaco f2 = new Farmaco("Farmaco B", hours, minutes, "", days, 0, 1);
+        Farmaco f1 = new Farmaco.Builder()
+                .nome("Farmaco A")
+                .addTime(10, 0)
+                .days(days)
+                .build();
+        Farmaco f2 = new Farmaco.Builder()
+                .nome("Farmaco B")
+                .addTime(10, 0)
+                .days(days)
+                .build();
 
         dao.insert(f1);
         dao.insert(f2);
@@ -76,11 +92,10 @@ public class FarmacoDaoTest {
 
     @Test
     public void testDelete() {
-        List<String> hours = new ArrayList<>(Arrays.asList("12"));
-        List<String> minutes = new ArrayList<>(Arrays.asList("00"));
-        List<Integer> days = new ArrayList<>(Arrays.asList(1, 1, 1, 1, 1, 1, 1));
-
-        Farmaco f = new Farmaco("Da Cancellare", hours, minutes, "", days, 0, 1);
+        Farmaco f = new Farmaco.Builder()
+                .nome("Da Cancellare")
+                .addTime(12, 0)
+                .build();
         long id = dao.insert(f);
 
         assertEquals(1, dao.getAll().size());

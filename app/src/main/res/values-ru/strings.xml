@@ -17,6 +17,7 @@
     <string name="modifica">Изменить</string>
     <string name="cancella">Удалить</string>
     <string name="countdown">Обратный отсчет</string>
+    <string name="giorni">Дни</string>
     <string name="ore">Часы</string>
     <string name="sec">Сек.</string>
     <string name="min">Мин.</string>
@@ -33,7 +34,7 @@
     <string name="rateme__dialog_first_title">Оцените работу приложения</string>
     <string name="rateme__email_subject">Отзыв о %1$s</string>
     <string name="primoAvvio_sub1">Ваше имя:</string>
-    <string name="sub2_1">Укажите дни</string>
+    <string name="sub2_1">Частота</string>
     <string name="sub2_2">Длительность лечения</string>
     <string name="allarmescaduto">Время сигнала истекло</string>
     <string name="attenzione">Внимание!</string>
@@ -332,4 +333,6 @@ PillSOS — ваш надежный помощник для приема лек�
     <string name="onboarding_warning_dialog_fix">Завершить настройку</string>
     <string name="onboarding_warning_dialog_skip">Продолжить</string>
     <string name="onboarding_overlay_desc">Полноэкранный сигнал при падении</string>
+    <string name="treatment_start_date">Дата начала</string>
+    <string name="treatment_duration_1day">1 день</string>
 </resources>

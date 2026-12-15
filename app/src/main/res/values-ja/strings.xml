@@ -17,6 +17,7 @@
     <string name="modifica">編集</string>
     <string name="cancella">削除</string>
     <string name="countdown">カウントダウン</string>
+    <string name="giorni">日</string>
     <string name="ore">時間</string>
     <string name="sec">秒</string>
     <string name="min">分</string>
@@ -33,7 +34,7 @@
     <string name="rateme__dialog_first_title">使用感を評価</string>
     <string name="rateme__email_subject">%1$s へのフィードバック</string>
     <string name="primoAvvio_sub1">お名前：</string>
-    <string name="sub2_1">曜日を指定</string>
+    <string name="sub2_1">頻度</string>
     <string name="sub2_2">服用期間</string>
     <string name="allarmescaduto">アラーム期限切れ</string>
     <string name="attenzione">警告！</string>
@@ -332,4 +333,6 @@ PillSOS は、服薬管理と大切な人との安心を支える毎日のパー
     <string name="onboarding_warning_dialog_fix">設定を完了する</string>
     <string name="onboarding_warning_dialog_skip">このまま続行</string>
     <string name="onboarding_overlay_desc">転倒検知時に全画面アラートを表示します</string>
+    <string name="treatment_start_date">開始日</string>
+    <string name="treatment_duration_1day">1日間</string>
 </resources>

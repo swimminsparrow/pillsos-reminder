@@ -97,6 +97,30 @@
             android:orientation="horizontal">
 
             <LinearLayout
+                android:id="@+id/layout_wheel_days"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <swimminsparrow.ricordamelo.ui.common.CountdownWheelView
+                    android:id="@+id/wheel_days"
+                    android:layout_width="66dp"
+                    android:layout_height="66dp" />
+
+                <TextView
+                    style="@style/TextAppearance.PillSOS.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/giorni" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layout_wheel_hours"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -105,8 +129,8 @@
 
                 <swimminsparrow.ricordamelo.ui.common.CountdownWheelView
                     android:id="@+id/wheel_hours"
-                    android:layout_width="74dp"
-                    android:layout_height="74dp" />
+                    android:layout_width="66dp"
+                    android:layout_height="66dp" />
 
                 <TextView
                     style="@style/TextAppearance.PillSOS.Caption"
@@ -117,6 +141,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/layout_wheel_minutes"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -125,8 +150,8 @@
 
                 <swimminsparrow.ricordamelo.ui.common.CountdownWheelView
                     android:id="@+id/wheel_minutes"
-                    android:layout_width="74dp"
-                    android:layout_height="74dp" />
+                    android:layout_width="66dp"
+                    android:layout_height="66dp" />
 
                 <TextView
                     style="@style/TextAppearance.PillSOS.Caption"
@@ -137,6 +162,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/layout_wheel_seconds"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -145,8 +171,8 @@
 
                 <swimminsparrow.ricordamelo.ui.common.CountdownWheelView
                     android:id="@+id/wheel_seconds"
-                    android:layout_width="74dp"
-                    android:layout_height="74dp" />
+                    android:layout_width="66dp"
+                    android:layout_height="66dp" />
 
                 <TextView
                     style="@style/TextAppearance.PillSOS.Caption"
