@@ -372,8 +372,7 @@ PillSOS is a personal reminder and peer aid, NOT a certified medical device or l
     <string name="onboarding_warning_dialog_skip">Continue Anyway</string>
 
     <!-- Calendar Patterns -->
-    <string name="days_mode_interval">Interval &amp; Cycles</string>
-    <string name="schedule_alternate_days">Alternate days</string>
+<string name="schedule_alternate_days">Alternate days</string>
     <string name="schedule_every_x_days">Every %d days</string>
     <string name="schedule_cycle_summary">%1$d days on, %2$d days off</string>
     <string name="schedule_mode_everyday">Every day</string>
@@ -384,23 +383,11 @@ PillSOS is a personal reminder and peer aid, NOT a certified medical device or l
     <string name="schedule_mode_interval_desc">Alternate days, every 3 days, etc.</string>
     <string name="schedule_mode_cycle">Cycles (Intake &amp; Pause)</string>
     <string name="schedule_mode_cycle_desc">e.g. 10 days on, 5 days off or 21/7</string>
-    <string name="interval_mode_every_x">Every X days</string>
-    <string name="interval_mode_cycle">Cycles (On / Off)</string>
     <string name="interval_repeat_every">Repeat every</string>
     <string name="interval_days_unit">days</string>
     <string name="cycle_intake_days">Active intake</string>
     <string name="cycle_pause_days">Pause period</string>
-    <string name="interval_start_date">Start date</string>
-    <string name="schedule_preview_title">Next doses:</string>
-    <string name="preset_alternate">Alternate (2 days)</string>
-    <string name="preset_3days">Every 3 days</string>
-    <string name="preset_10days">Every 10 days</string>
-    <string name="preset_14days">Every 14 days</string>
-    <string name="preset_cycle_10_5">10 ON / 5 OFF</string>
-    <string name="preset_cycle_21_7">21 ON / 7 OFF (Pill)</string>
-    <string name="preset_cycle_14_7">14 ON / 7 OFF</string>
-
-    <!-- Therapy Preview Calendar -->
+<!-- Therapy Preview Calendar -->
     <string name="therapy_preview_title">Therapy Preview</string>
     <string name="therapy_preview_dose_day">Dose</string>
     <string name="therapy_preview_rest_day">Rest</string>
