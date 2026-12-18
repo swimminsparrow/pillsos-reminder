@@ -88,11 +88,9 @@ public class ReminderReceiver extends BroadcastReceiver {
 
         // 1.5. TTS Readout
         if (swimminsparrow.ricordamelo.core.data.SettingsDB.getInstance(context).getTTSMode()) {
-            swimminsparrow.ricordamelo.core.data.models.Farmaco farmaco = swimminsparrow.ricordamelo.core.data.dao.FarmacoDao
-                    .getInstance(context).getById(idRicevuto);
-            if (farmaco != null && !farmaco.getNome().isEmpty()) {
-                String speakText = context.getString(swimminsparrow.ricordamelo.R.string.tts_reminder_text,
-                        farmaco.getNome());
+            String alarmName = resolveTtsAlarmName(context, idRicevuto);
+            if (alarmName != null && !alarmName.isEmpty()) {
+                String speakText = buildTtsSpeakText(context, alarmName);
                 swimminsparrow.ricordamelo.PillSOS.getTtsManager(context).speakRepeating(speakText, 15000L);
             }
         }
@@ -123,5 +121,29 @@ public class ReminderReceiver extends BroadcastReceiver {
                 pendingResult.finish();
             }
         });
+    }
+
+    /**
+     * Resolves the alarm name to speak via TTS, falling back to the test alarm
+     * title when triggered by the Test Alarm Notification flow.
+     */
+    static String resolveTtsAlarmName(Context context, int alarmId) {
+        if (alarmId == Constants.TEST_ALARM_NOTIFICATION_ID) {
+            return context.getString(swimminsparrow.ricordamelo.R.string.test_alarm_title);
+        }
+        swimminsparrow.ricordamelo.core.data.models.Farmaco farmaco = swimminsparrow.ricordamelo.core.data.dao.FarmacoDao
+                .getInstance(context).getById(alarmId);
+        return farmaco != null ? farmaco.getNome() : null;
+    }
+
+    /**
+     * Builds the text spoken by TTS for an alarm, optionally prepending the localized
+     * "It is time for" prefix according to user settings.
+     */
+    static String buildTtsSpeakText(Context context, String alarmName) {
+        if (swimminsparrow.ricordamelo.core.data.SettingsDB.getInstance(context).isTTSPrefixEnabled()) {
+            return context.getString(swimminsparrow.ricordamelo.R.string.tts_reminder_text, alarmName);
+        }
+        return alarmName;
     }
 }

@@ -130,6 +130,14 @@ public class SettingsDB {
         return databasePreferences.getBoolean("ttsMode", true);
     }
 
+    public void setTTSPrefixEnabled(boolean enabled) {
+        databasePreferences.edit().putBoolean("ttsPrefixEnabled", enabled).apply();
+    }
+
+    public boolean isTTSPrefixEnabled() {
+        return databasePreferences.getBoolean("ttsPrefixEnabled", true);
+    }
+
     public void setFallDetectionMode(boolean enabled) {
         SharedPreferences.Editor edit = databasePreferences.edit();
         edit.putBoolean("fallDetectionMode", enabled);

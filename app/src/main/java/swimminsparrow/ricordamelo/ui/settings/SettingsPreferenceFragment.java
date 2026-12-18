@@ -130,6 +130,7 @@ public class SettingsPreferenceFragment extends PreferenceFragmentCompat {
     private void setupSilentVibration() {
         ListPreference soundModePref = findPreference("d_alarm_sound_mode");
         SwitchPreference gen_tts = findPreference("d_tts");
+        SwitchPreference gen_tts_prefix = findPreference("d_tts_prefix");
         SwitchPreference gen_fall_detection = findPreference("d_fall_detection");
 
         if (soundModePref != null) {
@@ -161,6 +162,20 @@ public class SettingsPreferenceFragment extends PreferenceFragmentCompat {
                 if (requested) {
                     swimminsparrow.ricordamelo.PillSOS.getTtsManager(getContext());
                 }
+                if (gen_tts_prefix != null) {
+                    gen_tts_prefix.setEnabled(requested);
+                    gen_tts_prefix.setChecked(requested && SettingsDB.getInstance(getContext()).isTTSPrefixEnabled());
+                }
+                return true;
+            });
+        }
+
+        if (gen_tts_prefix != null) {
+            boolean ttsEnabled = gen_tts != null && gen_tts.isChecked();
+            gen_tts_prefix.setEnabled(ttsEnabled);
+            gen_tts_prefix.setChecked(ttsEnabled && SettingsDB.getInstance(getContext()).isTTSPrefixEnabled());
+            gen_tts_prefix.setOnPreferenceChangeListener((preference, newValue) -> {
+                SettingsDB.getInstance(getContext()).setTTSPrefixEnabled((Boolean) newValue);
                 return true;
             });
         }

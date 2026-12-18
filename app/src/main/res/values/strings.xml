@@ -136,6 +136,8 @@
     <string name="set_cat_about">About &amp; Support</string>
     <string name="tts_title">Speak Alarm Name</string>
     <string name="tts_summary">Speaks the alarm name out loud when it rings</string>
+    <string name="tts_prefix_title">Include \"It is time for\" Prefix</string>
+    <string name="tts_prefix_summary">Adds \"It is time for\" before the alarm name when speaking</string>
     <string name="tts_summary_not_installed">Text-to-Speech engine not installed</string>
     <string name="tts_dialog_missing_title">Text-to-Speech Not Available</string>
     <string name="tts_dialog_missing_desc">No Text-to-Speech engine was found on your device (common on AOSP emulators or de-Googled ROMs). To enable voice announcements, install a TTS engine such as eSpeak NG or RHVoice from F-Droid, or Google Speech Services.</string>

@@ -64,6 +64,14 @@
             android:summary="@string/tts_summary"
             android:icon="@drawable/ic_record_voice_over_24" />
 
+        <swimminsparrow.ricordamelo.ui.settings.SubSwitchPreference
+            android:defaultValue="true"
+            android:key="d_tts_prefix"
+            android:title="@string/tts_prefix_title"
+            android:summary="@string/tts_prefix_summary"
+            app:iconSpaceReserved="true"
+            android:dependency="d_tts" />
+
     </PreferenceCategory>
 
     <!-- Emergency & SOS -->
