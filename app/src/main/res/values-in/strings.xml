@@ -9,7 +9,6 @@
     <string name="sub2">Kapan alarm harus berbunyi?</string>
     <string name="Salva">Simpan</string>
     <string name="set_t_2">Ubah Nama Anda</string>
-    <string name="set_t_6">Versi Aplikasi</string>
     <string name="sub7">Alarm Berikutnya</string>
     <string name="today">Hari ini</string>
     <string name="tomorrow">Besok</string>
@@ -45,23 +44,13 @@
     <string name="forever">Selamanya</string>
     <string name="finoal">Sampai:</string>
     <string name="treatment_until_title">Sampai Tanggal</string>
-    <string name="treatment_forever_badge">Pengingat ini tidak memiliki tanggal berakhir.</string>
     <string name="treatment_duration_days">%1$d hari</string>
-    <string name="treatment_duration_today">Hari ini</string>
-    <string name="treatment_duration_tomorrow">Besok</string>
     <string name="set_t_8">Ubah Nada Dering</string>
     <string name="selectTone">Pilih nada dering</string>
     <string name="default_sound_title">Suara default</string>
     <string name="system_alarm_sound">Alarm sistem</string>
     <string name="dialog_cancel">Batal</string>
     <string name="allDays">Setiap hari</string>
-    <string name="none_days">Tidak ada</string>
-    <string name="toggle_all_days">Semua</string>
-    <string name="toggle_none_days">Batal semua</string>
-    <string name="set_t_9">Hening dengan Getar</string>
-    <string name="set_s_9">Matikan suara saat mode hening aktif</string>
-    <string name="set_t_10">Getar saat Hening</string>
-    <string name="set_s_10">Selalu bergetar</string>
     <string name="faq1">Mengapa alarm tidak berbunyi?</string>
     <string name="faq1_a">⏰ Waktu &amp; hari: pastikan alarm aktif, belum kedaluwarsa, dan diatur untuk hari yang tepat.
 
@@ -84,7 +73,6 @@
     <string name="alarmDuration">Durasi alarm</string>
     <string name="newText">Baru</string>
     <string name="gallery">Galeri</string>
-    <string name="shutdown_dialog_m">Apakah Anda benar-benar ingin keluar dari aplikasi?</string>
     <string name="error">Kesalahan</string>
     <string name="notification_subtitle">Ketuk untuk membuka</string>
     <string name="nessun_promemoria_disponibile">Tidak ada pengingat</string>
@@ -94,7 +82,6 @@
     <string name="empty_name_error">Nama tidak boleh kosong</string>
     <string name="buy_me_a_coffee_description">Jika aplikasi ini membantu Anda, Anda dapat memberikan donasi sukarela untuk mendukung pengembangannya.</string>
     <string name="tts_reminder_text">Waktunya meminum %1$s</string>
-    <string name="voice_input">Input suara</string>
     <string name="language_setting_title">Bahasa Aplikasi</string>
     <string name="im_ok">Saya Baik-baik Saja</string>
     <string name="im_ok_status_msg">Halo! Saya baik-baik saja, semuanya aman!</string>
@@ -105,8 +92,6 @@
     <string name="im_ok_banner_subtitle">Ketuk untuk mengabarkan bahwa Anda baik-baik saja!</string>
     <string name="no_connected_contacts_title">Belum Ada Kontak Terhubung</string>
     <string name="no_connected_contacts_msg">Hubungkan kontak SOS terlebih dahulu untuk berbagi status.</string>
-    <string name="connection_request">Permintaan Sambungan</string>
-    <string name="connection_request_msg">Apakah Anda ingin menerima peringatan SOS dari %s?</string>
     <string name="no_day_selected">Tidak ada hari yang dipilih</string>
     <string name="your_secret_code">Bagikan PIN Anda</string>
     <string name="share">Bagikan</string>
@@ -135,7 +120,6 @@
     <string name="sos_menu_simulate">Simulasikan Alarm</string>
     <string name="sos_self_connection_error_msg">Anda tidak dapat menghubungkan dengan PIN Anda sendiri.</string>
     <string name="sos_self_connection_error_title">Koneksi Tidak Valid</string>
-    <string name="fall_sensitivity_summary">Tentukan sensitivitas deteksi jatuh otomatis</string>
     <string name="buy_me_a_coffee">Maukah Anda mentraktir saya secangkir kopi?</string>
     <string name="start_app">Mulai PillSOS</string>
     <string name="whatsnew">Apa yang Baru</string>
@@ -165,7 +149,6 @@
     <string name="onboarding_notifications_subtitle">Tips dan pengaturan untuk keandalan maksimal PillSOS.</string>
     <string name="onboarding_battery_title">Keandalan Alarm &amp; Notifikasi</string>
     <string name="onboarding_battery_desc">Pastikan alarm tetap bunyi meski layar mati</string>
-    <string name="onboarding_sos_desc">Hubungkan orang terkasih untuk mengirim atau menerima SOS dan pesan.</string>
     <string name="rate_me_title">Suka dengan PillSOS?</string>
     <string name="rate_me_desc">Dukungan Anda membantu kami menjaga aplikasi tetap gratis, andal, dan selalu diperbarui.</string>
     <string name="rate_me_excellent_title">Luar biasa! ⭐ Maukah Anda memberikan ulasan?</string>
@@ -183,8 +166,6 @@
     <string name="battery_prompt_dialog_desc">Agar alarm berbunyi tepat waktu, nonaktifkan pembatasan baterai untuk PillSOS.</string>
     <string name="open_device_settings">Buka Pengaturan %1$s</string>
     <string name="configure">Konfigurasi</string>
-    <string name="onboarding_battery_unrestricted">Baterai Tidak Dibatasi</string>
-    <string name="onboarding_battery_disable_restrictions">Hapus Pembatasan</string>
     <string name="rateme_touch_stars">Ketuk bintang untuk memberi nilai</string>
     <string name="rateme_select_rating">Pilih penilaian</string>
     <string name="rateme_help_us_improve">Bantu kami membuat PillSOS lebih baik!</string>
@@ -214,7 +195,6 @@
     <string name="fall_detected_sms_format">🚨 Peringatan jatuh! %1$s mungkin membutuhkan bantuan.</string>
     <string name="otp_must_be_6_digits">PIN harus tepat 6 digit</string>
     <string name="otp_verifying">Memverifikasi PIN...</string>
-    <string name="sos_request_sent_title">Permintaan Terkirim</string>
     <string name="sos_waiting_approval">Menunggu persetujuan kontak...</string>
     <string name="sos_connected_receive_from">Terhubung: Anda menerima SOS dari %1$s</string>
     <string name="sos_request_rejected_title">Permintaan Ditolak</string>
@@ -240,8 +220,6 @@
     <string name="onboarding_change_photo_hint">Ketuk untuk mengubah foto</string>
     <string name="onboarding_btn_continue">Lanjutkan</string>
     <string name="onboarding_badge_recommended">DIANJURKAN</string>
-    <string name="onboarding_badge_optional">OPSIONAL</string>
-    <string name="whatsnew_subtitle">Fitur baru dan peningkatan dalam versi ini</string>
     <string name="whatsnew_feat1_title">20 Bahasa &amp; Dialek</string>
     <string name="whatsnew_feat2_title">Jaringan Perlindungan SOS</string>
     <string name="whatsnew_feat3_title">Antarmuka Baru</string>
@@ -250,8 +228,6 @@
     <string name="menu_settings">Pengaturan</string>
     <string name="menu_coffee">Kopi</string>
     <string name="menu_help">Bantuan</string>
-    <string name="snooze_decrease">Kurangi waktu tunda</string>
-    <string name="snooze_increase">Tambah waktu tunda</string>
     <!-- About & Privacy -->
     <string name="about_app_title">Tentang PillSOS</string>
     <string name="about_app_summary">Versi %1$s • Kredit &amp; hukum</string>
@@ -269,14 +245,11 @@ PillSOS adalah teman setia Anda untuk pengelolaan obat dan perlindungan bersama 
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">Pengingat Obat</string>
     <string name="onboarding_perm_notif_desc">Bunyikan alarm tepat waktu untuk minum obat</string>
-    <string name="onboarding_perm_notif_enable">Aktifkan Notifikasi</string>
-    <string name="onboarding_perm_notif_enabled">Notifikasi Aktif</string>
     <string name="notifications_disabled_banner_title">Notifikasi Dinonaktifkan</string>
     <string name="notifications_disabled_banner_desc">Aktifkan agar Anda tidak melewatkan pengingat obat.</string>
     <string name="notifications_disabled_banner_action">Aktifkan Sekarang</string>
     <string name="fall_alert_title">🚨 Kemungkinan Jatuh Terdeteksi!</string>
     <string name="fall_alert_subtitle">SOS otomatis akan dikirim jika Anda tidak merespons</string>
-    <string name="fall_alert_notification_countdown">Mengirim SOS darurat dalam %1$d detik…</string>
     <string name="fall_alert_cancel_btn">SAYA BAIK-BAIK SAJA</string>
     <string name="fall_alert_send_now_btn">Tolong!</string>
     <string name="fall_alert_cancelled_msg">Peringatan jatuh dibatalkan. Tidak ada SOS yang dikirim.</string>
@@ -297,7 +270,6 @@ PillSOS adalah teman setia Anda untuk pengelolaan obat dan perlindungan bersama 
     <string name="sos_disconnect_btn">Hapus</string>
     <string name="sos_waiting_approval_hint">Kontak harus menyetujui permintaan di perangkat mereka. Anda akan menerima notifikasi saat mereka merespons.</string>
     <string name="sos_pin_validity_hint">Berlaku selama 5 menit</string>
-    <string name="sos_peer_not_paired_toast">%1$s tidak lagi terhubung di perangkat lain.</string>
     <string name="sos_contact_disconnected_offline_toast">Kontak terputus. Pemutusan akan disinkronkan setelah jaringan pulih.</string>
     <string name="sos_request_expired">Permintaan koneksi telah kedaluwarsa</string>
     <string name="sos_missed_alarm_format">🚨 PERINGATAN! %1$s belum mengonfirmasi meminum: %2$s 💊. Peringatan SOS otomatis dikirim oleh PillSOS</string>
@@ -307,8 +279,6 @@ PillSOS adalah teman setia Anda untuk pengelolaan obat dan perlindungan bersama 
     <string name="time_picker_subtitle">Gulir untuk memilih jam dan menit</string>
     <string name="time_picker_confirm">Konfirmasi</string>
     <string name="alarm_duration_dialog_desc">Waktu dering alarm maksimum sebelum mengirim peringatan SOS:</string>
-    <string name="days_everyday_badge">Pengingat ini akan berdering setiap hari.</string>
-    <string name="days_mode_custom">Hari tertentu</string>
     <string name="medication_photo_title">Foto obat</string>
     <string name="minutes_unit">menit</string>
     <string name="splash_tagline">Asisten pengingat obat Anda</string>

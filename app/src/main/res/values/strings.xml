@@ -10,7 +10,6 @@
     <string name="sub1">Medicine Name</string>
     <string name="Salva">Save</string>
     <string name="set_t_2">Edit Your Name</string>
-    <string name="set_t_6">App Version</string>
     <string name="sub7">Next Alarm</string>
     <string name="today">Today</string>
     <string name="tomorrow">Tomorrow</string>
@@ -46,10 +45,7 @@
     <string name="forever">Forever</string>
     <string name="finoal">Until:</string>
     <string name="treatment_until_title">Until Date</string>
-    <string name="treatment_forever_badge">This reminder has no end date.</string>
     <string name="treatment_duration_days">%1$d days</string>
-    <string name="treatment_duration_today">Today</string>
-    <string name="treatment_duration_tomorrow">Tomorrow</string>
     <string name="dialog_t_3">already exists!</string>
     <string name="set_t_8">Change Alarm Sound</string>
     <string name="whatsnew" translatable="false">What\'s New?</string>
@@ -58,18 +54,9 @@
     <string name="system_alarm_sound">System Alarm</string>
     <string name="dialog_cancel">Cancel</string>
     <string name="allDays">Every day</string>
-    <string name="none_days">None</string>
-    <string name="days_mode_custom">Specific days</string>
-    <string name="days_everyday_badge">This reminder will ring every day.</string>
     <string name="time_picker_title">Set Time</string>
     <string name="time_picker_subtitle">Scroll to select hours and minutes</string>
     <string name="time_picker_confirm">Confirm</string>
-    <string name="toggle_all_days">All</string>
-    <string name="toggle_none_days">None</string>
-    <string name="set_t_9">Do Not Disturb Mode</string>
-    <string name="set_s_9">The volume will not be automatically increased</string>
-    <string name="set_t_10">Vibration</string>
-    <string name="set_s_10">Enable or Disable Vibration</string>
     <string name="faq1">Why is the alarm not ringing?</string>
     <string name="faq2">How Can I Change the Volume?</string>
     <string name="faq2_a">In the settings you will find \"Notification Volume\".</string>
@@ -92,7 +79,6 @@
     <string name="alarmDuration">Alarm Duration</string>
     <string name="newText">New</string>
     <string name="gallery">Gallery</string>
-    <string name="shutdown_dialog_m">PillSOS needs these permissions to work properly. Please restart the app to grant them.</string>
     <string name="error">Error</string>
     <string name="notification_subtitle">i\'m taking care of you</string>
     <string name="protection_service_both">SOS network &amp; fall detection active</string>
@@ -110,7 +96,6 @@
     <string name="buy_me_a_coffee">Would you like to buy me a coffee?</string>
     <string name="buy_me_a_coffee_description">If this application has been helpful, you can freely donate</string>
     <string name="tts_reminder_text">It is time for %1$s</string>
-    <string name="voice_input">Voice Input</string>
     <string name="language_setting_title">App Language</string>
     <string name="im_ok">I\'m Fine</string>
     <string name="im_ok_status_msg">💚 Hello! I feel good! Everything is fine. 😊</string>
@@ -121,8 +106,6 @@
     <string name="im_ok_banner_subtitle">Tap to let them know you\'re okay</string>
     <string name="no_connected_contacts_title">No Connected Contacts</string>
     <string name="no_connected_contacts_msg">You do not have any connected contacts to send SOS notifications to. Share your 6-digit PIN to connect a recipient.</string>
-    <string name="connection_request">Connection Request</string>
-    <string name="connection_request_msg">Do you want to receive SOS from user %s?</string>
     <string name="no_day_selected">No day selected</string>
     <string name="your_secret_code">Share your PIN</string>
     <string name="share">Share</string>
@@ -145,7 +128,6 @@
     <string name="fall_detection_title">Fall Detection (Experimental)</string>
     <string name="fall_detection_summary">Use accelerometer to detect falls and send an emergency alert</string>
     <string name="fall_sensitivity_title">Fall Sensitivity</string>
-    <string name="fall_sensitivity_summary">Impact Threshold: %s G</string>
     <string name="fall_sensitivity_low">Low</string>
     <string name="fall_sensitivity_medium">Medium (Recommended)</string>
     <string name="fall_sensitivity_high">High</string>
@@ -190,7 +172,6 @@
     <string name="onboarding_notifications_subtitle">Essential settings to ensure PillSOS runs smoothly.</string>
     <string name="onboarding_battery_title">Battery Optimizations</string>
     <string name="onboarding_battery_desc">Keep alarms reliable in background</string>
-    <string name="onboarding_sos_desc">Connect your loved ones to send or receive SOS and messages.</string>
     <string name="rate_me_title">Do you like PillSOS?</string>
     <string name="rate_me_desc">Your support helps us keep the app free, reliable, and always updated.</string>
     <string name="rate_me_excellent_title">Awesome! ⭐ Would you leave a review?</string>
@@ -208,8 +189,6 @@
     <string name="battery_prompt_dialog_desc">To ensure alarms and SOS notifications always ring on time, disable battery restrictions for PillSOS by selecting \'Unrestricted\'.</string>
     <string name="open_device_settings">Open %1$s Settings</string>
     <string name="configure">Configure</string>
-    <string name="onboarding_battery_unrestricted">Battery Unrestricted</string>
-    <string name="onboarding_battery_disable_restrictions">Disable Battery Restrictions</string>
     <string name="rateme_touch_stars">Tap the stars to rate</string>
     <string name="rateme_select_rating">Select a rating</string>
     <string name="rateme_help_us_improve">Help us improve</string>
@@ -245,13 +224,11 @@
     <string name="fall_detected_sms_format">🚨 FALL DETECTED: %1$s may have fallen! ⚠️ Automatic SOS alert sent by PillSOS</string>
     <string name="fall_alert_title">🚨 Possible Fall Detected!</string>
     <string name="fall_alert_subtitle">An automatic SOS will be sent if you don\'t respond</string>
-    <string name="fall_alert_notification_countdown">Sending emergency SOS in %1$d seconds…</string>
     <string name="fall_alert_cancel_btn">I\'M OK</string>
     <string name="fall_alert_send_now_btn">Help!</string>
     <string name="fall_alert_cancelled_msg">Fall alert cancelled. You\'re safe!</string>
     <string name="otp_must_be_6_digits">Enter a complete 6-digit code</string>
     <string name="otp_verifying">Verifying OTP...</string>
-    <string name="sos_request_sent_title">🤝 Request Sent</string>
     <string name="sos_waiting_approval">Waiting for approval from %1$s...</string>
     <string name="sos_connected_receive_from">🛡️ Mutual SOS protection active with %1$s</string>
     <string name="sos_request_rejected_title">Request Rejected</string>
@@ -281,8 +258,6 @@
     <string name="onboarding_change_photo_hint">Tap to change photo</string>
     <string name="onboarding_btn_continue">Continue</string>
     <string name="onboarding_badge_recommended">RECOMMENDED</string>
-    <string name="onboarding_badge_optional">OPTIONAL</string>
-    <string name="whatsnew_subtitle">"What's changed in this version"</string>
     <string name="whatsnew_feat1_title">20 Languages &amp; Dialects</string>
     <string name="whatsnew_feat2_title">Connect people you care with the SOS Protection Network</string>
     <string name="whatsnew_feat3_title">New Interface</string>
@@ -291,8 +266,6 @@
     <string name="menu_settings">Settings</string>
     <string name="menu_coffee">Coffee</string>
     <string name="menu_help">Help</string>
-    <string name="snooze_decrease">Decrease snooze time</string>
-    <string name="snooze_increase">Increase snooze time</string>
 
     <!-- About & Privacy -->
     <string name="about_app_title">About PillSOS</string>
@@ -314,8 +287,6 @@ PillSOS is a personal reminder and peer aid, NOT a certified medical device or l
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">Notifications</string>
     <string name="onboarding_perm_notif_desc">Never miss your medication reminders</string>
-    <string name="onboarding_perm_notif_enable">Enable Notifications</string>
-    <string name="onboarding_perm_notif_enabled">Notifications Enabled</string>
     <string name="notifications_disabled_banner_title">Notifications Disabled</string>
     <string name="notifications_disabled_banner_desc">Enable notifications so you don\'t miss your medication reminders.</string>
     <string name="notifications_disabled_banner_action">Enable Now</string>
@@ -324,7 +295,6 @@ PillSOS is a personal reminder and peer aid, NOT a certified medical device or l
     <string name="sos_waiting_for_approval_notif">Waiting for approval from %1$s...</string>
     <string name="sos_connecting_notif_title">SOS Connection</string>
     <string name="sos_waiting_approval_hint">The contact must approve the request on their device. You\'ll receive a notification when they respond.</string>
-    <string name="sos_peer_not_paired_toast">%1$s is no longer connected on the other device.</string>
     <string name="sos_channel_name">SOS Messages &amp; Updates</string>
     <string name="notification_channel_reminders">Medication Reminders</string>
     <string name="notification_channel_sos_emergency">Received SOS Emergencies</string>
@@ -342,8 +312,6 @@ PillSOS is a personal reminder and peer aid, NOT a certified medical device or l
     <!-- Overlay Permission Onboarding & Warning Banner -->
     <string name="onboarding_overlay_title">Display Over Other Apps</string>
     <string name="onboarding_overlay_desc">Show fullscreen emergency alert if you fall</string>
-    <string name="onboarding_overlay_enable">Enable Permission</string>
-    <string name="onboarding_overlay_enabled">Permission Granted</string>
     <string name="overlay_disabled_banner_title">Display Over Other Apps</string>
     <string name="overlay_disabled_banner_desc">Required for the Fall Detection feature</string>
     <string name="overlay_disabled_banner_action">Enable Now</string>
@@ -378,13 +346,9 @@ PillSOS is a personal reminder and peer aid, NOT a certified medical device or l
     <string name="schedule_every_x_days">Every %d days</string>
     <string name="schedule_cycle_summary">%1$d days on, %2$d days off</string>
     <string name="schedule_mode_everyday">Every day</string>
-    <string name="schedule_mode_everyday_desc">Take medication daily</string>
     <string name="schedule_mode_weekdays">Days of the week</string>
-    <string name="schedule_mode_weekdays_desc">Choose specific days (e.g. Mon, Wed, Fri)</string>
     <string name="schedule_mode_interval">Every X days</string>
-    <string name="schedule_mode_interval_desc">Alternate days, every 3 days, etc.</string>
     <string name="schedule_mode_cycle">Cycles (Intake &amp; Pause)</string>
-    <string name="schedule_mode_cycle_desc">e.g. 10 days on, 5 days off or 21/7</string>
     <string name="interval_repeat_every">Repeat every</string>
     <string name="interval_days_unit">days</string>
     <string name="cycle_intake_days">Active intake</string>

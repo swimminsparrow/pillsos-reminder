@@ -9,7 +9,6 @@
     <string name="sub1">Comme se chiama \'a medecina toja?</string>
     <string name="Salva">Sarva</string>
     <string name="set_t_2">Cangia \'o nomme tujo</string>
-    <string name="set_t_6">Versione d\'\'a App</string>
     <string name="sub7">Pròssimo allarme</string>
     <string name="today">Oje</string>
     <string name="tomorrow">Dimane</string>
@@ -44,22 +43,12 @@
     <string name="forever">Pe\' sempe</string>
     <string name="finoal">Fino a:</string>
     <string name="treatment_until_title">A Scadenza</string>
-    <string name="treatment_forever_badge">\'O promemoria nun tene \'na data \'e fine.</string>
     <string name="treatment_duration_days">%1$d juorne</string>
-    <string name="treatment_duration_today">Ogge</string>
-    <string name="treatment_duration_tomorrow">Dimane</string>
     <string name="dialog_t_3">già nce sta!</string>
     <string name="set_t_8">Cangia \'o suono d\'\'allarme</string>
     <string name="selectTone">Scegli \'o suono</string>
     <string name="dialog_cancel">Lassa stà</string>
     <string name="allDays">Tutte \'e giorne</string>
-    <string name="none_days">Nisciuno</string>
-    <string name="toggle_all_days">Tutte</string>
-    <string name="toggle_none_days">Nisciuno</string>
-    <string name="set_t_9">Modo Nun Rompere</string>
-    <string name="set_s_9">\'O volume nun se ne va ncopp\'a sulo</string>
-    <string name="set_t_10">Vibrazzióne</string>
-    <string name="set_s_10">Attiva o disattiva \'a vibrazzióne</string>
     <string name="faq1">"Pecché 'a sveglia nun sona?"</string>
     <string name="faq2">Comme puo\' cangià \'o volume?</string>
     <string name="faq2_a">Dint\'\'e \"Mpustaziune\" truove \"Volume Notifiche\".</string>
@@ -82,7 +71,6 @@
     <string name="alarmDuration">Durata d\'\'o suono</string>
     <string name="newText">Nuovo</string>
     <string name="gallery">Gallarìa</string>
-    <string name="shutdown_dialog_m">PillSOS tene abbisogno \'e chiste permessi. Riavvia l\'app pe\' gle dda.</string>
     <string name="error">Errore</string>
     <string name="notification_subtitle">me piglio cura \'e te </string>
     <string name="nessun_promemoria_disponibile">Nisciuno promemoria presente</string>
@@ -94,7 +82,6 @@
     <string name="buy_me_a_coffee">Te va \'e m\'uffrì nu cafè?</string>
     <string name="buy_me_a_coffee_description">Si chista app t\'aiuta, puo\' fa na donazione libera pe\' sustentà \'o pruggetto</string>
     <string name="tts_reminder_text">È ora \'e piglià %1$s</string>
-    <string name="voice_input">Inserimento a voce</string>
     <string name="language_setting_title">Lengua d\'\'a App</string>
     <string name="im_ok">Sto\' Buono</string>
     <string name="im_ok_status_msg">Cumpagne mij! Sto bbuono, tutto apposto!</string>
@@ -105,8 +92,6 @@
     <string name="im_ok_banner_subtitle">Tocca pe dicere ca staje bbuono!</string>
     <string name="no_connected_contacts_title">Nisciun Cuntatto Cunnesso</string>
     <string name="no_connected_contacts_msg">Nun tiene cuntatte cunnesse a cui mannà \'e nutifiche SOS. Spattece \'o PIN a 6 ciffre pe cunnettere nu destinatariu.</string>
-    <string name="connection_request">Richiesta \'e connessione</string>
-    <string name="connection_request_msg">Vuo\' ricevere gli SOS d\'\'o contatto %s?</string>
     <string name="no_day_selected">Nisciun giorno mise</string>
     <string name="your_secret_code">Sparte \'o PIN tujo</string>
     <string name="share">Sparti</string>
@@ -137,7 +122,6 @@
 
 Cundividi stu còdice cu n\'amico fidato pe lle fa vedé \'e allarmi tuoje.</string>
     <string name="sos_self_connection_error_title">Còdice Persunale</string>
-    <string name="fall_sensitivity_summary">Sògghia d\'impatto: %s G</string>
     <string name="start_app">Fa partì PillSOS</string>
     <string name="system_alarm_sound">Allarme d\'\'o sistema</string>
     <string name="default_sound_title">%1$s (Predefinito)</string>
@@ -169,7 +153,6 @@ Cundividi stu còdice cu n\'amico fidato pe lle fa vedé \'e allarmi tuoje.</str
     <string name="onboarding_notifications_subtitle">Cunsiglie e \'mpustazziune pe ausà PillSOS cu \'o màssimo d\'\'a precisione.</string>
     <string name="onboarding_battery_title">Affidabbilità \'e Svegghie e Nutìfiche</string>
     <string name="onboarding_battery_desc">Fa sunà \'e svegghie pure a schermo stutato</string>
-    <string name="onboarding_sos_desc">Cullega \'e pariente pe mannà o riceve SOS e messagge.</string>
     <string name="rate_me_title">Te piace PillSOS?</string>
     <string name="rate_me_desc">\'O supporto tujo ce aiuta a tené ll\'app gratis, precisa e sempe aggiurnata.</string>
     <string name="rate_me_excellent_title">Magnìfico! ⭐ Ce lasse na recensione?</string>
@@ -187,8 +170,6 @@ Cundividi stu còdice cu n\'amico fidato pe lle fa vedé \'e allarmi tuoje.</str
     <string name="battery_prompt_dialog_desc">Pe fa sunà sempe puntuali sveglie e avvisi SOS, leva \'e limitazzioni d\'a batteria mettendo \'Senza restrizziune\'.</string>
     <string name="open_device_settings">Arapi \'e \'mpostaziune %1$s</string>
     <string name="configure">Cunfigura</string>
-    <string name="onboarding_battery_unrestricted">Batteria Senza Restrizziune</string>
-    <string name="onboarding_battery_disable_restrictions">Leva Restrizziune Batteria</string>
     <string name="rateme_touch_stars">Tocca \'e stelle pe valutà</string>
     <string name="rateme_select_rating">Sceglie \'na valutazione</string>
     <string name="rateme_help_us_improve">Ajutace a migliorà</string>
@@ -218,7 +199,6 @@ Cundividi stu còdice cu n\'amico fidato pe lle fa vedé \'e allarmi tuoje.</str
     <string name="fall_detected_sms_format">ALLARME: putesse essere caduto!</string>
     <string name="otp_must_be_6_digits">Mitte \'nu codice \'e 6 nummere sano</string>
     <string name="otp_verifying">Verifica OTP \'ncorsa...</string>
-    <string name="sos_request_sent_title">Richiesta Mannata</string>
     <string name="sos_waiting_approval">Aspettanno l\'appruvazione \'a %1$s...</string>
     <string name="sos_connected_receive_from">Mo riceve ll\'allarmi SOS \'a %1$s</string>
     <string name="sos_request_rejected_title">Richiesta Rifiutata</string>
@@ -244,8 +224,6 @@ Cundividi stu còdice cu n\'amico fidato pe lle fa vedé \'e allarmi tuoje.</str
     <string name="onboarding_change_photo_hint">Tocca pe cagnà \'a foto</string>
     <string name="onboarding_btn_continue">Va annante</string>
     <string name="onboarding_badge_recommended">CUNSIGLIATO</string>
-    <string name="onboarding_badge_optional">A PIACERE</string>
-    <string name="whatsnew_subtitle">"Nuvedà e miglioramenti 'e chesta versione"</string>
     <string name="whatsnew_feat1_title">20 Lengue e Dialette</string>
     <string name="whatsnew_feat2_title">Rete e Protezzione SOS</string>
     <string name="whatsnew_feat3_title">Nova Interfaccia</string>
@@ -254,8 +232,6 @@ Cundividi stu còdice cu n\'amico fidato pe lle fa vedé \'e allarmi tuoje.</str
     <string name="menu_settings">Mpostaziune</string>
     <string name="menu_coffee">Cafè</string>
     <string name="menu_help">Ajuto</string>
-    <string name="snooze_decrease">"Abbassa 'o tiempo 'e snooze"</string>
-    <string name="snooze_increase">"Auza 'o tiempo 'e snooze"</string>
     <!-- About & Privacy -->
     <string name="about_app_title">Nfurmazziune \'ncopp\'a PillSOS</string>
     <string name="about_app_summary">Versione %1$s • Ringrazziamiente e note</string>
@@ -273,14 +249,11 @@ PillSOS è l'amico fidato pe' te ricurdà 'e mmedecine e pe' proteggere 'a famig
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">Nutifiche Sveglie</string>
     <string name="onboarding_perm_notif_desc">Sona all\'orario giusto pe te ricurdà \'e mmedecine</string>
-    <string name="onboarding_perm_notif_enable">Attiva \'e Nutifiche</string>
-    <string name="onboarding_perm_notif_enabled">Nutifiche Attivate</string>
     <string name="notifications_disabled_banner_title">Nutifiche stutate</string>
     <string name="notifications_disabled_banner_desc">Attivale pe nun te perdere \'e mmedecine.</string>
     <string name="notifications_disabled_banner_action">Attiva mò</string>
     <string name="fall_alert_title">🚨 Possibile Caruta Truvata!</string>
     <string name="fall_alert_subtitle">Vene mannato n\'SOS automatico si nun rispunne</string>
-    <string name="fall_alert_notification_countdown">Manno \'o SOS d\'emergenza \'nfra %1$d secunne…</string>
     <string name="fall_alert_cancel_btn">STO BUONO</string>
     <string name="fall_alert_send_now_btn">Aiuto!</string>
     <string name="fall_alert_cancelled_msg">Allarme caruta annullato. Nisciun SOS mannato.</string>
@@ -301,7 +274,6 @@ PillSOS è l'amico fidato pe' te ricurdà 'e mmedecine e pe' proteggere 'a famig
     <string name="sos_disconnect_btn">Leva</string>
     <string name="sos_waiting_approval_hint">\'O cuntatto ha dda accettà \'a richiesta \'ncopp\' \'o telefono suojo. Te vene na notifica appena risponne.</string>
     <string name="sos_pin_validity_hint">Vale pe\' 5 minute</string>
-    <string name="sos_peer_not_paired_toast">%1$s nun risulta cchiù culligato \'ncopp\' a chill\'atu telefono.</string>
     <string name="sos_contact_disconnected_offline_toast">Cuntatto staccato. Se sincronizza appena torna \'a linea.</string>
     <string name="sos_request_expired">\'A richiesta \'e connessione è scaduta</string>
     <string name="sos_missed_alarm_format">🚨 ATTENZIONE! %1$s nun ha cunfermato d\'avé pigliato: %2$s 💊. Messaggio SOS automatico mannato \'a PillSOS</string>
@@ -309,8 +281,6 @@ PillSOS è l'amico fidato pe' te ricurdà 'e mmedecine e pe' proteggere 'a famig
     <string name="time_picker_subtitle">Fa\' scorrere pe\' scegliere ore e minute</string>
     <string name="time_picker_confirm">Cunferma</string>
     <string name="alarm_duration_dialog_desc">Quanto tiempo adda sunà l\'allarme primma \'e mannà \'o SOS:</string>
-    <string name="days_everyday_badge">\'O promemoria sona tutte \'e juorne.</string>
-    <string name="days_mode_custom">Juorne scigliute</string>
     <string name="medication_photo_title">Fotografia d\' \'a melecina</string>
     <string name="minutes_unit">minute</string>
     <string name="splash_tagline">\'O cumpagno tujo pe\' \'e melecene</string>

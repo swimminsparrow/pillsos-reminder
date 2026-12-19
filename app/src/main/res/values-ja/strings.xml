@@ -9,7 +9,6 @@
     <string name="sub1">お薬の名前は何ですか？</string>
     <string name="Salva">保存</string>
     <string name="set_t_2">名前を編集</string>
-    <string name="set_t_6">アプリバージョン</string>
     <string name="sub7">次のアラーム</string>
     <string name="today">今日</string>
     <string name="tomorrow">明日</string>
@@ -42,22 +41,12 @@
     <string name="forever">無期限</string>
     <string name="finoal">終了日：</string>
     <string name="treatment_until_title">終了日を指定</string>
-    <string name="treatment_forever_badge">このリマインダーには終了日がありません。</string>
     <string name="treatment_duration_days">%1$d 日間</string>
-    <string name="treatment_duration_today">今日</string>
-    <string name="treatment_duration_tomorrow">明日</string>
     <string name="dialog_t_3">すでに存在します！</string>
     <string name="set_t_8">アラーム音を変更</string>
     <string name="selectTone">着信音を選択</string>
     <string name="dialog_cancel">キャンセル</string>
     <string name="allDays">毎日</string>
-    <string name="none_days">なし</string>
-    <string name="toggle_all_days">すべて</string>
-    <string name="toggle_none_days">解除</string>
-    <string name="set_t_9">サイレントモード</string>
-    <string name="set_s_9">音量は自動的に大きくされません</string>
-    <string name="set_t_10">バイブレーション</string>
-    <string name="set_s_10">バイブレーションを有効/無効化</string>
     <string name="faq1">アラームが鳴らないのはなぜですか？</string>
     <string name="faq2">音量を変更するには？</string>
     <string name="faq2_a">設定に「通知の音量」があります。</string>
@@ -80,7 +69,6 @@
     <string name="alarmDuration">アラーム鳴動時間</string>
     <string name="newText">新規</string>
     <string name="gallery">ギャラリー</string>
-    <string name="shutdown_dialog_m">PillSOSの正常な動作にはこれらの権限が必要です。アプリを再起動して許可してください。</string>
     <string name="error">エラー</string>
     <string name="notification_subtitle">あなたの健康を静かに見守っています</string>
     <string name="nessun_promemoria_disponibile">リマインダーはありません</string>
@@ -91,15 +79,12 @@
     <string name="buy_me_a_coffee">開発者にコーヒーをごちそうしませんか？</string>
     <string name="buy_me_a_coffee_description">このアプリがお役に立ちましたら、ぜひご支援をお願いいたします</string>
     <string name="tts_reminder_text">%1$s の服用時間です</string>
-    <string name="voice_input">音声入力</string>
     <string name="language_setting_title">アプリの言語</string>
     <string name="im_ok">無事です</string>
     <string name="im_ok_status_msg">元気です！何も問題ありません。</string>
     <string name="im_ok_sent">「無事です」メッセージを送信しました！</string>
     <string name="im_ok_banner_title">大切な人を安心させませんか？</string>
     <string name="im_ok_banner_subtitle">タップして「無事だよ」と伝えましょう！</string>
-    <string name="connection_request">接続リクエスト</string>
-    <string name="connection_request_msg">ユーザー %s からSOSを受信しますか？</string>
     <string name="no_day_selected">曜日が選択されていません</string>
     <string name="your_secret_code">PINコードを共有</string>
     <string name="share">共有</string>
@@ -130,7 +115,6 @@
 
 このコードを信頼できる連絡先に共有して、アラートを監視できるようにしてください。</string>
     <string name="sos_self_connection_error_title">個人のPINコード</string>
-    <string name="fall_sensitivity_summary">衝撃のしきい値: %s G</string>
     <string name="start_app">PillSOS を開始</string>
     <string name="system_alarm_sound">システムアラーム</string>
     <string name="default_sound_title">%1$s (デフォルト)</string>
@@ -161,7 +145,6 @@
     <string name="onboarding_notifications_subtitle">PillSOS を最大限の信頼性で使い始めるためのヒントと設定。</string>
     <string name="onboarding_battery_title">アラームと通知の信頼性</string>
     <string name="onboarding_battery_desc">画面オフ時でも確実にアラームを鳴らします</string>
-    <string name="onboarding_sos_desc">大切な人と接続して、SOSやメッセージを送受信できます。</string>
     <string name="rate_me_title">PillSOS を気に入っていただけましたか？</string>
     <string name="rate_me_desc">皆様の応援が、アプリを無料かつ安定して最新の状態に保つ力になります。</string>
     <string name="rate_me_excellent_title">素晴らしい！⭐ レビューを投稿していただけますか？</string>
@@ -179,8 +162,6 @@
     <string name="battery_prompt_dialog_desc">アラームとSOS通知を常に時間通りに鳴らすため、「制限なし」を選択してバッテリー制限を無効にしてください。</string>
     <string name="open_device_settings">%1$s の設定を開く</string>
     <string name="configure">設定</string>
-    <string name="onboarding_battery_unrestricted">バッテリー制限なし</string>
-    <string name="onboarding_battery_disable_restrictions">バッテリー制限を無効化</string>
     <string name="rateme_touch_stars">星をタップして評価してください</string>
     <string name="rateme_select_rating">評価を選択してください</string>
     <string name="rateme_help_us_improve">改善にご協力ください</string>
@@ -210,7 +191,6 @@
     <string name="fall_detected_sms_format">緊急： %1$s が転倒した可能性があります！</string>
     <string name="otp_must_be_6_digits">完全な6桁のコードを入力してください</string>
     <string name="otp_verifying">OTPを確認中...</string>
-    <string name="sos_request_sent_title">リクエストを送信しました</string>
     <string name="sos_waiting_approval">%1$s からの承認を待機中...</string>
     <string name="sos_connected_receive_from">今後は %1$s からのSOS通知を受信します</string>
     <string name="sos_request_rejected_title">リクエストが拒否されました</string>
@@ -242,8 +222,6 @@
     <string name="onboarding_change_photo_hint">写真を変更するにはタップ</string>
     <string name="onboarding_btn_continue">次へ</string>
     <string name="onboarding_badge_recommended">推奨</string>
-    <string name="onboarding_badge_optional">任意</string>
-    <string name="whatsnew_subtitle">このバージョンの新機能と改善点</string>
     <string name="whatsnew_feat1_title">20言語と方言</string>
     <string name="whatsnew_feat2_title">SOS保護ネットワーク</string>
     <string name="whatsnew_feat3_title">新しいインターフェース</string>
@@ -252,8 +230,6 @@
     <string name="menu_settings">設定</string>
     <string name="menu_coffee">コーヒー</string>
     <string name="menu_help">ヘルプ</string>
-    <string name="snooze_decrease">スヌーズ時間を短縮</string>
-    <string name="snooze_increase">スヌーズ時間を延長</string>
     <!-- About & Privacy -->
     <string name="about_app_title">PillSOS について</string>
     <string name="about_app_summary">バージョン %1$s • クレジットと規約</string>
@@ -271,14 +247,11 @@ PillSOS は、服薬管理と大切な人との安心を支える毎日のパー
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">服薬リマインダー通知</string>
     <string name="onboarding_perm_notif_desc">正確な服薬時間にアラームでお知らせします</string>
-    <string name="onboarding_perm_notif_enable">通知を有効にする</string>
-    <string name="onboarding_perm_notif_enabled">通知が有効です</string>
     <string name="notifications_disabled_banner_title">通知が無効です</string>
     <string name="notifications_disabled_banner_desc">お薬の飲み忘れを防ぐために通知を有効にしてください。</string>
     <string name="notifications_disabled_banner_action">今すぐ有効化</string>
     <string name="fall_alert_title">🚨 転倒の可能性を検出しました！</string>
     <string name="fall_alert_subtitle">応答がない場合、自動的にSOSが送信されます</string>
-    <string name="fall_alert_notification_countdown">%1$d 秒後に緊急SOSを送信します…</string>
     <string name="fall_alert_cancel_btn">大丈夫です</string>
     <string name="fall_alert_send_now_btn">助けて！</string>
     <string name="fall_alert_cancelled_msg">転倒アラートをキャンセルしました。SOSは送信されていません。</string>
@@ -299,7 +272,6 @@ PillSOS は、服薬管理と大切な人との安心を支える毎日のパー
     <string name="sos_disconnect_btn">削除</string>
     <string name="sos_waiting_approval_hint">連絡先相手が自分の端末でリクエストを承認する必要があります。返答があると通知されます。</string>
     <string name="sos_pin_validity_hint">5分間有効</string>
-    <string name="sos_peer_not_paired_toast">%1$s は相手の端末で接続が解除されています。</string>
     <string name="sos_contact_disconnected_offline_toast">連絡先との接続を解除しました。ネットワーク復旧時に同期されます。</string>
     <string name="sos_request_expired">接続リクエストの有効期限が切れました</string>
     <string name="sos_missed_alarm_format">🚨 警告！%1$s さんが服薬を確認していません：%2$s 💊。PillSOSより自動SOS通知が送信されました</string>
@@ -309,8 +281,6 @@ PillSOS は、服薬管理と大切な人との安心を支える毎日のパー
     <string name="time_picker_subtitle">スクロールして時と分を選択</string>
     <string name="time_picker_confirm">確定</string>
     <string name="alarm_duration_dialog_desc">SOS通知を送信するまでの最大アラーム鳴動時間：</string>
-    <string name="days_everyday_badge">このリマインダーは毎日鳴ります。</string>
-    <string name="days_mode_custom">指定した曜日</string>
     <string name="medication_photo_title">お薬の写真</string>
     <string name="minutes_unit">分</string>
     <string name="splash_tagline">服薬リマインダーアシスタント</string>

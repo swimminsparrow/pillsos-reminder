@@ -9,7 +9,6 @@
     <string name="sub2">Wann soll der Alarm klingeln?</string>
     <string name="Salva">Speichern</string>
     <string name="set_t_2">Namen bearbeiten</string>
-    <string name="set_t_6">App-Version</string>
     <string name="sub7">Nächster Alarm</string>
     <string name="today">Heute</string>
     <string name="tomorrow">Morgen</string>
@@ -45,23 +44,13 @@
     <string name="forever">Dauerhaft</string>
     <string name="finoal">Bis zum:</string>
     <string name="treatment_until_title">Mit Enddatum</string>
-    <string name="treatment_forever_badge">Die Erinnerung hat kein Enddatum.</string>
     <string name="treatment_duration_days">%1$d Tage</string>
-    <string name="treatment_duration_today">Heute</string>
-    <string name="treatment_duration_tomorrow">Morgen</string>
     <string name="set_t_8">Klingelton ändern</string>
     <string name="selectTone">Klingelton auswählen</string>
     <string name="default_sound_title">Standardton</string>
     <string name="system_alarm_sound">Systemalarm</string>
     <string name="dialog_cancel">Abbrechen</string>
     <string name="allDays">Jeden Tag</string>
-    <string name="none_days">Keine</string>
-    <string name="toggle_all_days">Alle</string>
-    <string name="toggle_none_days">Keine</string>
-    <string name="set_t_9">Lautlos mit Vibration</string>
-    <string name="set_s_9">Klingelton bei lautlosem Profil stummschalten</string>
-    <string name="set_t_10">Vibration bei Stummschaltung</string>
-    <string name="set_s_10">Immer vibrieren</string>
     <string name="faq1">Warum klingelt der Alarm nicht?</string>
     <string name="faq1_a">⏰ Uhrzeit &amp; Tage prüfen: Stelle sicher, dass der Alarm aktiv, nicht abgelaufen und für die richtigen Tage eingestellt ist.
 
@@ -84,7 +73,6 @@
     <string name="alarmDuration">Alarmdauer</string>
     <string name="newText">Neu</string>
     <string name="gallery">Galerie</string>
-    <string name="shutdown_dialog_m">Möchtest du die App wirklich schließen?</string>
     <string name="error">Fehler</string>
     <string name="notification_subtitle">Tippen zum Öffnen</string>
     <string name="nessun_promemoria_disponibile">Keine Erinnerungen vorhanden</string>
@@ -95,7 +83,6 @@
     <string name="empty_name_error">Der Name darf nicht leer sein</string>
     <string name="buy_me_a_coffee_description">Wenn dir diese App hilft, kannst du die Weiterentwicklung mit einer freiwilligen Spende unterstützen.</string>
     <string name="tts_reminder_text">Es ist Zeit für %1$s</string>
-    <string name="voice_input">Spracheingabe</string>
     <string name="language_setting_title">App-Sprache</string>
     <string name="im_ok">Mir geht es gut</string>
     <string name="im_ok_status_msg">Hallo! Mir geht es gut, alles in Ordnung!</string>
@@ -106,8 +93,6 @@
     <string name="im_ok_banner_subtitle">Tippe, um zu sagen, dass es dir gut geht!</string>
     <string name="no_connected_contacts_title">Keine Kontakte verbunden</string>
     <string name="no_connected_contacts_msg">Verbinde zuerst einen SOS-Kontakt, um Statusnachrichten zu teilen.</string>
-    <string name="connection_request">Verbindungsanfrage</string>
-    <string name="connection_request_msg">Möchtest du SOS-Alarme von %s empfangen?</string>
     <string name="no_day_selected">Kein Tag ausgewählt</string>
     <string name="your_secret_code">Teile deine PIN</string>
     <string name="share">Teilen</string>
@@ -136,7 +121,6 @@
     <string name="sos_menu_simulate">Alarm simulieren</string>
     <string name="sos_self_connection_error_msg">Du kannst dich nicht mit deiner eigenen PIN verbinden.</string>
     <string name="sos_self_connection_error_title">Ungültige Verbindung</string>
-    <string name="fall_sensitivity_summary">Empfindlichkeit für die automatische Sturzerkennung festlegen</string>
     <string name="buy_me_a_coffee">Möchtest du mir einen Kaffee ausgeben?</string>
     <string name="start_app">PillSOS starten</string>
     <string name="whatsnew">Neuigkeiten</string>
@@ -167,7 +151,6 @@
     <string name="onboarding_notifications_subtitle">Tipps und Einstellungen für höchste Zuverlässigkeit von PillSOS.</string>
     <string name="onboarding_battery_title">Zuverlässigkeit von Weckern &amp; Alarmen</string>
     <string name="onboarding_battery_desc">Zuverlässige Alarme auch bei ausgeschaltetem Bildschirm</string>
-    <string name="onboarding_sos_desc">Verbinde deine Angehörigen, um SOS und Nachrichten zu senden oder zu empfangen.</string>
     <string name="rate_me_title">Gefällt dir PillSOS?</string>
     <string name="rate_me_desc">Deine Unterstützung hilft uns, die App kostenlos, zuverlässig und aktuell zu halten.</string>
     <string name="rate_me_excellent_title">Großartig! ⭐ Möchtest du eine Bewertung abgeben?</string>
@@ -185,8 +168,6 @@
     <string name="battery_prompt_dialog_desc">Um sicherzustellen, dass Alarme pünktlich klingeln, deaktiviere die Akku-Einschränkungen für PillSOS.</string>
     <string name="open_device_settings">%1$s-Einstellungen öffnen</string>
     <string name="configure">Konfigurieren</string>
-    <string name="onboarding_battery_unrestricted">Akku-Nutzung uneingeschränkt</string>
-    <string name="onboarding_battery_disable_restrictions">Einschränkungen aufheben</string>
     <string name="rateme_touch_stars">Tippe auf die Sterne zur Bewertung</string>
     <string name="rateme_select_rating">Bewertung auswählen</string>
     <string name="rateme_help_us_improve">Hilf uns, PillSOS noch besser zu machen!</string>
@@ -216,7 +197,6 @@
     <string name="fall_detected_sms_format">🚨 Sturzalarm! %1$s benötigt möglicherweise Hilfe.</string>
     <string name="otp_must_be_6_digits">Die PIN muss aus genau 6 Ziffern bestehen</string>
     <string name="otp_verifying">PIN wird überprüft...</string>
-    <string name="sos_request_sent_title">Anfrage gesendet</string>
     <string name="sos_waiting_approval">Warte auf Bestätigung durch den Kontakt...</string>
     <string name="sos_connected_receive_from">Verbunden: Du empfängst SOS von %1$s</string>
     <string name="sos_request_rejected_title">Anfrage abgelehnt</string>
@@ -242,8 +222,6 @@
     <string name="onboarding_change_photo_hint">Tippen zum Ändern des Fotos</string>
     <string name="onboarding_btn_continue">Weiter</string>
     <string name="onboarding_badge_recommended">EMPFOHLEN</string>
-    <string name="onboarding_badge_optional">OPTIONAL</string>
-    <string name="whatsnew_subtitle">Neuheiten und Verbesserungen dieser Version</string>
     <string name="whatsnew_feat1_title">20 Sprachen &amp; Dialekte</string>
     <string name="whatsnew_feat2_title">SOS-Schutznetzwerk</string>
     <string name="whatsnew_feat3_title">Neue Benutzeroberfläche</string>
@@ -252,8 +230,6 @@
     <string name="menu_settings">Einstellungen</string>
     <string name="menu_coffee">Kaffee</string>
     <string name="menu_help">Hilfe</string>
-    <string name="snooze_decrease">Schlummerzeit verringern</string>
-    <string name="snooze_increase">Schlummerzeit erhöhen</string>
     <!-- About & Privacy -->
     <string name="about_app_title">Über PillSOS</string>
     <string name="about_app_summary">Version %1$s • Danksagung &amp; Rechtliches</string>
@@ -271,14 +247,11 @@ PillSOS ist Ihr verlässlicher Begleiter für die Medikamenteneinnahme und gegen
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">Medikamentenerinnerungen</string>
     <string name="onboarding_perm_notif_desc">Zuverlässige Alarme pünktlich zur Medikamenteneinnahme</string>
-    <string name="onboarding_perm_notif_enable">Benachrichtigungen aktivieren</string>
-    <string name="onboarding_perm_notif_enabled">Benachrichtigungen aktiviert</string>
     <string name="notifications_disabled_banner_title">Benachrichtigungen deaktiviert</string>
     <string name="notifications_disabled_banner_desc">Aktivieren Sie Benachrichtigungen, um keine Medikamenteneinnahme zu verpassen.</string>
     <string name="notifications_disabled_banner_action">Jetzt aktivieren</string>
     <string name="fall_alert_title">🚨 Möglicher Sturz erkannt!</string>
     <string name="fall_alert_subtitle">Ein automatischer Notruf wird gesendet, wenn du nicht antwortest</string>
-    <string name="fall_alert_notification_countdown">Notruf-SOS wird in %1$d Sekunden gesendet…</string>
     <string name="fall_alert_cancel_btn">MIR GEHT ES GUT</string>
     <string name="fall_alert_send_now_btn">Hilfe!</string>
     <string name="fall_alert_cancelled_msg">Sturzalarm abgebrochen. Kein Notruf gesendet.</string>
@@ -299,7 +272,6 @@ PillSOS ist Ihr verlässlicher Begleiter für die Medikamenteneinnahme und gegen
     <string name="sos_disconnect_btn">Entfernen</string>
     <string name="sos_waiting_approval_hint">Der Kontakt muss die Anfrage auf seinem Gerät bestätigen. Du erhältst eine Benachrichtigung, sobald er antwortet.</string>
     <string name="sos_pin_validity_hint">Gültig für 5 Minuten</string>
-    <string name="sos_peer_not_paired_toast">%1$s ist auf dem anderen Gerät nicht mehr verbunden.</string>
     <string name="sos_contact_disconnected_offline_toast">Kontakt getrennt. Die Trennung wird synchronisiert, sobald wieder eine Internetverbindung besteht.</string>
     <string name="sos_request_expired">Die Verbindungsanfrage ist abgelaufen</string>
     <string name="sos_missed_alarm_format">🚨 ACHTUNG! %1$s hat die Einnahme nicht bestätigt: %2$s 💊. Automatische SOS-Warnung gesendet von PillSOS</string>
@@ -307,8 +279,6 @@ PillSOS ist Ihr verlässlicher Begleiter für die Medikamenteneinnahme und gegen
     <string name="time_picker_subtitle">Wischen, um Stunde und Minuten auszuwählen</string>
     <string name="time_picker_confirm">Bestätigen</string>
     <string name="alarm_duration_dialog_desc">Maximale Klingeldauer des Alarms vor dem Absenden der SOS-Warnung:</string>
-    <string name="days_everyday_badge">Diese Erinnerung klingelt jeden Tag.</string>
-    <string name="days_mode_custom">Bestimmte Tage</string>
     <string name="medication_photo_title">Medikamentenfoto</string>
     <string name="minutes_unit">Minuten</string>
     <string name="splash_tagline">Dein Medikamenten-Assistent</string>

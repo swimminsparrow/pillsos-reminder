@@ -9,7 +9,6 @@
     <string name="sub2">Quannu havi a sunari?</string>
     <string name="Salva">Sarva</string>
     <string name="set_t_2">Cancia u to Nomi</string>
-    <string name="set_t_6">Virsioni di l\'App</string>
     <string name="sub7">Pròssimu allarmi</string>
     <string name="today">Oggi</string>
     <string name="tomorrow">Dumani</string>
@@ -45,23 +44,13 @@
     <string name="forever">Pi Semmpri</string>
     <string name="finoal">Fin\'a:</string>
     <string name="treatment_until_title">A Scadenza</string>
-    <string name="treatment_forever_badge">U ricordu nun havi na data di fini.</string>
     <string name="treatment_duration_days">%1$d jorna</string>
-    <string name="treatment_duration_today">Oggi</string>
-    <string name="treatment_duration_tomorrow">Dumani</string>
     <string name="set_t_8">Cancia a Sunarìa</string>
     <string name="selectTone">Scègghi a sunarìa</string>
     <string name="default_sound_title">Sonu nurmali</string>
     <string name="system_alarm_sound">Allarmi du sistema</string>
     <string name="dialog_cancel">Lassa pèrdiri</string>
     <string name="allDays">Tutti i jorna</string>
-    <string name="none_days">Nuddu</string>
-    <string name="toggle_all_days">Tutti</string>
-    <string name="toggle_none_days">Nuddu</string>
-    <string name="set_t_9">Muteddu cu Vibbrazzioni</string>
-    <string name="set_s_9">Leva u sonu quannu u telefunu è mutu</string>
-    <string name="set_t_10">Vibbrazzioni pi ddaveru</string>
-    <string name="set_s_10">Fai vibbrari sempri</string>
     <string name="faq1">Picchì u sonu nun sona?</string>
     <string name="faq1_a">"⏰ Orari e jorna: cuntrolla ca a sveglia è attiva, nun è scaduta e mpustata 'nne jorna giusti.
 
@@ -84,7 +73,6 @@
     <string name="alarmDuration">Quantu sona</string>
     <string name="newText">Novu</string>
     <string name="gallery">Gallerìa</string>
-    <string name="shutdown_dialog_m">Voi nèsciri daveru da l\'app?</string>
     <string name="error">Sbàgghiu</string>
     <string name="notification_subtitle">Tocca pi gràpiri</string>
     <string name="nessun_promemoria_disponibile">Nuddu promemoria prisenti</string>
@@ -95,7 +83,6 @@
     <string name="empty_name_error">U nomi nun po\' èssiri vacanti</string>
     <string name="buy_me_a_coffee_description">Si st\'app ti piaci e t\'aiuta, nni poi dunari un cafè pi cuntinuari u pruggettu.</string>
     <string name="tts_reminder_text">È ura di pigghiari %1$s</string>
-    <string name="voice_input">Parra cu u micròfunu</string>
     <string name="language_setting_title">Lingua di l\'App</string>
     <string name="im_ok">Sto Boni</string>
     <string name="im_ok_status_msg">Ciau! Sto boni, tuttu a postu!</string>
@@ -106,8 +93,6 @@
     <string name="im_ok_banner_subtitle">Tocca pi diri ca stasimi bonu!</string>
     <string name="no_connected_contacts_title">Nuddu Cuntattu Culligatu</string>
     <string name="no_connected_contacts_msg">Cullègati prima c\'un cuntattu SOS pi mannari i messaggi.</string>
-    <string name="connection_request">Dumanna di Culligamentu</string>
-    <string name="connection_request_msg">Voi arricìviri i signalazioni SOS di %s?</string>
     <string name="no_day_selected">Nuddu jornu scigghiutu</string>
     <string name="your_secret_code">Sparti lu to PIN</string>
     <string name="share">Sparti</string>
@@ -136,7 +121,6 @@
     <string name="sos_menu_simulate">Simula Allarmi</string>
     <string name="sos_self_connection_error_msg">Nun ti poi culligari cu u to PIN stissu.</string>
     <string name="sos_self_connection_error_title">Culligamentu nun vàlidu</string>
-    <string name="fall_sensitivity_summary">Metti quantu forti havi a èssiri u corpu pi fari pàrtiri l\'allarmi</string>
     <string name="buy_me_a_coffee">Ti piaciassi dumannàrimi un cafè?</string>
     <string name="start_app">Accumincia PillSOS</string>
     <string name="whatsnew">Nuvedità</string>
@@ -167,7 +151,6 @@
     <string name="onboarding_notifications_subtitle">Cunsigghi e mpustazzioni pi usari PillSOS c\'a màssima precisioni.</string>
     <string name="onboarding_battery_title">Affidabbilità di Svegghi e Nutìfichi</string>
     <string name="onboarding_battery_desc">Fa sunari l\'allarmi macari a schermu stutatu</string>
-    <string name="onboarding_sos_desc">Cullèga i to cari pi mannari o arricìviri SOS e missaggi.</string>
     <string name="rate_me_title">Ti piaci PillSOS?</string>
     <string name="rate_me_desc">U to aiutu nni serve pi mantèniri l\'app a gratis, sicura e sempri nova.</string>
     <string name="rate_me_excellent_title">Granni! ⭐ Voi lassari na recensioni?</string>
@@ -185,8 +168,6 @@
     <string name="battery_prompt_dialog_desc">Pi fari sunari l\'allarmi sempri precisi, leva i lìmiti di la battarìa pi PillSOS.</string>
     <string name="open_device_settings">Rapi i mpustazzioni %1$s</string>
     <string name="configure">Mpòsta</string>
-    <string name="onboarding_battery_unrestricted">Battarìa senza lìmiti</string>
-    <string name="onboarding_battery_disable_restrictions">Leva i ristrizzioni</string>
     <string name="rateme_touch_stars">Tocca i stiddi pi vutari</string>
     <string name="rateme_select_rating">Scègghi u votu</string>
     <string name="rateme_help_us_improve">Aiùtanni a fari PillSOS cchiù megghiu!</string>
@@ -216,7 +197,6 @@
     <string name="fall_detected_sms_format">🚨 Allarmi caduta! %1$s putissi aviri bisognu d\'aiutu.</string>
     <string name="otp_must_be_6_digits">U PIN havi a èssiri di 6 nummari spaccati</string>
     <string name="otp_verifying">Stamu cuntrollannu u PIN...</string>
-    <string name="sos_request_sent_title">Dumanna mannata</string>
     <string name="sos_waiting_approval">Stamu aspittannu ca u to cuntattu accetta...</string>
     <string name="sos_connected_receive_from">Culligatu: Arricivi i SOS di %1$s</string>
     <string name="sos_request_rejected_title">Dumanna rifiutata</string>
@@ -242,8 +222,6 @@
     <string name="onboarding_change_photo_hint">Tocca pi canciari fotu</string>
     <string name="onboarding_btn_continue">Va avanti</string>
     <string name="onboarding_badge_recommended">CUNSIGGHIATU</string>
-    <string name="onboarding_badge_optional">FACCULTATIVU</string>
-    <string name="whatsnew_subtitle">Nuvedità e migghiuramenti di sta virsioni</string>
     <string name="whatsnew_feat1_title">20 Lingui e Dialetti</string>
     <string name="whatsnew_feat2_title">Riti di Prutizzioni SOS</string>
     <string name="whatsnew_feat3_title">Nova Ntirfaccia</string>
@@ -252,8 +230,6 @@
     <string name="menu_settings">Mpustazzioni</string>
     <string name="menu_coffee">Cafè</string>
     <string name="menu_help">Aiutu</string>
-    <string name="snooze_decrease">Sbassa u tempu di snooze</string>
-    <string name="snooze_increase">Alza u tempu di snooze</string>
     <!-- About & Privacy -->
     <string name="about_app_title">Nfurmazzioni supra PillSOS</string>
     <string name="about_app_summary">Virsioni %1$s • Criditi e noti</string>
@@ -271,14 +247,11 @@ PillSOS è l'alleatu tò di tutti i jorna p'arricurdari i midicini e prutèggiri
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">Notìfichi Allarmi</string>
     <string name="onboarding_perm_notif_desc">Sona all\'orariu esattu pi ricurdàriti i midicinali</string>
-    <string name="onboarding_perm_notif_enable">Attiva Notìfichi</string>
-    <string name="onboarding_perm_notif_enabled">Notìfichi Attivati</string>
     <string name="notifications_disabled_banner_title">Notìfichi stutati</string>
     <string name="notifications_disabled_banner_desc">Attìvali pi nun pèrdiri i ricordi dî midicini.</string>
     <string name="notifications_disabled_banner_action">Attiva ora</string>
     <string name="fall_alert_title">🚨 Pussìbbili Caduta Truvata!</string>
     <string name="fall_alert_subtitle">Venirrà mannatu n\'SOS automàticu si nun rispunni</string>
-    <string name="fall_alert_notification_countdown">Manna l\'SOS d\'emergenza tra %1$d secunni…</string>
     <string name="fall_alert_cancel_btn">STAGGHIO BONU</string>
     <string name="fall_alert_send_now_btn">Aiutu!</string>
     <string name="fall_alert_cancelled_msg">Allarmi caduta cancillatu. Nuddu SOS mannatu.</string>
@@ -299,7 +272,6 @@ PillSOS è l'alleatu tò di tutti i jorna p'arricurdari i midicini e prutèggiri
     <string name="sos_disconnect_btn">Leva</string>
     <string name="sos_waiting_approval_hint">U cuntattu havi a accittari a dumanna \'n capu u sò telefunu. Ti veni na nutìfica quannu rispunni.</string>
     <string name="sos_pin_validity_hint">Vàlidu pi 5 minuti</string>
-    <string name="sos_peer_not_paired_toast">%1$s nun risulta cchiù culligatu \'n capu l\'àutru telefunu.</string>
     <string name="sos_contact_disconnected_offline_toast">Cuntattu staccatu. Si sincronizza comu torna a riti.</string>
     <string name="sos_request_expired">A dumanna di cunnessioni scadiu</string>
     <string name="sos_missed_alarm_format">🚨 ATTINZIONI! %1$s nun cunfirmau di pigghiari: %2$s 💊. Missaggiu SOS automàticu mannatu di PillSOS</string>
@@ -307,8 +279,6 @@ PillSOS è l'alleatu tò di tutti i jorna p'arricurdari i midicini e prutèggiri
     <string name="time_picker_subtitle">Fa\' scùrriri pi scégghiri uri e minuti</string>
     <string name="time_picker_confirm">Cunferma</string>
     <string name="alarm_duration_dialog_desc">Massimu tempu di sonu di l\'allarmi prima di mannari l\'SOS:</string>
-    <string name="days_everyday_badge">U promemoria sunerà tutti i jorna.</string>
-    <string name="days_mode_custom">Jorna spicìfici</string>
     <string name="medication_photo_title">Fotò d\'a medicina</string>
     <string name="minutes_unit">minuti</string>
     <string name="splash_tagline">U to aiutu p\'i medicini</string>

@@ -9,7 +9,6 @@
     <string name="sub1">Quel est le nom de votre médicament ?</string>
     <string name="Salva">Enregistrer</string>
     <string name="set_t_2">Modifier votre nom</string>
-    <string name="set_t_6">Version de l\'application</string>
     <string name="sub7">Prochaine alarme</string>
     <string name="today">Aujourd\'hui</string>
     <string name="tomorrow">Demain</string>
@@ -42,22 +41,12 @@
     <string name="forever">Toujours</string>
     <string name="finoal">Jusqu\'au :</string>
     <string name="treatment_until_title">Date de fin</string>
-    <string name="treatment_forever_badge">Le rappel n\'a pas de date de fin.</string>
     <string name="treatment_duration_days">%1$d jours</string>
-    <string name="treatment_duration_today">Aujourd\'hui</string>
-    <string name="treatment_duration_tomorrow">Demain</string>
     <string name="dialog_t_3">existe déjà !</string>
     <string name="set_t_8">Changer la sonnerie d\'alarme</string>
     <string name="selectTone">Sélectionner la sonnerie</string>
     <string name="dialog_cancel">Annuler</string>
     <string name="allDays">Tous les jours</string>
-    <string name="none_days">Aucun</string>
-    <string name="toggle_all_days">Tous</string>
-    <string name="toggle_none_days">Aucun</string>
-    <string name="set_t_9">Mode Ne pas déranger</string>
-    <string name="set_s_9">Le volume ne sera pas augmenté automatiquement</string>
-    <string name="set_t_10">Vibration</string>
-    <string name="set_s_10">Activer ou désactiver la vibration</string>
     <string name="faq1">"Pourquoi l'alarme ne sonne-t-elle pas ?"</string>
     <string name="faq2">Comment modifier le volume ?</string>
     <string name="faq2_a">Dans les paramètres, vous trouverez « Volume des notifications ».</string>
@@ -80,7 +69,6 @@
     <string name="alarmDuration">Durée de l\'alarme</string>
     <string name="newText">Nouveau</string>
     <string name="gallery">Galerie</string>
-    <string name="shutdown_dialog_m">PillSOS a besoin de ces autorisations pour fonctionner correctement. Veuillez redémarrer l\'application pour les accorder.</string>
     <string name="error">Erreur</string>
     <string name="notification_subtitle">prend soin de vous en toute discrétion</string>
     <string name="nessun_promemoria_disponibile">Aucun rappel disponible</string>
@@ -92,15 +80,12 @@
     <string name="buy_me_a_coffee">Voulez-vous m\'offrir un café ?</string>
     <string name="buy_me_a_coffee_description">Si cette application vous a été utile, vous pouvez faire un don librement</string>
     <string name="tts_reminder_text">Il est temps de prendre %1$s</string>
-    <string name="voice_input">Saisie vocale</string>
     <string name="language_setting_title">Langue de l\'application</string>
     <string name="im_ok">Je vais bien</string>
     <string name="im_ok_status_msg">Je me sens bien ! Tout va pour le mieux.</string>
     <string name="im_ok_sent">Message \'Je vais bien\' envoyé avec succès !</string>
     <string name="im_ok_banner_title">Envie de rassurer vos proches ?</string>
     <string name="im_ok_banner_subtitle">Touchez pour dire que tout va bien !</string>
-    <string name="connection_request">Demande de connexion</string>
-    <string name="connection_request_msg">Voulez-vous recevoir les SOS de l\'utilisateur %s ?</string>
     <string name="no_day_selected">Aucun jour sélectionné</string>
     <string name="your_secret_code">Partagez votre PIN</string>
     <string name="share">Partager</string>
@@ -129,7 +114,6 @@
     <string name="sos_menu_simulate">Simuler l\'envoi d\'un SOS</string>
     <string name="sos_self_connection_error_msg">Vous avez saisi votre propre code PIN. Vous ne pouvez pas vous connecter à vous-même.\n\nPartagez ce code avec une personne de confiance.</string>
     <string name="sos_self_connection_error_title">Code personnel</string>
-    <string name="fall_sensitivity_summary">Seuil d\'impact : %s G</string>
     <string name="start_app">Démarrer PillSOS</string>
     <string name="system_alarm_sound">Alarme du système</string>
     <string name="default_sound_title">%1$s (Par défaut)</string>
@@ -161,7 +145,6 @@
     <string name="onboarding_notifications_subtitle">Conseils et paramètres pour commencer à utiliser PillSOS avec un maximum de fiabilité.</string>
     <string name="onboarding_battery_title">Fiabilité des notifications et des alarmes</string>
     <string name="onboarding_battery_desc">Alarmes fiables même lorsque l\'écran est éteint</string>
-    <string name="onboarding_sos_desc">Connectez vos proches pour envoyer ou recevoir des SOS et des messages.</string>
     <string name="rate_me_title">Aimez-vous PillSOS ?</string>
     <string name="rate_me_desc">Votre soutien nous aide à garder l\'application gratuite, fiable et toujours à jour.</string>
     <string name="rate_me_excellent_title">Excellent ! ⭐ Laisseriez-vous un avis ?</string>
@@ -179,8 +162,6 @@
     <string name="battery_prompt_dialog_desc">Pour garantir que les alarmes et alertes SOS sonnent à temps, désactivez les restrictions de batterie en sélectionnant \'Non restreint\'.</string>
     <string name="open_device_settings">Ouvrir les paramètres %1$s</string>
     <string name="configure">Configurer</string>
-    <string name="onboarding_battery_unrestricted">Batterie non restreinte</string>
-    <string name="onboarding_battery_disable_restrictions">Désactiver les restrictions de batterie</string>
     <string name="rateme_touch_stars">Touchez les étoiles pour noter</string>
     <string name="rateme_select_rating">Sélectionnez une note</string>
     <string name="rateme_help_us_improve">Aidez-nous à nous améliorer</string>
@@ -210,7 +191,6 @@
     <string name="fall_detected_sms_format">URGENCE : %1$s a peut-être fait une chute !</string>
     <string name="otp_must_be_6_digits">Entrez un code complet à 6 chiffres</string>
     <string name="otp_verifying">Vérification de l\'OTP...</string>
-    <string name="sos_request_sent_title">Demande envoyée</string>
     <string name="sos_waiting_approval">En attente de l\'approbation de %1$s...</string>
     <string name="sos_connected_receive_from">Vous recevrez désormais les alertes SOS de %1$s</string>
     <string name="sos_request_rejected_title">Demande rejetée</string>
@@ -242,8 +222,6 @@
     <string name="onboarding_change_photo_hint">Appuyez pour changer de photo</string>
     <string name="onboarding_btn_continue">Continuer</string>
     <string name="onboarding_badge_recommended">RECOMMANDÉ</string>
-    <string name="onboarding_badge_optional">OPTIONNEL</string>
-    <string name="whatsnew_subtitle">Nouveautés et améliorations de cette version</string>
     <string name="whatsnew_feat1_title">20 langues et dialectes</string>
     <string name="whatsnew_feat2_title">Réseau de protection SOS</string>
     <string name="whatsnew_feat3_title">Nouvelle interface</string>
@@ -252,8 +230,6 @@
     <string name="menu_settings">Paramètres</string>
     <string name="menu_coffee">Café</string>
     <string name="menu_help">Aide</string>
-    <string name="snooze_decrease">Diminuer le temps de répétition</string>
-    <string name="snooze_increase">Augmenter le temps de répétition</string>
     <!-- About & Privacy -->
     <string name="about_app_title">À propos de PillSOS</string>
     <string name="about_app_summary">Version %1$s • Crédits et mentions légales</string>
@@ -271,14 +247,11 @@ PillSOS est votre allié quotidien pour le suivi des médicaments et la protecti
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">Rappels de médicaments</string>
     <string name="onboarding_perm_notif_desc">Alertes sonores à l\'heure exacte de vos traitements</string>
-    <string name="onboarding_perm_notif_enable">Activer les notifications</string>
-    <string name="onboarding_perm_notif_enabled">Notifications activées</string>
     <string name="notifications_disabled_banner_title">Notifications désactivées</string>
     <string name="notifications_disabled_banner_desc">Activez-les pour ne manquer aucun rappel de vos traitements.</string>
     <string name="notifications_disabled_banner_action">Activer maintenant</string>
     <string name="fall_alert_title">🚨 Chute possible détectée !</string>
     <string name="fall_alert_subtitle">Un SOS automatique sera envoyé si vous n\'intervenez pas</string>
-    <string name="fall_alert_notification_countdown">Envoi du SOS d\'urgence dans %1$d secondes…</string>
     <string name="fall_alert_cancel_btn">JE VAIS BIEN</string>
     <string name="fall_alert_send_now_btn">Au secours !</string>
     <string name="fall_alert_cancelled_msg">Alerte de chute annulée. Aucun SOS envoyé.</string>
@@ -299,7 +272,6 @@ PillSOS est votre allié quotidien pour le suivi des médicaments et la protecti
     <string name="sos_disconnect_btn">Supprimer</string>
     <string name="sos_waiting_approval_hint">Le contact doit approuver la demande sur son appareil. Vous recevrez une notification quand il répondra.</string>
     <string name="sos_pin_validity_hint">Valable 5 minutes</string>
-    <string name="sos_peer_not_paired_toast">%1$s n\'est plus connecté sur l\'autre appareil.</string>
     <string name="sos_contact_disconnected_offline_toast">Contact déconnecté. La déconnexion sera synchronisée dès le retour du réseau.</string>
     <string name="sos_request_expired">La demande de connexion a expiré</string>
     <string name="sos_missed_alarm_format">🚨 ATTENTION ! %1$s n\'a pas confirmé la prise de : %2$s 💊. Alerte SOS automatique envoyée par PillSOS</string>
@@ -307,8 +279,6 @@ PillSOS est votre allié quotidien pour le suivi des médicaments et la protecti
     <string name="time_picker_subtitle">Faites défiler pour choisir heure et minutes</string>
     <string name="time_picker_confirm">Confirmer</string>
     <string name="alarm_duration_dialog_desc">Durée maximale de sonnerie de l\'alarme avant l\'envoi de l\'alerte SOS :</string>
-    <string name="days_everyday_badge">Ce rappel sonnera tous les jours.</string>
-    <string name="days_mode_custom">Jours spécifiques</string>
     <string name="medication_photo_title">Photo du médicament</string>
     <string name="minutes_unit">minutes</string>
     <string name="splash_tagline">Votre assistant de rappel</string>

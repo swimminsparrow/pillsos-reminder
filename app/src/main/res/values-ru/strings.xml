@@ -9,7 +9,6 @@
     <string name="sub1">Как называется ваше лекарство?</string>
     <string name="Salva">Сохранить</string>
     <string name="set_t_2">Изменить ваше имя</string>
-    <string name="set_t_6">Версия приложения</string>
     <string name="sub7">Следующий сигнал</string>
     <string name="today">Сегодня</string>
     <string name="tomorrow">Завтра</string>
@@ -42,22 +41,12 @@
     <string name="forever">Бессрочно</string>
     <string name="finoal">До:</string>
     <string name="treatment_until_title">До даты</string>
-    <string name="treatment_forever_badge">У напоминания нет даты окончания.</string>
     <string name="treatment_duration_days">%1$d дн.</string>
-    <string name="treatment_duration_today">Сегодня</string>
-    <string name="treatment_duration_tomorrow">Завтра</string>
     <string name="dialog_t_3">уже существует!</string>
     <string name="set_t_8">Изменить звук будильника</string>
     <string name="selectTone">Выберите звук</string>
     <string name="dialog_cancel">Отмена</string>
     <string name="allDays">Каждый день</string>
-    <string name="none_days">Ни одного</string>
-    <string name="toggle_all_days">Все</string>
-    <string name="toggle_none_days">Снять все</string>
-    <string name="set_t_9">Режим «Не беспокоить»</string>
-    <string name="set_s_9">Громкость не будет увеличиваться автоматически</string>
-    <string name="set_t_10">Вибрация</string>
-    <string name="set_s_10">Включить или отключить вибрацию</string>
     <string name="faq1">Почему будильник не звенит?</string>
     <string name="faq2">Как я могу изменить громкость?</string>
     <string name="faq2_a">В настройках вы найдете \"Громкость уведомлений\".</string>
@@ -80,7 +69,6 @@
     <string name="alarmDuration">Длительность сигнала</string>
     <string name="newText">Новый</string>
     <string name="gallery">Галерея</string>
-    <string name="shutdown_dialog_m">PillSOS нужны эти разрешения для корректной работы. Перезапустите приложение, чтобы предоставить их.</string>
     <string name="error">Ошибка</string>
     <string name="notification_subtitle">тихо заботится о вас</string>
     <string name="nessun_promemoria_disponibile">Напоминаний пока нет</string>
@@ -91,7 +79,6 @@
     <string name="buy_me_a_coffee">Хотите угостить меня кофе?</string>
     <string name="buy_me_a_coffee_description">Если это приложение было вам полезно, вы можете поддержать автора</string>
     <string name="tts_reminder_text">Время принять %1$s</string>
-    <string name="voice_input">Голосовой ввод</string>
     <string name="language_setting_title">Язык приложения</string>
     <string name="set_cat_general">Общие и Профиль</string>
     <string name="set_cat_sound">Звук и Уведомления</string>
@@ -117,7 +104,6 @@
 
 Поделитесь этим кодом с доверенным контактом, чтобы он мог отслеживать ваши оповещения.</string>
     <string name="sos_self_connection_error_title">Личный PIN-код</string>
-    <string name="fall_sensitivity_summary">Порог удара: %s G</string>
     <string name="start_app">Запустить PillSOS</string>
     <string name="system_alarm_sound">Системный будильник</string>
     <string name="default_sound_title">%1$s (По умолчанию)</string>
@@ -148,7 +134,6 @@
     <string name="onboarding_notifications_subtitle">Советы и настройки для максимально надежной работы PillSOS.</string>
     <string name="onboarding_battery_title">Надежность будильников и уведомлений</string>
     <string name="onboarding_battery_desc">Надежные сигналы при выключенном экране</string>
-    <string name="onboarding_sos_desc">Подключите близких для отправки или получения SOS и сообщений.</string>
     <string name="rate_me_title">Вам нравится PillSOS?</string>
     <string name="rate_me_desc">Ваша поддержка помогает нам сохранять приложение бесплатным, надежным и актуальным.</string>
     <string name="rate_me_excellent_title">Отлично! ⭐ Оставите отзыв?</string>
@@ -166,8 +151,6 @@
     <string name="battery_prompt_dialog_desc">Чтобы будильники и SOS-уведомления всегда срабатывали вовремя, отключите ограничения батареи, выбрав \'Без ограничений\'.</string>
     <string name="open_device_settings">Открыть настройки %1$s</string>
     <string name="configure">Настроить</string>
-    <string name="onboarding_battery_unrestricted">Батарея без ограничений</string>
-    <string name="onboarding_battery_disable_restrictions">Отключить ограничения батареи</string>
     <string name="rateme_touch_stars">Нажмите на звезды для оценки</string>
     <string name="rateme_select_rating">Выберите оценку</string>
     <string name="rateme_help_us_improve">Помогите нам стать лучше</string>
@@ -197,7 +180,6 @@
     <string name="fall_detected_sms_format">ТРЕВОГА: %1$s возможно упал(а)!</string>
     <string name="otp_must_be_6_digits">Введите полный 6-значный код</string>
     <string name="otp_verifying">Проверка OTP...</string>
-    <string name="sos_request_sent_title">Запрос отправлен</string>
     <string name="sos_waiting_approval">Ожидание одобрения от %1$s...</string>
     <string name="sos_connected_receive_from">Теперь вы будете получать SOS-оповещения от %1$s</string>
     <string name="sos_request_rejected_title">Запрос отклонен</string>
@@ -227,8 +209,6 @@
     <string name="no_connected_contacts_title">Нет подключенных контактов</string>
     <string name="no_connected_contacts_msg">У вас нет подключенных контактов для отправки SOS. Поделитесь 6-значным PIN-кодом, чтобы подключить получателя.</string>
     <string name="cannot_open_browser">Не удалось открыть браузер</string>
-    <string name="connection_request">Запрос на подключение</string>
-    <string name="connection_request_msg">Хотите получать сигналы SOS от пользователя %s?</string>
     <string name="no_day_selected">Дни не выбраны</string>
     <string name="share">Поделиться</string>
     <string name="share_chooser_title">Поделиться через</string>
@@ -242,8 +222,6 @@
     <string name="onboarding_change_photo_hint">Нажмите, чтобы изменить фото</string>
     <string name="onboarding_btn_continue">Продолжить</string>
     <string name="onboarding_badge_recommended">РЕКОМЕНДУЕТСЯ</string>
-    <string name="onboarding_badge_optional">НЕОБЯЗАТЕЛЬНО</string>
-    <string name="whatsnew_subtitle">Что нового и улучшения в этой версии</string>
     <string name="whatsnew_feat1_title">20 языков и диалектов</string>
     <string name="whatsnew_feat2_title">Сеть защиты SOS</string>
     <string name="whatsnew_feat3_title">Новый интерфейс</string>
@@ -252,8 +230,6 @@
     <string name="menu_settings">Настройки</string>
     <string name="menu_coffee">Кофе</string>
     <string name="menu_help">Помощь</string>
-    <string name="snooze_decrease">Уменьшить время повтора</string>
-    <string name="snooze_increase">Увеличить время повтора</string>
     <!-- About & Privacy -->
     <string name="about_app_title">О приложении PillSOS</string>
     <string name="about_app_summary">Версия %1$s • Авторы и правовая информация</string>
@@ -271,14 +247,11 @@ PillSOS — ваш надежный помощник для приема лек�
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">Напоминания о лекарствах</string>
     <string name="onboarding_perm_notif_desc">Звуковые сигналы точно вовремя для приема лекарств</string>
-    <string name="onboarding_perm_notif_enable">Включить уведомления</string>
-    <string name="onboarding_perm_notif_enabled">Уведомления включены</string>
     <string name="notifications_disabled_banner_title">Уведомления отключены</string>
     <string name="notifications_disabled_banner_desc">Включите их, чтобы не пропустить прием лекарств.</string>
     <string name="notifications_disabled_banner_action">Включить сейчас</string>
     <string name="fall_alert_title">🚨 Обнаружено возможное падение!</string>
     <string name="fall_alert_subtitle">Сигнал SOS будет отправлен автоматически, если вы не ответите</string>
-    <string name="fall_alert_notification_countdown">Отправка экстренного SOS через %1$d сек…</string>
     <string name="fall_alert_cancel_btn">СО МНОЙ ВСЁ В ПОРЯДКЕ</string>
     <string name="fall_alert_send_now_btn">Помощь!</string>
     <string name="fall_alert_cancelled_msg">Тревога падения отменена. SOS не отправлен.</string>
@@ -299,7 +272,6 @@ PillSOS — ваш надежный помощник для приема лек�
     <string name="sos_disconnect_btn">Удалить</string>
     <string name="sos_waiting_approval_hint">Контакт должен подтвердить запрос на своём устройстве. Вы получите уведомление, когда он ответит.</string>
     <string name="sos_pin_validity_hint">Действителен 5 минут</string>
-    <string name="sos_peer_not_paired_toast">%1$s больше не подключен на другом устройстве.</string>
     <string name="sos_contact_disconnected_offline_toast">Контакт отключен. Отключение синхронизируется при восстановлении сети.</string>
     <string name="sos_request_expired">Срок действия запроса на подключение истек</string>
     <string name="sos_missed_alarm_format">🚨 ВНИМАНИЕ! %1$s не подтвердил(а) приём: %2$s 💊. Автоматическое оповещение SOS отправлено PillSOS</string>
@@ -309,8 +281,6 @@ PillSOS — ваш надежный помощник для приема лек�
     <string name="time_picker_subtitle">Прокрутите для выбора часов и минут</string>
     <string name="time_picker_confirm">Подтвердить</string>
     <string name="alarm_duration_dialog_desc">Максимальное время звонка будильника до отправки оповещения SOS:</string>
-    <string name="days_everyday_badge">Это напоминание будет звонить каждый день.</string>
-    <string name="days_mode_custom">Определенные дни</string>
     <string name="medication_photo_title">Фото лекарства</string>
     <string name="minutes_unit">минут</string>
     <string name="splash_tagline">Ваш помощник по приёму лекарств</string>

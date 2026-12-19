@@ -9,7 +9,6 @@
     <string name="sub2">Alarm ne zaman çalsın?</string>
     <string name="Salva">Kaydet</string>
     <string name="set_t_2">Adınızı Düzenleyin</string>
-    <string name="set_t_6">Uygulama Sürümü</string>
     <string name="sub7">Sıradaki Alarm</string>
     <string name="today">Bugün</string>
     <string name="tomorrow">Yarın</string>
@@ -45,23 +44,13 @@
     <string name="forever">Sürekli</string>
     <string name="finoal">Tarihe kadar:</string>
     <string name="treatment_until_title">Bitiş Tarihli</string>
-    <string name="treatment_forever_badge">Hatırlatıcının bir bitiş tarihi yok.</string>
     <string name="treatment_duration_days">%1$d gün</string>
-    <string name="treatment_duration_today">Bugün</string>
-    <string name="treatment_duration_tomorrow">Yarın</string>
     <string name="set_t_8">Zil Sesini Değiştir</string>
     <string name="selectTone">Zil sesini seçin</string>
     <string name="default_sound_title">Varsayılan ses</string>
     <string name="system_alarm_sound">Sistem alarmı</string>
     <string name="dialog_cancel">İptal</string>
     <string name="allDays">Her gün</string>
-    <string name="none_days">Hiçbiri</string>
-    <string name="toggle_all_days">Tümü</string>
-    <string name="toggle_none_days">Hiçbiri</string>
-    <string name="set_t_9">Titreşimli Sessiz</string>
-    <string name="set_s_9">Sessiz profilde alarm sesini kapatın</string>
-    <string name="set_t_10">Sessizde Titreşim</string>
-    <string name="set_s_10">Her zaman titret</string>
     <string name="faq1">Alarm neden çalmıyor?</string>
     <string name="faq1_a">⏰ Saat ve günler: alarmın etkin, süresi dolmamış ve doğru günlere ayarlı olduğundan emin olun.
 
@@ -84,7 +73,6 @@
     <string name="alarmDuration">Alarm süresi</string>
     <string name="newText">Yeni</string>
     <string name="gallery">Galeri</string>
-    <string name="shutdown_dialog_m">Uygulamadan çıkmak istediğinize emin misiniz?</string>
     <string name="error">Hata</string>
     <string name="notification_subtitle">Açmak için dokunun</string>
     <string name="nessun_promemoria_disponibile">Kayıtlı hatırlatıcı yok</string>
@@ -94,7 +82,6 @@
     <string name="empty_name_error">İsim boş bırakılamaz</string>
     <string name="buy_me_a_coffee_description">Bu uygulama size yardımcı oluyorsa, geliştirmeyi desteklemek için bağışta bulunabilirsiniz.</string>
     <string name="tts_reminder_text">%1$s alma vakti geldi</string>
-    <string name="voice_input">Sesle giriş</string>
     <string name="language_setting_title">Uygulama Dili</string>
     <string name="im_ok">İyiyim</string>
     <string name="im_ok_status_msg">Merhaba! İyiyim, her şey yolunda!</string>
@@ -105,8 +92,6 @@
     <string name="im_ok_banner_subtitle">İyi olduğunuzu bildirmek için dokunun!</string>
     <string name="no_connected_contacts_title">Bağlı Kişi Yok</string>
     <string name="no_connected_contacts_msg">Durum paylaşmak için önce bir SOS kişisi bağlayın.</string>
-    <string name="connection_request">Bağlantı İsteği</string>
-    <string name="connection_request_msg">%s kişisinden SOS uyarıları almak istiyor musunuz?</string>
     <string name="no_day_selected">Gün seçilmedi</string>
     <string name="your_secret_code">PIN Kodunuzu Paylaşın</string>
     <string name="share">Paylaş</string>
@@ -135,7 +120,6 @@
     <string name="sos_menu_simulate">Alarmı Simüle Et</string>
     <string name="sos_self_connection_error_msg">Kendi PIN kodunuzla bağlantı kuramazsınız.</string>
     <string name="sos_self_connection_error_title">Geçersiz Bağlantı</string>
-    <string name="fall_sensitivity_summary">Düşme algılama hassasiyetini belirleyin</string>
     <string name="buy_me_a_coffee">Bana bir kahve ısmarlamak ister misiniz?</string>
     <string name="start_app">PillSOS\'yi Başlat</string>
     <string name="whatsnew">Yenilikler</string>
@@ -165,7 +149,6 @@
     <string name="onboarding_notifications_subtitle">PillSOS\'yi en yüksek güvenilirlikle kullanmak için ipuçları ve ayarlar.</string>
     <string name="onboarding_battery_title">Alarm ve Bildirim Güvenilirliği</string>
     <string name="onboarding_battery_desc">Ekran kapalıyken bile güvenilir alarmlar</string>
-    <string name="onboarding_sos_desc">SOS ve mesaj gönderip almak için sevdiklerinizi bağlayın.</string>
     <string name="rate_me_title">PillSOS\'yi beğendiniz mi?</string>
     <string name="rate_me_desc">Desteğiniz uygulamanın ücretsiz, güvenilir ve güncel kalmasına yardımcı olur.</string>
     <string name="rate_me_excellent_title">Harika! ⭐ Bir değerlendirme bırakmak ister misiniz?</string>
@@ -183,8 +166,6 @@
     <string name="battery_prompt_dialog_desc">Alarmların zamanında çalması için PillSOS\'nin pil kısıtlamalarını kaldırın.</string>
     <string name="open_device_settings">%1$s Ayarlarını Aç</string>
     <string name="configure">Yapılandır</string>
-    <string name="onboarding_battery_unrestricted">Pil Kısıtlamasız</string>
-    <string name="onboarding_battery_disable_restrictions">Kısıtlamaları Kaldır</string>
     <string name="rateme_touch_stars">Puanlamak için yıldızlara dokunun</string>
     <string name="rateme_select_rating">Puan seçin</string>
     <string name="rateme_help_us_improve">PillSOS\'yi daha iyi hale getirmemize yardım edin!</string>
@@ -214,7 +195,6 @@
     <string name="fall_detected_sms_format">🚨 Düşme uyarısı! %1$s yardıma ihtiyaç duyabilir.</string>
     <string name="otp_must_be_6_digits">PIN tam olarak 6 haneli olmalıdır</string>
     <string name="otp_verifying">PIN doğrulanıyor...</string>
-    <string name="sos_request_sent_title">İstek Gönderildi</string>
     <string name="sos_waiting_approval">Kişinin onaylaması bekleniyor...</string>
     <string name="sos_connected_receive_from">Bağlandı: %1$s kişisinden SOS alıyorsunuz</string>
     <string name="sos_request_rejected_title">İstek Reddedildi</string>
@@ -240,8 +220,6 @@
     <string name="onboarding_change_photo_hint">Fotoğrafı değiştirmek için dokunun</string>
     <string name="onboarding_btn_continue">Devam Et</string>
     <string name="onboarding_badge_recommended">ÖNERİLEN</string>
-    <string name="onboarding_badge_optional">İSTEĞE BAĞLI</string>
-    <string name="whatsnew_subtitle">Bu sürümdeki yenilikler ve geliştirmeler</string>
     <string name="whatsnew_feat1_title">20 Dil ve Lehçe</string>
     <string name="whatsnew_feat2_title">SOS Koruma Ağı</string>
     <string name="whatsnew_feat3_title">Yeni Arayüz</string>
@@ -250,8 +228,6 @@
     <string name="menu_settings">Ayarlar</string>
     <string name="menu_coffee">Kahve</string>
     <string name="menu_help">Yardım</string>
-    <string name="snooze_decrease">Erteleme süresini azalt</string>
-    <string name="snooze_increase">Erteleme süresini artır</string>
     <!-- About & Privacy -->
     <string name="about_app_title">PillSOS Hakkında</string>
     <string name="about_app_summary">Sürüm %1$s • Katkıda bulunanlar ve yasal</string>
@@ -269,14 +245,11 @@ PillSOS, sevdiklerinizle ilaç takibi ve karşılıklı güvenlik için günlük
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">İlaç Hatırlatıcıları</string>
     <string name="onboarding_perm_notif_desc">İlaç vakitlerinde tam zamanında sesli uyarılar</string>
-    <string name="onboarding_perm_notif_enable">Bildirimleri Etkinleştir</string>
-    <string name="onboarding_perm_notif_enabled">Bildirimler Etkin</string>
     <string name="notifications_disabled_banner_title">Bildirimler Devre Dışı</string>
     <string name="notifications_disabled_banner_desc">İlaç hatırlatıcılarınızı kaçırmamak için bildirimleri açın.</string>
     <string name="notifications_disabled_banner_action">Şimdi Etkinleştir</string>
     <string name="fall_alert_title">🚨 Olası Düşme Algılandı!</string>
     <string name="fall_alert_subtitle">Müdahale etmezseniz otomatik bir SOS gönderilecektir</string>
-    <string name="fall_alert_notification_countdown">Acil durum SOS %1$d saniye içinde gönderiliyor…</string>
     <string name="fall_alert_cancel_btn">İYİYİM</string>
     <string name="fall_alert_send_now_btn">İmdat!</string>
     <string name="fall_alert_cancelled_msg">Düşme alarmı iptal edildi. SOS gönderilmedi.</string>
@@ -297,7 +270,6 @@ PillSOS, sevdiklerinizle ilaç takibi ve karşılıklı güvenlik için günlük
     <string name="sos_disconnect_btn">Kaldır</string>
     <string name="sos_waiting_approval_hint">Kişi isteği kendi cihazında onaylamalıdır. Yanıt verdiğinde bir bildirim alacaksınız.</string>
     <string name="sos_pin_validity_hint">5 dakika boyunca geçerlidir</string>
-    <string name="sos_peer_not_paired_toast">%1$s artık diğer cihazda bağlı görünmüyor.</string>
     <string name="sos_contact_disconnected_offline_toast">Kişi bağlantısı kesildi. Bağlantı yeniden sağlandığında senkronize edilecektir.</string>
     <string name="sos_request_expired">Bağlantı isteğinin süresi doldu</string>
     <string name="sos_missed_alarm_format">🚨 DİKKAT! %1$s şu ilacı aldığını onaylamadı: %2$s 💊. PillSOS tarafından otomatik SOS uyarısı gönderildi</string>
@@ -307,8 +279,6 @@ PillSOS, sevdiklerinizle ilaç takibi ve karşılıklı güvenlik için günlük
     <string name="time_picker_subtitle">Saat ve dakikayı seçmek için kaydırın</string>
     <string name="time_picker_confirm">Onayla</string>
     <string name="alarm_duration_dialog_desc">SOS uyarısı gönderilmeden önce alarmın maksimum çalma süresi:</string>
-    <string name="days_everyday_badge">Bu hatırlatıcı her gün çalacaktır.</string>
-    <string name="days_mode_custom">Belirli günler</string>
     <string name="medication_photo_title">İlaç fotoğrafı</string>
     <string name="minutes_unit">dakika</string>
     <string name="splash_tagline">İlaç hatırlatıcı asistanınız</string>

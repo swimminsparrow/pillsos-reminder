@@ -9,7 +9,6 @@
     <string name="sub1">您的药物名称是什么？</string>
     <string name="Salva">保存</string>
     <string name="set_t_2">修改您的姓名</string>
-    <string name="set_t_6">应用版本</string>
     <string name="sub7">下一个闹钟</string>
     <string name="today">今天</string>
     <string name="tomorrow">明天</string>
@@ -42,22 +41,12 @@
     <string name="forever">永久</string>
     <string name="finoal">直到：</string>
     <string name="treatment_until_title">指定结束日期</string>
-    <string name="treatment_forever_badge">此提醒没有结束日期。</string>
     <string name="treatment_duration_days">%1$d 天</string>
-    <string name="treatment_duration_today">今天</string>
-    <string name="treatment_duration_tomorrow">明天</string>
     <string name="dialog_t_3">已存在！</string>
     <string name="set_t_8">更改闹钟铃声</string>
     <string name="selectTone">选择铃声</string>
     <string name="dialog_cancel">取消</string>
     <string name="allDays">每天</string>
-    <string name="none_days">无</string>
-    <string name="toggle_all_days">全选</string>
-    <string name="toggle_none_days">清空</string>
-    <string name="set_t_9">请勿打扰模式</string>
-    <string name="set_s_9">音量不会自动增加</string>
-    <string name="set_t_10">震动</string>
-    <string name="set_s_10">启用或禁用震动</string>
     <string name="faq1">为什么闹钟没有响？</string>
     <string name="faq2">如何调节音量？</string>
     <string name="faq2_a">在设置中可以找到“通知音量”。</string>
@@ -80,7 +69,6 @@
     <string name="alarmDuration">闹钟时长</string>
     <string name="newText">新建</string>
     <string name="gallery">图库</string>
-    <string name="shutdown_dialog_m">PillSOS 需要这些权限才能正常工作。请重启应用以授予权限。</string>
     <string name="error">错误</string>
     <string name="notification_subtitle">默默守护您的健康</string>
     <string name="nessun_promemoria_disponibile">暂无提醒</string>
@@ -91,15 +79,12 @@
     <string name="buy_me_a_coffee">愿意请我喝杯咖啡吗？</string>
     <string name="buy_me_a_coffee_description">如果此应用对您有所帮助，欢迎打赏支持</string>
     <string name="tts_reminder_text">到了服用 %1$s 的时间了</string>
-    <string name="voice_input">语音输入</string>
     <string name="language_setting_title">应用语言</string>
     <string name="im_ok">我很好</string>
     <string name="im_ok_status_msg">我感觉很好！一切都好。</string>
     <string name="im_ok_sent">“我很好”消息已成功发送！</string>
     <string name="im_ok_banner_title">想要让家人安心吗？</string>
     <string name="im_ok_banner_subtitle">点击报平安，告诉他们你一切都好！</string>
-    <string name="connection_request">连接请求</string>
-    <string name="connection_request_msg">您要接收来自用户 %s 的 SOS 吗？</string>
     <string name="no_day_selected">未选择日期</string>
     <string name="your_secret_code">分享您的 PIN 码</string>
     <string name="share">分享</string>
@@ -130,7 +115,6 @@
 
 请与受信任的联系人共享此代码，以便他们监视您的警报。</string>
     <string name="sos_self_connection_error_title">个人PIN码</string>
-    <string name="fall_sensitivity_summary">撞击阈值：%s G</string>
     <string name="start_app">启动 PillSOS</string>
     <string name="system_alarm_sound">系统闹钟</string>
     <string name="default_sound_title">%1$s（默认）</string>
@@ -161,7 +145,6 @@
     <string name="onboarding_notifications_subtitle">提示与设置，让您以最高可靠性开始使用 PillSOS。</string>
     <string name="onboarding_battery_title">闹钟与通知可靠性</string>
     <string name="onboarding_battery_desc">确保锁屏或熄屏时闹钟正常响铃</string>
-    <string name="onboarding_sos_desc">连接您的亲友，以便发送或接收求救信号和消息。</string>
     <string name="rate_me_title">喜欢 PillSOS 吗？</string>
     <string name="rate_me_desc">您的支持有助于我们保持应用免费、稳定且持续更新。</string>
     <string name="rate_me_excellent_title">太棒了！⭐ 可以给我们留个好评吗？</string>
@@ -179,8 +162,6 @@
     <string name="battery_prompt_dialog_desc">为确保闹钟和SOS通知准时响铃，请选择“无限制”以停用电池限制。</string>
     <string name="open_device_settings">打开 %1$s 设置</string>
     <string name="configure">配置</string>
-    <string name="onboarding_battery_unrestricted">电池无限制</string>
-    <string name="onboarding_battery_disable_restrictions">停用电池限制</string>
     <string name="rateme_touch_stars">点击星星进行评分</string>
     <string name="rateme_select_rating">选择评分</string>
     <string name="rateme_help_us_improve">帮助我们改进</string>
@@ -210,7 +191,6 @@
     <string name="fall_detected_sms_format">紧急情况：%1$s 可能已跌倒！</string>
     <string name="otp_must_be_6_digits">请输入完整的6位验证码</string>
     <string name="otp_verifying">正在验证OTP...</string>
-    <string name="sos_request_sent_title">请求已发送</string>
     <string name="sos_waiting_approval">等待 %1$s 的批准...</string>
     <string name="sos_connected_receive_from">您现在将收到来自 %1$s 的SOS通知</string>
     <string name="sos_request_rejected_title">请求被拒绝</string>
@@ -242,8 +222,6 @@
     <string name="onboarding_change_photo_hint">点击更换照片</string>
     <string name="onboarding_btn_continue">继续</string>
     <string name="onboarding_badge_recommended">推荐</string>
-    <string name="onboarding_badge_optional">可选</string>
-    <string name="whatsnew_subtitle">此版本的新功能与改进</string>
     <string name="whatsnew_feat1_title">20种语言与方言</string>
     <string name="whatsnew_feat2_title">SOS紧急保护网络</string>
     <string name="whatsnew_feat3_title">全新界面</string>
@@ -252,8 +230,6 @@
     <string name="menu_settings">设置</string>
     <string name="menu_coffee">咖啡</string>
     <string name="menu_help">帮助</string>
-    <string name="snooze_decrease">减少稍后提醒时间</string>
-    <string name="snooze_increase">增加稍后提醒时间</string>
     <!-- About & Privacy -->
     <string name="about_app_title">关于 PillSOS</string>
     <string name="about_app_summary">版本 %1$s • 致谢与法律信息</string>
@@ -271,14 +247,11 @@ PillSOS 是您日常服药管理以及与亲友守望相助的贴心守护者。
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">服药提醒通知</string>
     <string name="onboarding_perm_notif_desc">在准确定时接收服药闹钟提醒</string>
-    <string name="onboarding_perm_notif_enable">开启通知权限</string>
-    <string name="onboarding_perm_notif_enabled">通知已开启</string>
     <string name="notifications_disabled_banner_title">通知已停用</string>
     <string name="notifications_disabled_banner_desc">开启通知以免遗漏重要的服药提醒。</string>
     <string name="notifications_disabled_banner_action">立即开启</string>
     <string name="fall_alert_title">🚨 检测到可能的跌倒！</string>
     <string name="fall_alert_subtitle">如果您不回应，将自动发送求救 SOS</string>
-    <string name="fall_alert_notification_countdown">%1$d 秒后发送紧急 SOS…</string>
     <string name="fall_alert_cancel_btn">我没事</string>
     <string name="fall_alert_send_now_btn">救命！</string>
     <string name="fall_alert_cancelled_msg">跌倒警报已取消。未发送 SOS。</string>
@@ -299,7 +272,6 @@ PillSOS 是您日常服药管理以及与亲友守望相助的贴心守护者。
     <string name="sos_disconnect_btn">移除</string>
     <string name="sos_waiting_approval_hint">联系人必须在其设备上批准请求。对方回应时您会收到通知。</string>
     <string name="sos_pin_validity_hint">5 分钟内有效</string>
-    <string name="sos_peer_not_paired_toast">%1$s 在另一台设备上已断开连接。</string>
     <string name="sos_contact_disconnected_offline_toast">联系人已断开。网络恢复后将自动同步。</string>
     <string name="sos_request_expired">连接请求已过期</string>
     <string name="sos_missed_alarm_format">🚨 警告！%1$s 未确认服用：%2$s 💊。由 PillSOS 自动发送求救警报</string>
@@ -309,8 +281,6 @@ PillSOS 是您日常服药管理以及与亲友守望相助的贴心守护者。
     <string name="time_picker_subtitle">滚动选择小时和分钟</string>
     <string name="time_picker_confirm">确认</string>
     <string name="alarm_duration_dialog_desc">发送 SOS 警报前闹钟最长响铃时间：</string>
-    <string name="days_everyday_badge">此提醒将每天响铃。</string>
-    <string name="days_mode_custom">特定日期</string>
     <string name="medication_photo_title">药物照片</string>
     <string name="minutes_unit">分钟</string>
     <string name="splash_tagline">您的用药提醒助手</string>

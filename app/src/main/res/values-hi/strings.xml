@@ -9,7 +9,6 @@
     <string name="sub2">अलार्म कब बजना चाहिए?</string>
     <string name="Salva">सहेजें</string>
     <string name="set_t_2">अपना नाम बदलें</string>
-    <string name="set_t_6">ऐप संस्करण</string>
     <string name="sub7">अगला अलार्म</string>
     <string name="today">आज</string>
     <string name="tomorrow">कल</string>
@@ -45,23 +44,13 @@
     <string name="forever">हमेशा के लिए</string>
     <string name="finoal">तक:</string>
     <string name="treatment_until_title">समाप्ति तिथि तक</string>
-    <string name="treatment_forever_badge">इस रिमाइंडर की कोई समाप्ति तिथि नहीं है।</string>
     <string name="treatment_duration_days">%1$d दिन</string>
-    <string name="treatment_duration_today">आज</string>
-    <string name="treatment_duration_tomorrow">कल</string>
     <string name="set_t_8">रिंगटोन बदलें</string>
     <string name="selectTone">रिंगटोन चुनें</string>
     <string name="default_sound_title">डिफ़ॉल्ट ध्वनि</string>
     <string name="system_alarm_sound">सिस्टम अलार्म</string>
     <string name="dialog_cancel">रद्द करें</string>
     <string name="allDays">हर दिन</string>
-    <string name="none_days">कोई नहीं</string>
-    <string name="toggle_all_days">सभी</string>
-    <string name="toggle_none_days">कोई नहीं</string>
-    <string name="set_t_9">कंपन के साथ मूक</string>
-    <string name="set_s_9">मूक मोड में अलार्म टोन बंद करें</string>
-    <string name="set_t_10">मूक मोड में कंपन</string>
-    <string name="set_s_10">हमेशा कंपन करें</string>
     <string name="faq1">अलार्म क्यों नहीं बज रहा है?</string>
     <string name="faq1_a">⏰ समय और दिन जांचें: सुनिश्चित करें कि अलार्म सक्रिय है, समाप्त नहीं हुआ है और सही दिनों के लिए सेट है।
 
@@ -84,7 +73,6 @@
     <string name="alarmDuration">अलार्म अवधि</string>
     <string name="newText">नया</string>
     <string name="gallery">गैलरी</string>
-    <string name="shutdown_dialog_m">क्या आप वाकई ऐप बंद करना चाहते हैं?</string>
     <string name="error">त्रुटि</string>
     <string name="notification_subtitle">खोलने के लिए टैप करें</string>
     <string name="nessun_promemoria_disponibile">कोई रिमाइंडर मौजूद नहीं है</string>
@@ -94,7 +82,6 @@
     <string name="empty_name_error">नाम खाली नहीं हो सकता</string>
     <string name="buy_me_a_coffee_description">यदि यह ऐप आपके काम आता है, तो आप विकास में सहायता के लिए दान कर सकते हैं।</string>
     <string name="tts_reminder_text">%1$s लेने का समय हो गया है</string>
-    <string name="voice_input">ध्वनि इनपुट</string>
     <string name="language_setting_title">ऐप की भाषा</string>
     <string name="im_ok">मैं ठीक हूँ</string>
     <string name="im_ok_status_msg">नमस्ते! मैं ठीक हूँ, सब कुछ सामान्य है!</string>
@@ -105,8 +92,6 @@
     <string name="im_ok_banner_subtitle">यह बताने के लिए टैप करें कि आप ठीक हैं!</string>
     <string name="no_connected_contacts_title">कोई संपर्क जुड़ा नहीं है</string>
     <string name="no_connected_contacts_msg">स्थिति साझा करने के लिए पहले एक SOS संपर्क जोड़ें।</string>
-    <string name="connection_request">कनेक्शन अनुरोध</string>
-    <string name="connection_request_msg">क्या आप %s से SOS अलर्ट प्राप्त करना चाहते हैं?</string>
     <string name="no_day_selected">कोई दिन नहीं चुना गया</string>
     <string name="your_secret_code">अपना पिन साझा करें</string>
     <string name="share">साझा करें</string>
@@ -135,7 +120,6 @@
     <string name="sos_menu_simulate">अलार्म का अनुकरण करें</string>
     <string name="sos_self_connection_error_msg">आप अपने स्वयं के पिन से कनेक्ट नहीं हो सकते।</string>
     <string name="sos_self_connection_error_title">अमान्य कनेक्शन</string>
-    <string name="fall_sensitivity_summary">गिरने का पता लगाने की संवेदनशीलता सेट करें</string>
     <string name="buy_me_a_coffee">क्या आप मुझे एक कॉफ़ी पिलाना चाहेंगे?</string>
     <string name="start_app">PillSOS शुरू करें</string>
     <string name="whatsnew">नया क्या है</string>
@@ -165,7 +149,6 @@
     <string name="onboarding_notifications_subtitle">PillSOS की पूर्ण विश्वसनीयता के लिए सुझाव और सेटिंग्स।</string>
     <string name="onboarding_battery_title">अलार्म और सूचनाओं की विश्वसनीयता</string>
     <string name="onboarding_battery_desc">स्क्रीन बंद होने पर भी अलार्म बजना सुनिश्चित करें</string>
-    <string name="onboarding_sos_desc">SOS और संदेश भेजने या प्राप्त करने के लिए अपने प्रियजनों को कनेक्ट करें।</string>
     <string name="rate_me_title">क्या आपको PillSOS पसंद है?</string>
     <string name="rate_me_desc">आपका समर्थन ऐप को मुफ्त और विश्वसनीय बनाए रखने में मदद करता है।</string>
     <string name="rate_me_excellent_title">शानदार! ⭐ क्या आप एक समीक्षा छोड़ना चाहेंगे?</string>
@@ -183,8 +166,6 @@
     <string name="battery_prompt_dialog_desc">समय पर अलार्म के लिए PillSOS हेतु बैटरी प्रतिबंध हटा दें।</string>
     <string name="open_device_settings">%1$s सेटिंग्स खोलें</string>
     <string name="configure">कॉन्फ़िगर करें</string>
-    <string name="onboarding_battery_unrestricted">बैटरी अप्रतिबंधित</string>
-    <string name="onboarding_battery_disable_restrictions">प्रतिबंध हटाएं</string>
     <string name="rateme_touch_stars">रेटिंग के लिए सितारों पर टैप करें</string>
     <string name="rateme_select_rating">रेटिंग चुनें</string>
     <string name="rateme_help_us_improve">PillSOS को बेहतर बनाने में मदद करें!</string>
@@ -214,7 +195,6 @@
     <string name="fall_detected_sms_format">🚨 गिरने का अलर्ट! %1$s को सहायता की आवश्यकता हो सकती है।</string>
     <string name="otp_must_be_6_digits">पिन ठीक 6 अंकों का होना चाहिए</string>
     <string name="otp_verifying">पिन सत्यापित किया जा रहा है...</string>
-    <string name="sos_request_sent_title">अनुरोध भेजा गया</string>
     <string name="sos_waiting_approval">संपर्क की स्वीकृति की प्रतीक्षा है...</string>
     <string name="sos_connected_receive_from">कनेक्टेड: आप %1$s से SOS प्राप्त कर रहे हैं</string>
     <string name="sos_request_rejected_title">अनुरोध अस्वीकृत</string>
@@ -240,8 +220,6 @@
     <string name="onboarding_change_photo_hint">फ़ोटो बदलने के लिए टैप करें</string>
     <string name="onboarding_btn_continue">जारी रखें</string>
     <string name="onboarding_badge_recommended">अनुशंसित</string>
-    <string name="onboarding_badge_optional">वैकल्पिक</string>
-    <string name="whatsnew_subtitle">इस संस्करण में नई सुविधाएँ और सुधार</string>
     <string name="whatsnew_feat1_title">20 भाषाएँ और बोलियाँ</string>
     <string name="whatsnew_feat2_title">SOS सुरक्षा नेटवर्क</string>
     <string name="whatsnew_feat3_title">नया इंटरफ़ेस</string>
@@ -250,8 +228,6 @@
     <string name="menu_settings">सेटिंग्स</string>
     <string name="menu_coffee">कॉफ़ी</string>
     <string name="menu_help">सहायता</string>
-    <string name="snooze_decrease">स्नूज़ समय घटाएं</string>
-    <string name="snooze_increase">स्नूज़ समय बढ़ाएं</string>
     <!-- About & Privacy -->
     <string name="about_app_title">PillSOS के बारे में</string>
     <string name="about_app_summary">संस्करण %1$s • आभार और कानूनी जानकारी</string>
@@ -269,14 +245,11 @@ PillSOS आपकी दवा प्रबंधन और अपनों क�
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">दवा रिमाइंडर</string>
     <string name="onboarding_perm_notif_desc">सही समय पर दवा लेने के लिए अलार्म प्राप्त करें</string>
-    <string name="onboarding_perm_notif_enable">सूचनाएं चालू करें</string>
-    <string name="onboarding_perm_notif_enabled">सूचनाएं सक्रिय हैं</string>
     <string name="notifications_disabled_banner_title">सूचनाएं बंद हैं</string>
     <string name="notifications_disabled_banner_desc">दवा का समय न चूकें, इसके लिए सूचनाएं चालू करें।</string>
     <string name="notifications_disabled_banner_action">अभी चालू करें</string>
     <string name="fall_alert_title">🚨 संभावित गिरावट का पता चला!</string>
     <string name="fall_alert_subtitle">यदि आप जवाब नहीं देते हैं तो स्वचालित एसओएस भेजा जाएगा</string>
-    <string name="fall_alert_notification_countdown">%1$d सेकंड में आपातकालीन एसओएस भेजा जा रहा है…</string>
     <string name="fall_alert_cancel_btn">मैं ठीक हूँ</string>
     <string name="fall_alert_send_now_btn">मदद!</string>
     <string name="fall_alert_cancelled_msg">गिरावट अलर्ट रद्द कर दिया गया। कोई एसओएस नहीं भेजा गया।</string>
@@ -297,7 +270,6 @@ PillSOS आपकी दवा प्रबंधन और अपनों क�
     <string name="sos_disconnect_btn">हटाएं</string>
     <string name="sos_waiting_approval_hint">संपर्क को अपने डिवाइस पर अनुरोध को मंज़ूरी देनी होगी। उनके जवाब देने पर आपको सूचना मिलेगी।</string>
     <string name="sos_pin_validity_hint">5 मिनट के लिए वैध</string>
-    <string name="sos_peer_not_paired_toast">%1$s अब दूसरे डिवाइस पर कनेक्ट नहीं है।</string>
     <string name="sos_contact_disconnected_offline_toast">संपर्क डिस्कनेक्ट हो गया। नेटवर्क बहाल होते ही डिस्कनेक्शन सिंक हो जाएगा।</string>
     <string name="sos_request_expired">कनेक्शन अनुरोध समाप्त हो गया है</string>
     <string name="sos_missed_alarm_format">🚨 चेतावनी! %1$s ने लेने की पुष्टि नहीं की है: %2$s 💊. PillSOS द्वारा स्वचालित एसओएस अलर्ट भेजा गया</string>
@@ -307,8 +279,6 @@ PillSOS आपकी दवा प्रबंधन और अपनों क�
     <string name="time_picker_subtitle">घंटे और मिनट चुनने के लिए स्क्रॉल करें</string>
     <string name="time_picker_confirm">पुष्टि करें</string>
     <string name="alarm_duration_dialog_desc">एसओएस अलर्ट भेजने से पहले अलार्म बजने का अधिकतम समय:</string>
-    <string name="days_everyday_badge">यह रिमाइंडर हर दिन बजेगा।</string>
-    <string name="days_mode_custom">विशिष्ट दिन</string>
     <string name="medication_photo_title">दवा की तस्वीर</string>
     <string name="minutes_unit">मिनट</string>
     <string name="splash_tagline">आपकी दवा का सहायक</string>

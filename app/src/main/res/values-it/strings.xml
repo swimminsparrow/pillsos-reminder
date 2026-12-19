@@ -10,7 +10,6 @@
     <string name="sub2">Orari promemoria</string>
     <string name="Salva">Salva</string>
     <string name="set_t_2">Modifica il tuo Nome</string>
-    <string name="set_t_6">Versione App</string>
     <string name="sub7">Prossimo allarme</string>
     <string name="today">Oggi</string>
     <string name="tomorrow">Domani</string>
@@ -47,28 +46,16 @@
     <string name="forever">Per Sempre</string>
     <string name="finoal">Fino Al:</string>
     <string name="treatment_until_title">Data di fine</string>
-    <string name="treatment_forever_badge">Il promemoria non ha una data di fine.</string>
     <string name="treatment_duration_days">%1$d giorni</string>
-    <string name="treatment_duration_today">Oggi</string>
-    <string name="treatment_duration_tomorrow">Domani</string>
     <string name="set_t_8">Cambia Suoneria</string>
     <string name="selectTone">Seleziona Suoneria</string>
     <string name="default_sound_title">%1$s (Predefinito)</string>
     <string name="system_alarm_sound">Allarme di sistema</string>
     <string name="dialog_cancel">Annulla</string>
     <string name="allDays">Tutti i Giorni</string>
-    <string name="none_days">Nessuno</string>
-    <string name="days_mode_custom">Giorni specifici</string>
-    <string name="days_everyday_badge">Il promemoria suonerà tutti i giorni.</string>
     <string name="time_picker_title">Imposta Orario</string>
     <string name="time_picker_subtitle">Scorri per selezionare ora e minuti</string>
     <string name="time_picker_confirm">Conferma</string>
-    <string name="toggle_all_days">Tutti</string>
-    <string name="toggle_none_days">Nessuno</string>
-    <string name="set_t_9">Modalità Non Disturbare</string>
-    <string name="set_s_9">Il volume della notifica non verrà aumentato automaticamente</string>
-    <string name="set_t_10">Vibrazione</string>
-    <string name="set_s_10">Attiva o Disattiva Vibrazione</string>
     <string name="faq1">Perché la sveglia non suona?</string>
     <string name="faq1_a">"⏰ Orari e giorni: verifica che la sveglia sia attiva, non scaduta e impostata nei giorni giusti.
 
@@ -91,7 +78,6 @@
     <string name="alarmDuration">Durata Allarme</string>
     <string name="newText">Nuova</string>
     <string name="gallery">Galleria</string>
-    <string name="shutdown_dialog_m">PillSOS ha bisogno di questi permessi per funzionare correttamente. Riavvia PillSOS per abilitarli.</string>
     <string name="error">Errore</string>
     <string name="notification_subtitle">mi prendo cura di te</string>
     <string name="protection_service_both">Rete SOS e rilevamento cadute attivi</string>
@@ -107,7 +93,6 @@
     <string name="empty_name_error">Inserisci il tuo nome prima di procedere</string>
     <string name="buy_me_a_coffee_description">Se questa applicazione ti aiuta, puoi fare una donazione libera per supportare il progetto.</string>
     <string name="tts_reminder_text">È ora di prendere %1$s</string>
-    <string name="voice_input">Inserimento vocale</string>
     <string name="language_setting_title">Lingua dell\'App</string>
     <string name="im_ok">Sto Bene</string>
     <string name="im_ok_status_msg">💚 Ciao! Sto bene, tutto a posto! 😊</string>
@@ -118,8 +103,6 @@
     <string name="im_ok_banner_subtitle">Tocca per dire che stai bene</string>
     <string name="no_connected_contacts_title">Nessun Contatto Connesso</string>
     <string name="no_connected_contacts_msg">Non hai contatti connessi a cui inviare notifiche SOS. Condividi il tuo PIN a 6 cifre per connettere un destinatario.</string>
-    <string name="connection_request">Richiesta connessione</string>
-    <string name="connection_request_msg">Vuoi ricevere gli SOS dall\'utente %s?</string>
     <string name="no_day_selected">Nessun Giorno Inserito</string>
     <string name="your_secret_code">Condividi il tuo PIN</string>
     <string name="share">Condividi</string>
@@ -142,7 +125,6 @@
     <string name="fall_detection_title">Rilevamento Cadute (Sperimentale)</string>
     <string name="fall_detection_summary">Usa l\'accelerometro per rilevare cadute e inviare un SOS.</string>
     <string name="fall_sensitivity_title">Sensibilità Caduta</string>
-    <string name="fall_sensitivity_summary">Soglia d\'impatto: %s G</string>
     <string name="fall_sensitivity_low">Bassa</string>
     <string name="fall_sensitivity_medium">Media (Consigliata)</string>
     <string name="fall_sensitivity_high">Alta</string>
@@ -190,7 +172,6 @@
     <string name="onboarding_notifications_subtitle">Consigli e impostazioni per iniziare a usare PillSOS con la massima affidabilità.</string>
     <string name="onboarding_battery_title">Ottimizzazione Batteria</string>
     <string name="onboarding_battery_desc">Garantisce gli allarmi anche a schermo spento</string>
-    <string name="onboarding_sos_desc">Collega i tuoi cari con crittografia end-to-end per inviare o ricevere avvisi SOS e notifiche di caduta.</string>
     <string name="rate_me_title">Ti piace PillSOS?</string>
     <string name="rate_me_desc">Il tuo supporto ci aiuta a mantenere l\'app gratuita, affidabile e sempre aggiornata.</string>
     <string name="rate_me_excellent_title">Eccellente! ⭐ Lasceresti una recensione?</string>
@@ -208,8 +189,6 @@
     <string name="battery_prompt_dialog_desc">Per garantire che le sveglie e le notifiche SOS suonino sempre puntualmente, disattiva le limitazioni della batteria per PillSOS selezionando \'Senza restrizioni\'.</string>
     <string name="open_device_settings">Apri impostazioni %1$s</string>
     <string name="configure">Configura</string>
-    <string name="onboarding_battery_unrestricted">Batteria Senza Restrizioni</string>
-    <string name="onboarding_battery_disable_restrictions">Disattiva Restrizioni Batteria</string>
     <string name="rateme_touch_stars">Tocca le stelle per valutare</string>
     <string name="rateme_select_rating">Seleziona una valutazione</string>
     <string name="rateme_help_us_improve">Aiutaci a migliorare</string>
@@ -245,13 +224,11 @@
     <string name="fall_detected_sms_format">🚨 ALLARME CADUTA: %1$s potrebbe essere caduto/a! ⚠️ Messaggio SOS automatico inviato da PillSOS</string>
     <string name="fall_alert_title">🚨 Possibile Caduta Rilevata!</string>
     <string name="fall_alert_subtitle">Sarà inviato un SOS automaticamente se non intervieni</string>
-    <string name="fall_alert_notification_countdown">Invio SOS di emergenza tra %1$d secondi…</string>
     <string name="fall_alert_cancel_btn">STO BENE</string>
     <string name="fall_alert_send_now_btn">Aiuto!</string>
     <string name="fall_alert_cancelled_msg">Allarme caduta annullato. Nessun SOS inviato.</string>
     <string name="otp_must_be_6_digits">Inserisci un codice a 6 cifre completo</string>
     <string name="otp_verifying">Verifica OTP in corso...</string>
-    <string name="sos_request_sent_title">🤝 Richiesta Inviata</string>
     <string name="sos_waiting_approval">In attesa di approvazione da %1$s...</string>
     <string name="sos_connected_receive_from">🛡️ Protezione reciproca SOS attiva con %1$s</string>
     <string name="sos_request_rejected_title">Richiesta Rifiutata</string>
@@ -281,8 +258,6 @@
     <string name="onboarding_change_photo_hint">Tocca per cambiare foto</string>
     <string name="onboarding_btn_continue">Continua</string>
     <string name="onboarding_badge_recommended">CONSIGLIATO</string>
-    <string name="onboarding_badge_optional">OPZIONALE</string>
-    <string name="whatsnew_subtitle">Novità di questa versione</string>
     <string name="whatsnew_feat1_title">20 Lingue e Dialetti</string>
     <string name="whatsnew_feat2_title">Invio SOS</string>
     <string name="whatsnew_feat3_title">Nuova Interfaccia</string>
@@ -291,8 +266,6 @@
     <string name="menu_settings">Impostazioni</string>
     <string name="menu_coffee">Caffè</string>
     <string name="menu_help">Aiuto</string>
-    <string name="snooze_decrease">Diminuisci tempo snooze</string>
-    <string name="snooze_increase">Aumenta tempo snooze</string>
 
     <!-- About & Privacy -->
     <string name="about_app_title">Informazioni su PillSOS</string>
@@ -314,8 +287,6 @@ PillSOS è uno strumento di supporto personale, NON un dispositivo medico certif
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">Notifiche</string>
     <string name="onboarding_perm_notif_desc">Suona all\'orario esatto per le tue medicine</string>
-    <string name="onboarding_perm_notif_enable">Abilita Notifiche</string>
-    <string name="onboarding_perm_notif_enabled">Notifiche Abilitate</string>
     <string name="notifications_disabled_banner_title">Notifiche disattivate</string>
     <string name="notifications_disabled_banner_desc">Attivale per non perdere i promemoria dei farmaci.</string>
     <string name="notifications_disabled_banner_action">Attiva ora</string>
@@ -323,7 +294,6 @@ PillSOS è uno strumento di supporto personale, NON un dispositivo medico certif
     <string name="sos_waiting_for_approval_notif">In attesa di approvazione da %1$s...</string>
     <string name="sos_connecting_notif_title">Connessione SOS</string>
     <string name="sos_waiting_approval_hint">Il contatto deve approvare la richiesta sul proprio dispositivo. Riceverai una notifica quando risponde.</string>
-    <string name="sos_peer_not_paired_toast">%1$s non risulta più collegato sull\'altro dispositivo.</string>
     <string name="sos_channel_name">Messaggi e Stato SOS</string>
     <string name="notification_channel_reminders">Promemoria Farmaci</string>
     <string name="notification_channel_sos_emergency">Allarmi Emergenza SOS Ricevuti</string>
@@ -341,8 +311,6 @@ PillSOS è uno strumento di supporto personale, NON un dispositivo medico certif
     <!-- Overlay Permission Onboarding & Warning Banner -->
     <string name="onboarding_overlay_title">Sovrapposizione Schermo</string>
     <string name="onboarding_overlay_desc">Mostra l\'avviso a schermo intero in emergenza</string>
-    <string name="onboarding_overlay_enable">Attiva autorizzazione</string>
-    <string name="onboarding_overlay_enabled">Autorizzazione concessa</string>
     <string name="overlay_disabled_banner_title">Visualizzazione sopra altre app</string>
     <string name="overlay_disabled_banner_desc">Necessario per la funzione Rilevamento Cadute</string>
     <string name="overlay_disabled_banner_action">Attiva ora</string>
@@ -366,13 +334,9 @@ PillSOS è uno strumento di supporto personale, NON un dispositivo medico certif
     <string name="schedule_every_x_days">Ogni %d giorni</string>
     <string name="schedule_cycle_summary">%1$d gg assunzione, %2$d gg pausa</string>
     <string name="schedule_mode_everyday">Tutti i giorni</string>
-    <string name="schedule_mode_everyday_desc">Assumi il farmaco ogni giorno</string>
     <string name="schedule_mode_weekdays">Giorni della settimana</string>
-    <string name="schedule_mode_weekdays_desc">Scegli giorni specifici (es. Lun, Mer, Ven)</string>
     <string name="schedule_mode_interval">Ogni X giorni</string>
-    <string name="schedule_mode_interval_desc">A giorni alterni, ogni 3 giorni, ecc.</string>
     <string name="schedule_mode_cycle">Ciclo (Assunzione e pausa)</string>
-    <string name="schedule_mode_cycle_desc">es. 10 gg assunzione, 5 gg pausa o 21/7</string>
     <string name="interval_repeat_every">Ripeti ogni</string>
     <string name="interval_days_unit">giorni</string>
     <string name="cycle_intake_days">Giorni di assunzione</string>

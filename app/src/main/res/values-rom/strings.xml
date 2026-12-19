@@ -9,7 +9,6 @@
     <string name="sub2">Quanno devo da sonà?</string>
     <string name="Salva">Sarva</string>
     <string name="set_t_2">Cangia er Nome tuo</string>
-    <string name="set_t_6">Versione de l\'App</string>
     <string name="sub7">Prossimo allarme</string>
     <string name="today">Oggi</string>
     <string name="tomorrow">Domani</string>
@@ -45,23 +44,13 @@
     <string name="forever">Pe Sèmpre</string>
     <string name="finoal">Fino Ar:</string>
     <string name="treatment_until_title">A Scadenza</string>
-    <string name="treatment_forever_badge">Er promemoria nun c\'ha \'na data de fine.</string>
     <string name="treatment_duration_days">%1$d giorni</string>
-    <string name="treatment_duration_today">Oggi</string>
-    <string name="treatment_duration_tomorrow">Domani</string>
     <string name="set_t_8">Cangia la Soneria</string>
     <string name="selectTone">Sceji la soneria</string>
     <string name="default_sound_title">Suono normale</string>
     <string name="system_alarm_sound">Allarme de sistema</string>
     <string name="dialog_cancel">Lassa perde</string>
     <string name="allDays">Tutti i giorni</string>
-    <string name="none_days">Nessuno</string>
-    <string name="toggle_all_days">Tutti</string>
-    <string name="toggle_none_days">Nessuno</string>
-    <string name="set_t_9">Silenzioso co Vibrazione</string>
-    <string name="set_s_9">Leva er suono quanno er telefono sta zitto</string>
-    <string name="set_t_10">Vibrazione pura</string>
-    <string name="set_s_10">Fa\' vibrà sempre</string>
     <string name="faq1">Perché la sveja nun sona?</string>
     <string name="faq1_a">"⏰ Orari e giorni: controlla che la sveja sia attiva, nun sia scaduta e impostata ne' giorni giusti.
 
@@ -84,7 +73,6 @@
     <string name="alarmDuration">Quanto sona</string>
     <string name="newText">Novo</string>
     <string name="gallery">Gallerìa</string>
-    <string name="shutdown_dialog_m">Vòi davero uscì da l\'app?</string>
     <string name="error">Errore</string>
     <string name="notification_subtitle">Tocca pe aprì</string>
     <string name="nessun_promemoria_disponibile">Nisun promemoria presente</string>
@@ -95,7 +83,6 @@
     <string name="empty_name_error">Er nome nun po\' stà vòto</string>
     <string name="buy_me_a_coffee_description">Se st\'app te serve e te piace, pòi offrisse \'n caffè pe sostené er progetto.</string>
     <string name="tts_reminder_text">È ora de pijà %1$s</string>
-    <string name="voice_input">Inserimento a voce</string>
     <string name="language_setting_title">Lingua de l\'App</string>
     <string name="im_ok">Sto Bòno</string>
     <string name="im_ok_status_msg">Ciao! Sto bòno, tutto a posto!</string>
@@ -106,8 +93,6 @@
     <string name="im_ok_banner_subtitle">Tocca pe di\' che stai bene!</string>
     <string name="no_connected_contacts_title">Nessun Contatto Collegato</string>
     <string name="no_connected_contacts_msg">Collega prima \'n contatto SOS pe condivide i messaggi.</string>
-    <string name="connection_request">Richiesta de Collegamento</string>
-    <string name="connection_request_msg">Vòi riceve l\'allarmi SOS da %s?</string>
     <string name="no_day_selected">Nessun giorno scelto</string>
     <string name="your_secret_code">Condividi er PIN tuo</string>
     <string name="share">Condividi</string>
@@ -136,7 +121,6 @@
     <string name="sos_menu_simulate">Simula Allarme</string>
     <string name="sos_self_connection_error_msg">Nun te pòi collegà cor PIN tuo stesso.</string>
     <string name="sos_self_connection_error_title">Collegamento nun valido</string>
-    <string name="fall_sensitivity_summary">Imposta quanto deve da esse forte er botto pe fa partì l\'allarme</string>
     <string name="buy_me_a_coffee">Te va d\'offrimme \'n caffè?</string>
     <string name="start_app">Inizia PillSOS</string>
     <string name="whatsnew">Novità</string>
@@ -167,7 +151,6 @@
     <string name="onboarding_notifications_subtitle">Consigli e dritte pe usà PillSOS co la massima precisione.</string>
     <string name="onboarding_battery_title">Affidabbilità de Sveje e Notifiche</string>
     <string name="onboarding_battery_desc">Fa sonà l\'allarmi pure a schermo spento</string>
-    <string name="onboarding_sos_desc">Collega i parenti tui pe mannà o riceve SOS e messaggi.</string>
     <string name="rate_me_title">Te piace PillSOS?</string>
     <string name="rate_me_desc">Er supporto tuo ce serve pe mantene l\'app aggratis, sicura e sempre agiornata.</string>
     <string name="rate_me_excellent_title">Na bomba! ⭐ Te va de lassacce \'na recensione?</string>
@@ -185,8 +168,6 @@
     <string name="battery_prompt_dialog_desc">Pe fa sonà l\'allarmi sempre precisi spaccati, toji le restrizioni de la batteria pe PillSOS.</string>
     <string name="open_device_settings">Apri impostazzioni %1$s</string>
     <string name="configure">Imposta</string>
-    <string name="onboarding_battery_unrestricted">Batteria senza limiti</string>
-    <string name="onboarding_battery_disable_restrictions">Leva le restrizioni</string>
     <string name="rateme_touch_stars">Tocca le stelle pe votà</string>
     <string name="rateme_select_rating">Sceji er voto</string>
     <string name="rateme_help_us_improve">Aiutace a fa\' PillSOS ancora mejo!</string>
@@ -216,7 +197,6 @@
     <string name="fall_detected_sms_format">🚨 Allarme caduta! %1$s potrebbe avé bisogno d\'aiuto.</string>
     <string name="otp_must_be_6_digits">Er PIN deve da esse de 6 cifre spaccate</string>
     <string name="otp_verifying">Stemo a controllà er PIN...</string>
-    <string name="sos_request_sent_title">Richiesta mannata</string>
     <string name="sos_waiting_approval">Stemo a aspettà che er contatto tuo accetti...</string>
     <string name="sos_connected_receive_from">Collegato: Ricevi l\'SOS da %1$s</string>
     <string name="sos_request_rejected_title">Richiesta rifiutata</string>
@@ -242,8 +222,6 @@
     <string name="onboarding_change_photo_hint">Tocca pe cambià foto</string>
     <string name="onboarding_btn_continue">Annà avanti</string>
     <string name="onboarding_badge_recommended">CONSIGLIATO</string>
-    <string name="onboarding_badge_optional">FACORTATIVO</string>
-    <string name="whatsnew_subtitle">Novità e mijoramenti de sta versione</string>
     <string name="whatsnew_feat1_title">20 Lingue e Dialetti</string>
     <string name="whatsnew_feat2_title">Rete de Protezzione SOS</string>
     <string name="whatsnew_feat3_title">Nova Interfaccia</string>
@@ -252,8 +230,6 @@
     <string name="menu_settings">Impostazzioni</string>
     <string name="menu_coffee">Caffè</string>
     <string name="menu_help">Ajuto</string>
-    <string name="snooze_decrease">Abbassa er tempo de snooze</string>
-    <string name="snooze_increase">Alza er tempo de snooze</string>
     <!-- About & Privacy -->
     <string name="about_app_title">Informazzioni su PillSOS</string>
     <string name="about_app_summary">Versione %1$s • Ringrazziamienti e note</string>
@@ -271,14 +247,11 @@ PillSOS è l'amico fidato pe ricordatte le medicine e protegge la gente a cui vo
     <!-- Notification Permission & Warning Banner -->
     <string name="onboarding_perm_notif_title">Notifiche de li Promemoria</string>
     <string name="onboarding_perm_notif_desc">Sona all\'orario preciso pe ricordatte le medicine</string>
-    <string name="onboarding_perm_notif_enable">Attiva le Notifiche</string>
-    <string name="onboarding_perm_notif_enabled">Notifiche Attivate</string>
     <string name="notifications_disabled_banner_title">Notifiche disattivate</string>
     <string name="notifications_disabled_banner_desc">Attivale pe nun perdete le medicine.</string>
     <string name="notifications_disabled_banner_action">Attiva mo</string>
     <string name="fall_alert_title">🚨 Possibbile Caduta Rilevata!</string>
     <string name="fall_alert_subtitle">Viene mannato \'n SOS automatico se nun risponni</string>
-    <string name="fall_alert_notification_countdown">Invio SOS de emergenza tra %1$d secondi…</string>
     <string name="fall_alert_cancel_btn">STO BENE</string>
     <string name="fall_alert_send_now_btn">Aiuto!</string>
     <string name="fall_alert_cancelled_msg">Allarme caduta annullato. Nessun SOS mannato.</string>
@@ -299,7 +272,6 @@ PillSOS è l'amico fidato pe ricordatte le medicine e protegge la gente a cui vo
     <string name="sos_disconnect_btn">Rimuovi</string>
     <string name="sos_waiting_approval_hint">Er contatto deve approvà la richiesta sur telefono suo. Te \'nvia na notifica quanno risponne.</string>
     <string name="sos_pin_validity_hint">Valido pe\' 5 minuti</string>
-    <string name="sos_peer_not_paired_toast">%1$s nun risulta più collegato sull\'antro dispositivo.</string>
     <string name="sos_contact_disconnected_offline_toast">Contatto disconnesso. La disconnessione se sincronizza appena torna \'a rete.</string>
     <string name="sos_request_expired">La richiesta de connessione è scaduta</string>
     <string name="sos_missed_alarm_format">🚨 OCCHIO! %1$s nun ha confermato de avecce preso: %2$s 💊. Messaggio SOS automatico mannato da PillSOS</string>
@@ -307,8 +279,6 @@ PillSOS è l'amico fidato pe ricordatte le medicine e protegge la gente a cui vo
     <string name="time_picker_subtitle">Scorri pe\' sceje ora e minuti</string>
     <string name="time_picker_confirm">Conferma</string>
     <string name="alarm_duration_dialog_desc">Tempo massimo de sonata dell\'allarme prima de mannà l\'SOS:</string>
-    <string name="days_everyday_badge">Er promemoria suonerà tutti i giorni.</string>
-    <string name="days_mode_custom">Giorni precisi</string>
     <string name="medication_photo_title">Foto der farmaco</string>
     <string name="minutes_unit">minuti</string>
     <string name="splash_tagline">L\'assistente promemoria tuo</string>
